@@ -16,7 +16,9 @@ This project explores how LLM agents can improve performance through evolving co
 
 ## Team
 - Bosen Yang
-- [Teammates]
+- Ginger Zhou
+- Zimo Jiang
+- Yuwei Tang
 
 ## Notes
 This repository is in the early research phase and will be updated as the project progresses.
