@@ -1,0 +1,32 @@
+[
+  {
+    "task_id": "task_001",
+    "task_text": "Return the exact word 'hello'.",
+    "expected_answer": "hello"
+  },
+  {
+    "task_id": "task_002",
+    "task_text": "Return the exact word 'world'.",
+    "expected_answer": "world"
+  },
+  {
+    "task_id": "task_003",
+    "task_text": "Add 7 and 5.",
+    "expected_answer": "12"
+  },
+  {
+    "task_id": "task_004",
+    "task_text": "Convert 'ace baseline' to uppercase.",
+    "expected_answer": "ACE BASELINE"
+  },
+  {
+    "task_id": "task_005",
+    "task_text": "Count the number of words in 'this is a test'.",
+    "expected_answer": "4"
+  },
+  {
+    "task_id": "task_006",
+    "task_text": "Return the exact word 'agent'.",
+    "expected_answer": "agent"
+  }
+]

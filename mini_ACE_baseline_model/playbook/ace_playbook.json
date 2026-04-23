@@ -1,0 +1,24 @@
+{
+  "strategies": [
+    "For tasks like 'Return the exact word hello.', break the problem into smaller checks before finalizing the answer.",
+    "For tasks like 'Return the exact word world.', break the problem into smaller checks before finalizing the answer.",
+    "For tasks like 'Return the exact word ace.', break the problem into smaller checks before finalizing the answer.",
+    "For tasks like 'Return the exact word 'hello'.', keep using a structured step-by-step approach.",
+    "For tasks like 'Return the exact word 'world'.', keep using a structured step-by-step approach.",
+    "For tasks like 'Add 7 and 5.', keep using a structured step-by-step approach.",
+    "For tasks like 'Convert 'ace baseline' to uppercase.', keep using a structured step-by-step approach.",
+    "For tasks like 'Count the number of words in 'this is a test'.', keep using a structured step-by-step approach.",
+    "For tasks like 'Return the exact word 'agent'.', keep using a structured step-by-step approach."
+  ],
+  "rules": [
+    "Always compare the generated answer against the expected format or target if available.",
+    "Validate the final answer before returning it."
+  ],
+  "pitfalls": [
+    "Do not return the first answer without verification."
+  ],
+  "templates": [
+    "Use a plan: parse task -> reason step by step -> verify output.",
+    "Use a simple plan: understand task -> solve -> verify."
+  ]
+}

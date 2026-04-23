@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+
+# Mac
+.DS_Store
+
+# Virtual environments
+.venv/
+env/
+
+# Secrets
+.env
+
+# Logs and outputs (generated files)
+logs/trajectories/
+logs/reflections/
+results/
+
+# Optional: ignore large datasets later
+# data/
