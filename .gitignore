@@ -205,3 +205,9 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+
+# Mini ACE generated outputs
+mini_ACE_baseline_model/logs/
+mini_ACE_baseline_model/results/
+mini_ACE_baseline_model/.env
