@@ -27,3 +27,6 @@ Use dictionary access like `playlist["song_ids"]`, not object access like `playl
 
 ### 5. Evaluate through supervisor
 Submit the answer with `world.apis.supervisor.complete_task(...)`, then call `world.evaluate()`.
+
+
+So far, we have manually performed reflection while debugging the AppWorld generator. The next step is to formalize that process by logging AppWorld trajectories, passing them to a reflector, and curating reusable lessons into the playbook.
