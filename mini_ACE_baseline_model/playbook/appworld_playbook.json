@@ -1,0 +1,23 @@
+{
+  "strategies_and_hard_rules": [
+    "Use the active task user from the supervisor profile instead of assuming the first main user.",
+    "Create AppWorld with add_login_shortcut=True and allow_datetime_change=True when debugging task execution.",
+    "Use pagination helpers such as find_all_from_pages instead of only reading the first page of API results.",
+    "Access AppWorld API responses as dictionaries, for example playlist[\"song_ids\"], rather than object attributes.",
+    "Submit final answers through world.apis.supervisor.complete_task(...), then call world.evaluate().",
+    "Use the active task user from the supervisor profile rather than assuming the first user.",
+    "Use pagination helpers to retrieve all available records before making a decision.",
+    "For Spotify tasks, aggregate data across all relevant playlists before selecting a final result.",
+    "Submit the final answer through the supervisor API before calling world.evaluate()."
+  ],
+  "useful_code_snippets": [
+    "profile = world.apis.supervisor.show_profile(); user_email = profile[\"email\"]",
+    "playlist_library = find_all_from_pages(world.apis.spotify.show_playlist_library, access_token=access_token)"
+  ],
+  "troubleshooting_and_pitfalls": [
+    "Do not use User.find_all()[0] directly because it may select the wrong user.",
+    "Do not assume API responses support dot notation such as playlist.song_ids.",
+    "Do not ignore pagination when retrieving playlists, songs, emails, files, or other multi-page results.",
+    "Do not assume the first page of API results contains all relevant records."
+  ]
+}
