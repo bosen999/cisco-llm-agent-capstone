@@ -39,7 +39,26 @@ Build a minimal Generator–Reflector–Curator pipeline that:
 - `results/`: summary outputs
 
 ## Current Status
-Initial pipeline setup completed and running locally.
+
+- Mini ACE baseline pipeline is running locally.
+- Added AppWorld-specific playbook schema.
+- Implemented AppWorld trajectory logging.
+- Successfully ran AppWorld task `82e2fac_1` with `Success=True` and `Pass=100%`.
+- Implemented a rule-based Reflector/Curator that reads trajectory logs, extracts reusable lessons, saves reflection logs, and updates the structured playbook.
+
+## Current Pipeline
+
+Rule-based AppWorld Generator  
+→ Trajectory Log  
+→ Rule-based Reflector/Curator  
+→ Structured Playbook
+
+## Next Steps
+
+- Extend trajectory logging to more AppWorld tasks.
+- Improve rule-based reflection and curation logic.
+- Add LLM-based Reflector once the local pipeline is stable.
+- Add LLM-based Generator/Agent in a later stage.
 
 ## Notes
 This repository is in the early research phase and will be updated as the project progresses.
