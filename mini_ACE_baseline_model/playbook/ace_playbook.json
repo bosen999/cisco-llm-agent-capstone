@@ -3,18 +3,23 @@
     "For exact-word tasks, extract the target word directly from quoted text when possible.",
     "For arithmetic tasks, identify the operation and numbers before computing.",
     "For text transformation tasks, preserve the original content while applying only the requested transformation.",
-    "For word-count tasks, extract the target phrase first, then count whitespace-separated tokens."
+    "For word-count tasks, extract the target phrase first, then count whitespace-separated tokens.",
+    "For unfamiliar tasks, first classify the task type before attempting to answer."
   ],
   "rules": [
     "Return only the requested answer without extra explanation unless explanation is explicitly requested.",
     "Validate the final answer before returning it.",
     "Return numeric answers as plain strings unless the task requests explanation.",
     "When converting to uppercase, return only the transformed text.",
-    "Return only the count when the task asks for the number of words."
+    "Return only the count when the task asks for the number of words.",
+    "If no known pattern applies, avoid guessing and mark the task as needing review.",
+    "Always compare the predicted answer against the expected output format before finalizing."
   ],
   "pitfalls": [
     "Do not return the first answer without verification.",
-    "Avoid storing task-specific lessons that only mention one exact task instance."
+    "Avoid storing task-specific lessons that only mention one exact task instance.",
+    "Unknown task types are likely to fail if handled with generic fallback logic.",
+    "The attempt failed for task type 'unknown'. Review extraction, formatting, or verification logic."
   ],
   "templates": [
     "Exact-word template: locate quoted word -> extract target -> return only target.",
