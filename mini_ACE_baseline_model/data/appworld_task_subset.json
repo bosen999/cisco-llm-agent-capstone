@@ -1,0 +1,32 @@
+[
+    {
+      "task_id": "82e2fac_1",
+      "task_text": "What is the title of the most-liked song in my Spotify playlists.",
+      "expected_answer": ""
+    },
+    {
+      "task_id": "82e2fac_2",
+      "task_text": "What is the title of the least-played song in my Spotify song library.",
+      "expected_answer": ""
+    },
+    {
+      "task_id": "82e2fac_3",
+      "task_text": "What is the title of the most-played song in my Spotify album library.",
+      "expected_answer": ""
+    },
+    {
+      "task_id": "692c77d_1",
+      "task_text": "Give a 5-star rating to all songs in my Spotify playlists which I have liked. If I have already rated it lower, increase it to 5.",
+      "expected_answer": ""
+    },
+    {
+      "task_id": "692c77d_2",
+      "task_text": "Give a 1-star rating to all songs in my Spotify song library which I have not liked. If I have already rated it higher, decrease it to 1.",
+      "expected_answer": ""
+    },
+    {
+      "task_id": "692c77d_3",
+      "task_text": "Give a 4-star rating to all songs in my Spotify album library which I have liked. If I have already rated it lower, increase it to 4.",
+      "expected_answer": ""
+    }
+  ]
