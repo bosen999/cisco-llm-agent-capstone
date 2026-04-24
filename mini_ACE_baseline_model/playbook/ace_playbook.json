@@ -1,24 +1,25 @@
 {
   "strategies": [
-    "For tasks like 'Return the exact word hello.', break the problem into smaller checks before finalizing the answer.",
-    "For tasks like 'Return the exact word world.', break the problem into smaller checks before finalizing the answer.",
-    "For tasks like 'Return the exact word ace.', break the problem into smaller checks before finalizing the answer.",
-    "For tasks like 'Return the exact word 'hello'.', keep using a structured step-by-step approach.",
-    "For tasks like 'Return the exact word 'world'.', keep using a structured step-by-step approach.",
-    "For tasks like 'Add 7 and 5.', keep using a structured step-by-step approach.",
-    "For tasks like 'Convert 'ace baseline' to uppercase.', keep using a structured step-by-step approach.",
-    "For tasks like 'Count the number of words in 'this is a test'.', keep using a structured step-by-step approach.",
-    "For tasks like 'Return the exact word 'agent'.', keep using a structured step-by-step approach."
+    "For exact-word tasks, extract the target word directly from quoted text when possible.",
+    "For arithmetic tasks, identify the operation and numbers before computing.",
+    "For text transformation tasks, preserve the original content while applying only the requested transformation.",
+    "For word-count tasks, extract the target phrase first, then count whitespace-separated tokens."
   ],
   "rules": [
-    "Always compare the generated answer against the expected format or target if available.",
-    "Validate the final answer before returning it."
+    "Return only the requested answer without extra explanation unless explanation is explicitly requested.",
+    "Validate the final answer before returning it.",
+    "Return numeric answers as plain strings unless the task requests explanation.",
+    "When converting to uppercase, return only the transformed text.",
+    "Return only the count when the task asks for the number of words."
   ],
   "pitfalls": [
-    "Do not return the first answer without verification."
+    "Do not return the first answer without verification.",
+    "Avoid storing task-specific lessons that only mention one exact task instance."
   ],
   "templates": [
-    "Use a plan: parse task -> reason step by step -> verify output.",
-    "Use a simple plan: understand task -> solve -> verify."
+    "Exact-word template: locate quoted word -> extract target -> return only target.",
+    "Addition template: parse integer A -> parse integer B -> return A + B.",
+    "Uppercase template: extract quoted text -> apply uppercase -> return transformed text.",
+    "Word-count template: extract phrase -> split into words -> return count."
   ]
 }

@@ -32,12 +32,33 @@ def deduplicate_keep_order(items: List[str]) -> List[str]:
             result.append(cleaned)
     return result
 
+def should_keep_bullet(text: str) -> bool:
+    bad_phrases = [
+        "For tasks like",
+        "The approach used for task type",
+        "keep using a structured step-by-step approach",
+        "break the problem into smaller checks"
+    ]
+
+    return not any(phrase in text for phrase in bad_phrases)
+
+
+def normalize_bullet(text: str) -> str:
+    return text.strip().replace("  ", " ")
+
 
 def update_playbook(reflection: Dict[str, Any]) -> Dict[str, List[str]]:
     playbook = load_playbook()
 
     for key in ["strategies", "rules", "pitfalls", "templates"]:
-        playbook[key].extend(reflection.get(key, []))
+        new_items = reflection.get(key, [])
+        cleaned_items = [
+            normalize_bullet(item)
+            for item in new_items
+            if should_keep_bullet(item)
+        ]
+
+        playbook[key].extend(cleaned_items)
         playbook[key] = deduplicate_keep_order(playbook[key])
 
     save_playbook(playbook)
