@@ -1,0 +1,110 @@
+[
+  {
+    "task_id": "task_001",
+    "success": true,
+    "final_answer": "hello",
+    "evaluation_feedback": "Matched expected answer.",
+    "reflection_summary": {
+      "task": "Return the exact word 'hello'.",
+      "steps_observed": "Read the task. | Checked the current playbook for reusable rules. | Recognized an exact-word-return pattern. | Extracted target word: hello | Returned the extracted word directly.",
+      "feedback": "Matched expected answer.",
+      "lesson": "Successful trajectory produced reusable strategy."
+    },
+    "playbook_sizes": {
+      "strategies": 5,
+      "rules": 4,
+      "pitfalls": 2,
+      "templates": 5
+    }
+  },
+  {
+    "task_id": "task_002",
+    "success": true,
+    "final_answer": "world",
+    "evaluation_feedback": "Matched expected answer.",
+    "reflection_summary": {
+      "task": "Return the exact word 'world'.",
+      "steps_observed": "Read the task. | Checked the current playbook for reusable rules. | Recognized an exact-word-return pattern. | Extracted target word: world | Returned the extracted word directly.",
+      "feedback": "Matched expected answer.",
+      "lesson": "Successful trajectory produced reusable strategy."
+    },
+    "playbook_sizes": {
+      "strategies": 5,
+      "rules": 4,
+      "pitfalls": 2,
+      "templates": 5
+    }
+  },
+  {
+    "task_id": "task_003",
+    "success": true,
+    "final_answer": "12",
+    "evaluation_feedback": "Matched expected answer.",
+    "reflection_summary": {
+      "task": "Add 7 and 5.",
+      "steps_observed": "Read the task. | Checked the current playbook for reusable rules. | Recognized an addition task with numbers 7 and 5. | Computed result: 12",
+      "feedback": "Matched expected answer.",
+      "lesson": "Successful trajectory produced reusable strategy."
+    },
+    "playbook_sizes": {
+      "strategies": 5,
+      "rules": 4,
+      "pitfalls": 2,
+      "templates": 6
+    }
+  },
+  {
+    "task_id": "task_004",
+    "success": true,
+    "final_answer": "ACE BASELINE",
+    "evaluation_feedback": "Matched expected answer.",
+    "reflection_summary": {
+      "task": "Convert 'ace baseline' to uppercase.",
+      "steps_observed": "Read the task. | Checked the current playbook for reusable rules. | Recognized an uppercase transformation task. | Transformed 'ace baseline' to 'ACE BASELINE'.",
+      "feedback": "Matched expected answer.",
+      "lesson": "Successful trajectory produced reusable strategy."
+    },
+    "playbook_sizes": {
+      "strategies": 5,
+      "rules": 5,
+      "pitfalls": 2,
+      "templates": 7
+    }
+  },
+  {
+    "task_id": "task_005",
+    "success": true,
+    "final_answer": "4",
+    "evaluation_feedback": "Matched expected answer.",
+    "reflection_summary": {
+      "task": "Count the number of words in 'this is a test'.",
+      "steps_observed": "Read the task. | Checked the current playbook for reusable rules. | Recognized a word-count task. | Counted 4 words.",
+      "feedback": "Matched expected answer.",
+      "lesson": "Successful trajectory produced reusable strategy."
+    },
+    "playbook_sizes": {
+      "strategies": 5,
+      "rules": 6,
+      "pitfalls": 2,
+      "templates": 8
+    }
+  },
+  {
+    "task_id": "task_006",
+    "success": true,
+    "final_answer": "agent",
+    "evaluation_feedback": "Matched expected answer.",
+    "reflection_summary": {
+      "task": "Return the exact word 'agent'.",
+      "steps_observed": "Read the task. | Checked the current playbook for reusable rules. | Recognized an exact-word-return pattern. | Extracted target word: agent | Returned the extracted word directly.",
+      "feedback": "Matched expected answer.",
+      "lesson": "Successful trajectory produced reusable strategy."
+    },
+    "playbook_sizes": {
+      "strategies": 5,
+      "rules": 6,
+      "pitfalls": 2,
+      "templates": 8
+    }
+  }
+]
