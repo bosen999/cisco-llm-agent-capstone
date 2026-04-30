@@ -99,6 +99,39 @@ Build a minimal Generator–Reflector–Curator pipeline that:
 
 Note: For FiNER, the reported `accuracy` should be interpreted as the metric computed by the ACE evaluator, not necessarily as a simple `correct / total` ratio.
 
+### 2026.4.30
+
+**Medium Batch Offline Training Summary**
+  - Verified output artifacts for the 100/50/100 offline run:
+  - `final_results.json` records the initial, validation, and final test metrics.
+  - `best_playbook.txt` contains the selected evolved playbook, including strategies, common mistakes, heuristics, and context clues.
+  - `curator_operations_diff.jsonl` records Curator updates such as adding new strategies and common mistakes into the playbook.
+  - `detailed_llm_logs/` stores individual LLM call logs for traceability.
+
+- Medium ACE offline training:
+  - Created a 100/50/100 subset:
+    - Train: 100 samples
+    - Validation: 50 samples
+    - Test: 100 samples
+  - Mode: `offline`
+  - Task: `finer`
+  - Model: `gpt-4o-mini`
+  - Results saved under:
+    - `subset_results/ace_run_20260430_145001_finer_offline`
+
+- Medium run results:
+  - Initial test accuracy: `0.492`
+  - Best validation accuracy: `0.615`
+  - Final test accuracy with best playbook: `0.560`
+  - Absolute improvement: `+0.068` / `+6.8 percentage points`
+  - Relative improvement: approximately `+13.8%`
+
+- Interpretation:
+  - The medium run suggests that ACE's evolving playbook can improve FiNER performance compared with the initial baseline.
+  - Unlike the mini run, this subset is large enough to provide a more meaningful preliminary signal, although it is still not a full-scale benchmark.
+  - Next step: run full offline training on the complete FiNER training/validation/test split, after restoring `sample_config.json` to the original full-data configuration.
+
+
 ## Current Pipeline
 
 Rule-based AppWorld Generator  
