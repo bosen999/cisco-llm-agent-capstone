@@ -46,6 +46,59 @@ Build a minimal Generator–Reflector–Curator pipeline that:
 - Successfully ran AppWorld task `82e2fac_1` with `Success=True` and `Pass=100%`.
 - Implemented a rule-based Reflector/Curator that reads trajectory logs, extracts reusable lessons, saves reflection logs, and updates the structured playbook.
 
+### 2026.4.29:
+
+- Successfully cloned and ran the ACE open-source repository from https://github.com/ace-agent/ace locally.
+- Environment setup:
+  - Used `uv sync` to install project dependencies and create the local `.venv` environment.
+  - Configured OpenAI API access through a local `.env` file.
+  - Used `gpt-4o-mini` as the Generator, Reflector, and Curator model.
+
+- Task: FiNER
+  - FiNER is a financial named entity recognition / tagging task.
+  - Given a financial sentence and a target entity, the model predicts the most appropriate financial tag for that entity.
+
+- Baseline evaluation:
+  - Mode: `eval_only` (model only for evaluation purposes)
+  - Task: `finer`
+  - Model: `gpt-4o-mini`
+  - Test set size: 441 evaluation units
+  - Baseline accuracy reported by the ACE evaluator: `0.4813` / `48.13%`
+  - Results saved under:
+    - `test_results/ace_run_20260429_160647_finer_eval_only`
+
+- Mini ACE offline training:
+  - Created a small local subset for smoke testing:
+    - Train: 5 samples
+    - Validation: 3 samples
+    - Test: 3 samples
+  - Since the repo's data processor only recognizes the original task name `finer`, we temporarily redirected the `finer` entry in `sample_config.json` to the mini data files instead of creating a new task name.
+  - Mode: `offline`
+  - Task: `finer`
+  - Model: `gpt-4o-mini`
+  - Number of epochs: 1
+  - Results saved under:
+    - `mini_results/ace_run_20260430_000809_finer_offline`
+
+- Mini ACE results:
+  - Initial test accuracy: `0.500`
+  - Best validation accuracy: `0.083`
+  - Final test accuracy with best playbook: `0.500`
+  - The mini run successfully generated ACE output artifacts, including:
+    - `best_playbook.txt`
+    - `final_playbook.txt`
+    - `curator_operations_diff.jsonl`
+    - `bullet_usage_log.jsonl`
+    - `detailed_llm_logs/`
+  - `best_playbook.txt` and `final_playbook.txt` are identical in this mini run, likely because the experiment used only 5 training samples and 1 epoch.
+
+- Interpretation:
+  - The baseline eval confirms that the model and API pipeline work end-to-end.
+  - The mini offline run confirms that the ACE Generator–Reflector–Curator workflow can run locally and produce an evolving playbook.
+  - The mini result should not be interpreted as a reliable performance benchmark because the sample size is extremely small.
+
+Note: For FiNER, the reported `accuracy` should be interpreted as the metric computed by the ACE evaluator, not necessarily as a simple `correct / total` ratio.
+
 ## Current Pipeline
 
 Rule-based AppWorld Generator  
