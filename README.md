@@ -131,6 +131,28 @@ Note: For FiNER, the reported `accuracy` should be interpreted as the metric com
   - Unlike the mini run, this subset is large enough to provide a more meaningful preliminary signal, although it is still not a full-scale benchmark.
   - Next step: run full offline training on the complete FiNER training/validation/test split, after restoring `sample_config.json` to the original full-data configuration.
 
+**Medium Batch Online Training Summary**
+
+- Ran ACE online training on the same 100-sample FiNER test subset.
+- Mode: `online`
+- Task: `finer`
+- Model: `gpt-4o-mini`
+- Results saved to:
+  - `online_subset_results/ace_run_20260430_170207_finer_online`
+
+Results:
+- Initial test accuracy: `0.4575`
+- Final online test accuracy: `0.5325`
+- Absolute improvement: `+0.0750` / `+7.5 percentage points`
+- Relative improvement: approximately `+16.4%`
+
+Interpretation:
+- Online mode treats the test subset as a streaming sequence of incoming tasks.
+- The agent first makes predictions, receives feedback, and then updates the playbook through the Generator–Reflector–Curator loop.
+- The result shows that ACE can improve performance through online/streaming context adaptation.
+- Compared with the 100/50/100 offline run, online training achieved a lower final accuracy (`0.5325` vs. `0.5600`) but a slightly larger improvement from its own initial baseline (`+7.5` vs. `+6.75` percentage points).
+- `final_playbook.txt` confirms that the online run generated task-specific rules and context clues.
+- `curator_operations_diff.jsonl` confirms that the Curator dynamically added new playbook entries during the online training stream.
 
 ## Current Pipeline
 
