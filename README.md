@@ -154,6 +154,25 @@ Interpretation:
 - `final_playbook.txt` confirms that the online run generated task-specific rules and context clues.
 - `curator_operations_diff.jsonl` confirms that the Curator dynamically added new playbook entries during the online training stream.
 
+**FiNER Subset Eval-Only Baseline Summary**
+
+- Ran an eval-only baseline on the same 100-sample FiNER test subset used in the offline and online ACE experiments.
+- Mode: `eval_only`
+- Task: `finer`
+- Model: `gpt-4o-mini`
+- Results saved to:
+  - `subset_eval_results/ace_run_20260430_214254_finer_eval_only`
+
+Results:
+- Test accuracy: `0.4825`
+- Total evaluation units: `100`
+- No-answer count: `0`
+
+Interpretation:
+- This run serves as the no-ACE-adaptation baseline on the 100-sample subset.
+- Compared with this eval-only baseline, offline ACE reached `0.5600` and online ACE reached `0.5325`.
+- This suggests that ACE's evolving playbook improves FiNER tagging performance over direct model-only inference on the same subset.
+
 ## Current Pipeline
 
 Rule-based AppWorld Generator  
