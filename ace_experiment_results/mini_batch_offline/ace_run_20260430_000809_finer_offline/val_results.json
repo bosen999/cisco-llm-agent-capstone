@@ -1,0 +1,32 @@
+[
+  {
+    "epoch": 1,
+    "step": 5,
+    "val_results": {
+      "accuracy": 0.08333333333333333,
+      "correct": 0,
+      "total": 3,
+      "no_answer": 0
+    },
+    "error_log": {
+      "accuracy": 0.08333333333333333,
+      "errors": [
+        {
+          "index": 0,
+          "prediction": "MinorityInterestOwnershipPercentageByParent,Revenues,PaymentsToAcquireBusinessesGross,LineOfCreditFacilityCurrentBorrowingCapacity",
+          "ground_truth": "MinorityInterestOwnershipPercentageByParent,ConcentrationRiskPercentage1,BusinessCombinationConsiderationTransferred1,PaymentsToAcquireBusinessesGross"
+        },
+        {
+          "index": 1,
+          "prediction": "LineOfCreditFacilityInterestRateAtPeriodEnd,LineOfCreditFacilityInterestRateAtPeriodEnd,EffectiveIncomeTaxRateContinuingOperations,EffectiveIncomeTaxRateContinuingOperations",
+          "ground_truth": "DebtWeightedAverageInterestRate,DebtWeightedAverageInterestRate,EffectiveIncomeTaxRateReconciliationAtFederalStatutoryIncomeTaxRate,EffectiveIncomeTaxRateReconciliationAtFederalStatutoryIncomeTaxRate"
+        },
+        {
+          "index": 2,
+          "prediction": "PreferredStockDividendRatePercentage, BusinessAcquisitionEquityInterestsIssuedOrIssuableNumberOfSharesIssued, BusinessAcquisitionEquityInterestsIssuedOrIssuableNumberOfSharesIssued, SaleOfStockNumberOfSharesIssuedInTransaction",
+          "ground_truth": "DebtInstrumentConvertibleConversionPrice1,StockIssuedDuringPeriodSharesNewIssues,StockIssuedDuringPeriodSharesNewIssues,StockIssuedDuringPeriodSharesNewIssues"
+        }
+      ]
+    }
+  }
+]

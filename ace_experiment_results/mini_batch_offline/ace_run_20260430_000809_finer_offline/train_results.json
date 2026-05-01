@@ -1,0 +1,39 @@
+{
+  "best_accuracy": 0.08333333333333333,
+  "results": [
+    {
+      "epoch": 1,
+      "step": 5,
+      "train_result": {
+        "pre_train_accuracy": 0.35,
+        "post_train_accuracy": 0.4
+      },
+      "val_result": {
+        "accuracy": 0.08333333333333333,
+        "correct": 0,
+        "total": 3,
+        "no_answer": 0
+      },
+      "playbook_num_tokens": 491,
+      "playbook_length": 2430,
+      "playbook_stats": {
+        "total_bullets": 9,
+        "high_performing": 0,
+        "problematic": 0,
+        "unused": 9,
+        "by_section": {
+          "STRATEGIES & INSIGHTS": {
+            "count": 5,
+            "helpful": 0,
+            "harmful": 0
+          },
+          "COMMON MISTAKES TO AVOID": {
+            "count": 4,
+            "helpful": 0,
+            "harmful": 0
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+## STRATEGIES & INSIGHTS
+
+[sai-00002] helpful=0 harmful=0 :: When tagging financial entities, especially in acquisition scenarios, ensure that all related cash payments are tagged with the same label to avoid confusion and maintain consistency in data analysis.
+[sai-00003] helpful=0 harmful=0 :: When tagging financial entities related to stock issuance and convertible instruments, carefully analyze the context of each transaction to select the appropriate tags. Distinguish between stock issuance and debt instruments to ensure accurate representation.
+[sai-00005] helpful=0 harmful=0 :: When tagging financial entities related to variable rate loans, it is crucial to differentiate between interest rates and basis spreads. Ensure that margin percentages are correctly associated with 'DebtInstrumentBasisSpreadOnVariableRate1' rather than interest rate tags to maintain accuracy.
+[sai-00007] helpful=0 harmful=0 :: When tagging repeated financial entities in a consistent context, ensure that the same tag is applied uniformly to maintain accuracy and avoid misclassification.
+[sai-00008] helpful=0 harmful=0 :: When tagging financial data, prioritize the use of the most specific tags available to ensure clarity and accuracy in reporting. Always consider the context of the data to determine the appropriate level of specificity.
+## FORMULAS & CALCULATIONS
+
+## CODE SNIPPETS & TEMPLATES
+
+## COMMON MISTAKES TO AVOID
+
+[err-00001] helpful=0 harmful=0 :: Failing to apply consistent tags for similar financial figures in acquisition contexts can lead to discrepancies in data representation. Always ensure that similar cash payments are tagged uniformly to maintain accuracy.
+[err-00004] helpful=0 harmful=0 :: Misidentifying the nature of financial transactions can lead to incorrect tagging. Always verify the context of stock issuance versus debt instruments to avoid misclassification.
+[err-00006] helpful=0 harmful=0 :: Confusing interest rate tags with basis spread tags for variable rate loans can lead to incorrect tagging. Always verify the context of margin percentages to ensure the correct tag is applied.
+[err-00009] helpful=0 harmful=0 :: Using general tags instead of specific tags can lead to misrepresentation of financial data. Always verify the specific tags required for interest rates and expenses to ensure accurate classification.
+## PROBLEM-SOLVING HEURISTICS
+
+## CONTEXT CLUES & INDICATORS
+
+## OTHERS
