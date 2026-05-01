@@ -172,6 +172,8 @@ Interpretation:
 - This run serves as the no-ACE-adaptation baseline on the 100-sample subset.
 - Compared with this eval-only baseline, offline ACE reached `0.5600` and online ACE reached `0.5325`.
 - This suggests that ACE's evolving playbook improves FiNER tagging performance over direct model-only inference on the same subset.
+See `ace_experiment_results` for detailed results.
+* Detailed per-call LLM logs (`detailed_llm_logs/`) were excluded from this repository to keep the repo lightweight. Core experiment artifacts are preserved, including final results, run configs, playbooks, curator operation logs, and train/validation/test summaries.
 
 ## Current Pipeline
 
