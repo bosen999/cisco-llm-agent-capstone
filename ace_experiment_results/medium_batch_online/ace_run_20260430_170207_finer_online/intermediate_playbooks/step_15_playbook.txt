@@ -1,0 +1,45 @@
+## STRATEGIES & INSIGHTS
+
+## FORMULAS & CALCULATIONS
+
+## CODE SNIPPETS & TEMPLATES
+
+## COMMON MISTAKES TO AVOID
+
+[err-00001] helpful=0 harmful=0 :: Confusing similar terms in accounting, such as 'authorized shares' and 'shares available for grant'. Always ensure to differentiate between these terms as they have different implications in financial reporting.
+[err-00003] helpful=0 harmful=0 :: Failing to analyze the context of financial figures can lead to incorrect tagging. Always consider the relationship between the figure and the transaction type, especially for warrants or rights, to ensure accurate tagging.
+[err-00005] helpful=0 harmful=0 :: Confusing vesting periods with expiration periods in stock options can lead to incorrect tagging. Always clarify the context of terms like 'ten', 'years', and 'five' to ensure the correct tag is used, specifically 'SharebasedCompensationArrangementBySharebasedPaymentAwardExpirationPeriod' for expiration periods.
+[err-00007] helpful=0 harmful=0 :: Neglecting to differentiate between cash and restricted cash can lead to incorrect tagging. Always ensure that the tags used accurately reflect the specific nature of the cash being reported in financial statements.
+[err-00009] helpful=0 harmful=0 :: Neglecting to align selected tags with the specific financial concepts being discussed can lead to inaccurate tagging. Always ensure that the tags reflect the underlying accounting principles relevant to the context.
+[err-00011] helpful=0 harmful=0 :: Failing to understand the context of financial terms can lead to incorrect tagging. Always ensure that the financial terms are matched with the correct US GAAP tags based on their context, such as recognizing expenses versus shares authorized.
+[err-00013] helpful=0 harmful=0 :: Misidentifying financial terms due to a lack of understanding of their specific definitions can lead to incorrect tagging. Always ensure to match terms like 'carrying amount' with their correct definitions in the context of financial reporting.
+[err-00014] helpful=0 harmful=0 :: Failing to recognize the distinction between different types of revenue, such as fees from related parties versus general income, can result in incorrect tagging. Always clarify the context to apply the correct tags.
+[err-00016] helpful=0 harmful=0 :: Always ensure that the selected tags are directly relevant to the context of the financial terms mentioned in the questions. Misalignment can lead to incorrect tagging.
+[err-00018] helpful=0 harmful=0 :: Failing to differentiate between the quantity of equity instruments and their fair value can lead to incorrect tagging. Always ensure that the context is understood to select the appropriate tags for each concept.
+[err-00020] helpful=0 harmful=0 :: Misidentifying related party transactions can lead to incorrect tagging. Always prioritize the tag 'RelatedPartyTransactionAmountsOfTransaction' when payments involve related parties.
+[err-00021] helpful=0 harmful=0 :: Failing to select the appropriate tag for debt instruments can result in inaccuracies. Ensure to use 'DebtInstrumentTerm' for interest rate contexts and 'DebtInstrumentFaceAmount' for the face value of debt.
+[err-00023] helpful=0 harmful=0 :: Misclassifying liabilities and expenses due to a lack of context analysis can lead to incorrect tagging. Always ensure that the tags reflect the specific nature of the financial items, such as using 'ContractWithCustomerLiability' for deferred incentive fee revenue and 'Depreciation' for depreciation expenses.
+[err-00025] helpful=0 harmful=0 :: Confusing 'DebtInstrumentCarryingAmount' with 'DebtInstrumentFaceAmount' can lead to incorrect tagging. Always ensure to identify the context of the debt being discussed, particularly in relation to modifications or reacquisition prices, where 'face amount' is typically more relevant.
+[err-00027] helpful=0 harmful=0 :: Misapplying tags for contributions by failing to distinguish between defined benefit plans and defined contribution plans. Always verify the type of plan being referenced to ensure the correct tag is used, such as 'DefinedBenefitPlanContributionsByEmployer' for defined benefit plans.
+[err-00029] helpful=0 harmful=0 :: Neglecting to relate numerical values to their respective financial concepts can lead to incorrect tagging. Always ensure that the tags align with US GAAP definitions and reflect the context of the financial terms.
+[err-00031] helpful=0 harmful=0 :: Misapplying tags due to a lack of specificity in financial terms can lead to incorrect classifications. Always ensure to use the most specific tag available, particularly in contexts involving options versus general equity instruments.
+## PROBLEM-SOLVING HEURISTICS
+
+## CONTEXT CLUES & INDICATORS
+
+[ctx-00002] helpful=0 harmful=0 :: Pay close attention to the specific wording in questions to select the most appropriate tag. Analyze the context thoroughly to avoid misinterpretation.
+[ctx-00004] helpful=0 harmful=0 :: When evaluating financial figures, look for contextual clues that indicate their specific relevance, such as terms related to warrants or rights, to select the most appropriate tags.
+[ctx-00006] helpful=0 harmful=0 :: When analyzing terms related to stock options, ensure to differentiate between vesting periods (when options can be exercised) and expiration periods (total time until options expire). Understanding this context is crucial for accurate tagging.
+[ctx-00008] helpful=0 harmful=0 :: When analyzing financial statements, pay special attention to the classifications of cash and cash equivalents, including restricted cash, to ensure accurate tagging.
+[ctx-00010] helpful=0 harmful=0 :: Always analyze the context of each question thoroughly to ensure that the selected tags accurately reflect the financial concepts being discussed. This includes understanding the implications of terms and their relationships to the figures presented.
+[ctx-00012] helpful=0 harmful=0 :: Always ensure that financial terms are understood in their context, recognizing the nature of the figures presented (e.g., expenses, shares authorized) and applying the correct terminology.
+[ctx-00015] helpful=0 harmful=0 :: Pay special attention to the definitions of financial terms in the context of the question. Understanding the nuances of terms like 'DebtInstrumentCarryingAmount' versus 'DebtInstrumentFaceAmount' is crucial for accurate tagging.
+[ctx-00017] helpful=0 harmful=0 :: Continuously apply contextual analysis when selecting tags. Understanding the definitions and applications of each tag is crucial for accurate tagging.
+[ctx-00019] helpful=0 harmful=0 :: When analyzing financial figures, always clarify whether the context refers to the number of units or their fair value. This distinction is critical for accurate tagging.
+[ctx-00022] helpful=0 harmful=0 :: Always analyze the context of financial transactions to ensure accurate tagging. Recognize that specific terms have distinct meanings that can change the appropriate tag.
+[ctx-00024] helpful=0 harmful=0 :: When analyzing financial figures, ensure to differentiate between types of expenses and liabilities. For example, recognize that depreciation expenses should consistently be tagged as 'Depreciation' and not confused with other expense types.
+[ctx-00026] helpful=0 harmful=0 :: When analyzing debt-related questions, prioritize understanding the distinction between 'carrying amount' and 'face amount'. The context often dictates that 'face amount' is the principal value of the debt, which is crucial for accurate tagging.
+[ctx-00028] helpful=0 harmful=0 :: When tagging contributions, pay close attention to the context of the financial statements to determine whether the contributions relate to a defined benefit or defined contribution plan. This understanding is crucial for accurate tagging.
+[ctx-00030] helpful=0 harmful=0 :: Always relate numerical values to their corresponding financial concepts when analyzing financial statements. This understanding is crucial for accurate tagging and ensures alignment with US GAAP definitions.
+[ctx-00032] helpful=0 harmful=0 :: When tagging financial figures, pay special attention to the specific context and definitions of terms used in financial reporting standards. This is crucial for selecting the correct tags, especially for categories like share-based compensation.
+## OTHERS

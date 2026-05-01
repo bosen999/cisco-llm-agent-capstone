@@ -1,0 +1,1702 @@
+[
+  {
+    "window": 1,
+    "global_step": 1,
+    "target": "ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized",
+    "pre_train_result": {
+      "final_answer": "CommonStockSharesAuthorized,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized",
+      "is_correct": false,
+      "playbook_num_tokens": 61,
+      "playbook_length": 184
+    },
+    "post_train_result": {
+      "final_answer": "CommonStockSharesAuthorized,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized",
+      "is_correct": false,
+      "playbook_num_tokens": 150,
+      "playbook_length": 618
+    }
+  },
+  {
+    "window": 1,
+    "global_step": 2,
+    "target": "ClassOfWarrantOrRightExercisePriceOfWarrantsOrRights1,SaleOfStockNumberOfSharesIssuedInTransaction,ClassOfWarrantOrRightExercisePriceOfWarrantsOrRights1,GainsLossesOnExtinguishmentOfDebt",
+    "pre_train_result": {
+      "final_answer": "SharePrice,StockIssuedDuringPeriodSharesNewIssues,SharePrice,GainsLossesOnExtinguishmentOfDebt",
+      "is_correct": false,
+      "playbook_num_tokens": 150,
+      "playbook_length": 618
+    },
+    "post_train_result": {
+      "final_answer": "ClassOfWarrantOrRightExercisePriceOfWarrantsOrRights1,StockIssuedDuringPeriodSharesNewIssues,SaleOfStockPricePerShare,GainsLossesOnExtinguishmentOfDebt",
+      "is_correct": false,
+      "playbook_num_tokens": 245,
+      "playbook_length": 1095
+    }
+  },
+  {
+    "window": 1,
+    "global_step": 3,
+    "target": "ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant,SharebasedCompensationArrangementBySharebasedPaymentAwardExpirationPeriod,SharebasedCompensationArrangementBySharebasedPaymentAwardExpirationPeriod,SharebasedCompensationArrangementBySharebasedPaymentAwardExpirationPeriod",
+    "pre_train_result": {
+      "final_answer": "ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingRightsPercentage,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1",
+      "is_correct": false,
+      "playbook_num_tokens": 245,
+      "playbook_length": 1095
+    },
+    "post_train_result": {
+      "final_answer": "ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1",
+      "is_correct": false,
+      "playbook_num_tokens": 374,
+      "playbook_length": 1724
+    }
+  },
+  {
+    "window": 1,
+    "global_step": 4,
+    "target": "CashAndCashEquivalentsFairValueDisclosure,CashAndCashEquivalentsFairValueDisclosure,CashAndCashEquivalentsFairValueDisclosure,CashAndCashEquivalentsFairValueDisclosure",
+    "pre_train_result": {
+      "final_answer": "CashAndCashEquivalentsFairValueDisclosure,CashAndCashEquivalentsFairValueDisclosure,CashAndCashEquivalentsFairValueDisclosure,CashAndCashEquivalentsFairValueDisclosure",
+      "is_correct": true,
+      "playbook_num_tokens": 374,
+      "playbook_length": 1724
+    },
+    "post_train_result": {
+      "final_answer": "CashAndCashEquivalentsFairValueDisclosure,CashAndCashEquivalentsFairValueDisclosure,CashAndCashEquivalentsFairValueDisclosure,CashAndCashEquivalentsFairValueDisclosure",
+      "is_correct": true,
+      "playbook_num_tokens": 462,
+      "playbook_length": 2177
+    }
+  },
+  {
+    "window": 1,
+    "global_step": 5,
+    "target": "CumulativeEffectOfNewAccountingPrincipleInPeriodOfAdoption,AmortizationOfIntangibleAssets,AmortizationOfIntangibleAssets,Goodwill",
+    "pre_train_result": {
+      "final_answer": "CumulativeEffectOfNewAccountingPrincipleInPeriodOfAdoption,AmortizationOfIntangibleAssets,AmortizationOfIntangibleAssets,Goodwill",
+      "is_correct": true,
+      "playbook_num_tokens": 462,
+      "playbook_length": 2177
+    },
+    "post_train_result": {
+      "final_answer": "CumulativeEffectOfNewAccountingPrincipleInPeriodOfAdoption,AmortizationOfIntangibleAssets,AmortizationOfIntangibleAssets,Goodwill",
+      "is_correct": true,
+      "playbook_num_tokens": 560,
+      "playbook_length": 2715
+    }
+  },
+  {
+    "window": 1,
+    "global_step": 6,
+    "target": "Depreciation,Depreciation,PreferredStockSharesAuthorized,CommonStockSharesAuthorized",
+    "pre_train_result": {
+      "final_answer": "Depreciation,Depreciation,PreferredStockSharesAuthorized,CommonStockSharesAuthorized",
+      "is_correct": true,
+      "playbook_num_tokens": 560,
+      "playbook_length": 2715
+    },
+    "post_train_result": {
+      "final_answer": "Depreciation,Depreciation,PreferredStockSharesAuthorized,CommonStockSharesAuthorized",
+      "is_correct": true,
+      "playbook_num_tokens": 662,
+      "playbook_length": 3219
+    }
+  },
+  {
+    "window": 1,
+    "global_step": 7,
+    "target": "DebtInstrumentCarryingAmount,NumberOfOperatingSegments,NumberOfReportableSegments,RevenueFromRelatedParties",
+    "pre_train_result": {
+      "final_answer": "DebtInstrumentFaceAmount, NumberOfReportableSegments, NumberOfReportableSegments, IncomeLossFromEquityMethodInvestments",
+      "is_correct": false,
+      "playbook_num_tokens": 662,
+      "playbook_length": 3219
+    },
+    "post_train_result": {
+      "final_answer": "DebtInstrumentFaceAmount,NumberOfReportableSegments,NumberOfReportableSegments,RevenueFromRelatedParties",
+      "is_correct": false,
+      "playbook_num_tokens": 826,
+      "playbook_length": 4016
+    }
+  },
+  {
+    "window": 1,
+    "global_step": 8,
+    "target": "AmortizationOfIntangibleAssets,AmortizationOfIntangibleAssets,DeferredFinanceCostsNet,DeferredFinanceCostsNet",
+    "pre_train_result": {
+      "final_answer": "AmortizationOfIntangibleAssets,AmortizationOfIntangibleAssets,DeferredFinanceCostsNet,DeferredFinanceCostsNet",
+      "is_correct": true,
+      "playbook_num_tokens": 826,
+      "playbook_length": 4016
+    },
+    "post_train_result": {
+      "final_answer": "AmortizationOfIntangibleAssets,AmortizationOfIntangibleAssets,DeferredFinanceCostsGross,DeferredFinanceCostsGross",
+      "is_correct": false,
+      "playbook_num_tokens": 904,
+      "playbook_length": 4407
+    }
+  },
+  {
+    "window": 1,
+    "global_step": 9,
+    "target": "ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedInPeriodTotalFairValue",
+    "pre_train_result": {
+      "final_answer": "ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodGross,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriodWeightedAverageGrantDateFairValue",
+      "is_correct": false,
+      "playbook_num_tokens": 904,
+      "playbook_length": 4407
+    },
+    "post_train_result": {
+      "final_answer": "ShareBasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementBySharebasedPaymentAwardNumberOfSharesAuthorized,ShareBasedCompensationArrangementBySharebasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriodWeightedAverageGrantDateFairValue,ShareBasedCompensationArrangementBySharebasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriodWeightedAverageGrantDateFairValue",
+      "is_correct": false,
+      "playbook_num_tokens": 995,
+      "playbook_length": 4862
+    }
+  },
+  {
+    "window": 1,
+    "global_step": 10,
+    "target": "RelatedPartyTransactionAmountsOfTransaction,RelatedPartyTransactionAmountsOfTransaction,DebtInstrumentTerm,DebtInstrumentFaceAmount",
+    "pre_train_result": {
+      "final_answer": "Revenues,InterestExpense,DebtInstrumentInterestRateStatedPercentage,LongTermDebt",
+      "is_correct": false,
+      "playbook_num_tokens": 995,
+      "playbook_length": 4862
+    },
+    "post_train_result": {
+      "final_answer": "RelatedPartyTransactionAmountsOfTransaction,RelatedPartyTransactionAmountsOfTransaction,DebtInstrumentInterestRateEffectivePercentage,LongTermDebt",
+      "is_correct": false,
+      "playbook_num_tokens": 1136,
+      "playbook_length": 5530
+    }
+  },
+  {
+    "window": 1,
+    "global_step": 11,
+    "target": "ContractWithCustomerLiability,Depreciation,Depreciation,Depreciation",
+    "pre_train_result": {
+      "final_answer": "ContractWithCustomerLiabilityRevenueRecognized, OperatingLeaseExpense, OperatingLeaseExpense, OperatingLeaseExpense",
+      "is_correct": false,
+      "playbook_num_tokens": 1136,
+      "playbook_length": 5530
+    },
+    "post_train_result": {
+      "final_answer": "ContractWithCustomerLiability, Depreciation, Depreciation, Depreciation",
+      "is_correct": true,
+      "playbook_num_tokens": 1260,
+      "playbook_length": 6154
+    }
+  },
+  {
+    "window": 1,
+    "global_step": 12,
+    "target": "DebtInstrumentRedemptionPricePercentage,DebtInstrumentFaceAmount,DebtInstrumentFaceAmount,GainsLossesOnExtinguishmentOfDebt",
+    "pre_train_result": {
+      "final_answer": "DebtInstrumentRedemptionPricePercentage,DebtInstrumentCarryingAmount,DebtInstrumentCarryingAmount,GainsLossesOnExtinguishmentOfDebt",
+      "is_correct": false,
+      "playbook_num_tokens": 1260,
+      "playbook_length": 6154
+    },
+    "post_train_result": {
+      "final_answer": "DebtInstrumentRedemptionPricePercentage,DebtInstrumentFaceAmount,DebtInstrumentFaceAmount,GainsLossesOnExtinguishmentOfDebt",
+      "is_correct": true,
+      "playbook_num_tokens": 1388,
+      "playbook_length": 6756
+    }
+  },
+  {
+    "window": 1,
+    "global_step": 13,
+    "target": "DefinedBenefitPlanContributionsByEmployer,DefinedBenefitPlanContributionsByEmployer,DefinedBenefitPlanContributionsByEmployer,GuaranteeObligationsMaximumExposure",
+    "pre_train_result": {
+      "final_answer": "DefinedContributionPlanCostRecognized,DefinedContributionPlanCostRecognized,DefinedContributionPlanCostRecognized,GuaranteeObligationsMaximumExposure",
+      "is_correct": false,
+      "playbook_num_tokens": 1388,
+      "playbook_length": 6756
+    },
+    "post_train_result": {
+      "final_answer": "DefinedBenefitPlanContributionsByEmployer,DefinedBenefitPlanContributionsByEmployer,DefinedBenefitPlanContributionsByEmployer,GuaranteeObligationsMaximumExposure",
+      "is_correct": true,
+      "playbook_num_tokens": 1504,
+      "playbook_length": 7351
+    }
+  },
+  {
+    "window": 1,
+    "global_step": 14,
+    "target": "Goodwill,AmortizationOfIntangibleAssets,AmortizationOfIntangibleAssets,LineOfCreditFacilityMaximumBorrowingCapacity",
+    "pre_train_result": {
+      "final_answer": "Goodwill,AmortizationOfIntangibleAssets,AmortizationOfIntangibleAssets,LineOfCreditFacilityMaximumBorrowingCapacity",
+      "is_correct": true,
+      "playbook_num_tokens": 1504,
+      "playbook_length": 7351
+    },
+    "post_train_result": {
+      "final_answer": "Goodwill,AmortizationOfIntangibleAssets,AmortizationOfIntangibleAssets,LineOfCreditFacilityMaximumBorrowingCapacity",
+      "is_correct": true,
+      "playbook_num_tokens": 1598,
+      "playbook_length": 7845
+    }
+  },
+  {
+    "window": 1,
+    "global_step": 15,
+    "target": "ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue,ContractWithCustomerLiabilityRevenueRecognized",
+    "pre_train_result": {
+      "final_answer": "ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriodWeightedAverageGrantDateFairValue,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriodWeightedAverageGrantDateFairValue,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriodWeightedAverageGrantDateFairValue,ContractWithCustomerLiabilityRevenueRecognized",
+      "is_correct": false,
+      "playbook_num_tokens": 1598,
+      "playbook_length": 7845
+    },
+    "post_train_result": {
+      "final_answer": "ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriodWeightedAverageGrantDateFairValue,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriodWeightedAverageGrantDateFairValue,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriodWeightedAverageGrantDateFairValue,ContractWithCustomerLiabilityRevenueRecognized",
+      "is_correct": false,
+      "playbook_num_tokens": 1702,
+      "playbook_length": 8398
+    }
+  },
+  {
+    "window": 2,
+    "global_step": 16,
+    "target": "ContractWithCustomerLiabilityRevenueRecognized,LossContingencyEstimateOfPossibleLoss,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized",
+    "pre_train_result": {
+      "final_answer": "Revenues, Revenues, ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized, ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized",
+      "is_correct": false,
+      "playbook_num_tokens": 1702,
+      "playbook_length": 8398
+    },
+    "post_train_result": {
+      "final_answer": "Revenues,ContractWithCustomerLiability,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant",
+      "is_correct": false,
+      "playbook_num_tokens": 1802,
+      "playbook_length": 8897
+    }
+  },
+  {
+    "window": 2,
+    "global_step": 17,
+    "target": "NumberOfOperatingSegments,NumberOfOperatingSegments,NumberOfOperatingSegments,RevenueFromContractWithCustomerExcludingAssessedTax",
+    "pre_train_result": {
+      "final_answer": "NumberOfReportableSegments,NumberOfReportableSegments,NumberOfReportableSegments,RevenueRemainingPerformanceObligation",
+      "is_correct": false,
+      "playbook_num_tokens": 1802,
+      "playbook_length": 8897
+    },
+    "post_train_result": {
+      "final_answer": "NumberOfReportableSegments,NumberOfReportableSegments,NumberOfReportableSegments,RevenueFromContractWithCustomerIncludingAssessedTax",
+      "is_correct": false,
+      "playbook_num_tokens": 1969,
+      "playbook_length": 9732
+    }
+  },
+  {
+    "window": 2,
+    "global_step": 18,
+    "target": "ConcentrationRiskPercentage1,ConcentrationRiskPercentage1,ConcentrationRiskPercentage1,LineOfCreditFacilityMaximumBorrowingCapacity",
+    "pre_train_result": {
+      "final_answer": "Revenues,Revenues,Revenues,DebtInstrumentFaceAmount",
+      "is_correct": false,
+      "playbook_num_tokens": 1969,
+      "playbook_length": 9732
+    },
+    "post_train_result": {
+      "final_answer": "Revenues,Revenues,Revenues,DebtInstrumentFaceAmount",
+      "is_correct": false,
+      "playbook_num_tokens": 2082,
+      "playbook_length": 10279
+    }
+  },
+  {
+    "window": 2,
+    "global_step": 19,
+    "target": "CommonStockParOrStatedValuePerShare,CommonStockSharesAuthorized,StockIssuedDuringPeriodSharesNewIssues,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1",
+    "pre_train_result": {
+      "final_answer": "CommonStockParOrStatedValuePerShare,CommonStockSharesAuthorized,SaleOfStockNumberOfSharesIssuedInTransaction,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1",
+      "is_correct": false,
+      "playbook_num_tokens": 2082,
+      "playbook_length": 10279
+    },
+    "post_train_result": {
+      "final_answer": "CommonStockParOrStatedValuePerShare,PreferredStockSharesAuthorized,SaleOfStockNumberOfSharesIssuedInTransaction,ShareBasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1",
+      "is_correct": false,
+      "playbook_num_tokens": 2192,
+      "playbook_length": 10823
+    }
+  },
+  {
+    "window": 2,
+    "global_step": 20,
+    "target": "DebtInstrumentCarryingAmount,LongTermDebtFairValue,NumberOfReportableSegments,RestructuringCharges",
+    "pre_train_result": {
+      "final_answer": "DebtInstrumentFaceAmount,DebtInstrumentFairValue,NumberOfReportableSegments,OperatingLeasePayments",
+      "is_correct": false,
+      "playbook_num_tokens": 2192,
+      "playbook_length": 10823
+    },
+    "post_train_result": {
+      "final_answer": "DebtInstrumentFaceAmount,DebtInstrumentFairValue,NumberOfReportableSegments,OperatingLeasePayments",
+      "is_correct": false,
+      "playbook_num_tokens": 2395,
+      "playbook_length": 11785
+    }
+  },
+  {
+    "window": 2,
+    "global_step": 21,
+    "target": "LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,DebtInstrumentBasisSpreadOnVariableRate1",
+    "pre_train_result": {
+      "final_answer": "LineOfCreditFacilityCurrentBorrowingCapacity,LineOfCreditFacilityCurrentBorrowingCapacity,LineOfCreditFacilityCurrentBorrowingCapacity,DebtInstrumentInterestRateStatedPercentage",
+      "is_correct": false,
+      "playbook_num_tokens": 2395,
+      "playbook_length": 11785
+    },
+    "post_train_result": {
+      "final_answer": "LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityInterestRateAtPeriodEnd",
+      "is_correct": false,
+      "playbook_num_tokens": 2530,
+      "playbook_length": 12494
+    }
+  },
+  {
+    "window": 2,
+    "global_step": 22,
+    "target": "NumberOfRealEstateProperties,NumberOfRealEstateProperties,EquityMethodInvestmentOwnershipPercentage,NumberOfRealEstateProperties",
+    "pre_train_result": {
+      "final_answer": "RevenueFromContractWithCustomerIncludingAssessedTax,RevenueFromContractWithCustomerIncludingAssessedTax,EquityMethodInvestmentOwnershipPercentage,NumberOfRealEstateProperties",
+      "is_correct": false,
+      "playbook_num_tokens": 2530,
+      "playbook_length": 12494
+    },
+    "post_train_result": {
+      "final_answer": "RevenueFromContractWithCustomerExcludingAssessedTax,RevenueFromContractWithCustomerExcludingAssessedTax,EquityMethodInvestmentOwnershipPercentage,NumberOfRealEstateProperties",
+      "is_correct": false,
+      "playbook_num_tokens": 2657,
+      "playbook_length": 13129
+    }
+  },
+  {
+    "window": 2,
+    "global_step": 23,
+    "target": "EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1,PropertyPlantAndEquipmentUsefulLife,PropertyPlantAndEquipmentUsefulLife",
+    "pre_train_result": {
+      "final_answer": "ShareBasedCompensation,ShareBasedCompensationArrangementBySharebasedPaymentAwardAwardVestingPeriod1,PropertyPlantAndEquipmentUsefulLife,PropertyPlantAndEquipmentUsefulLife",
+      "is_correct": false,
+      "playbook_num_tokens": 2657,
+      "playbook_length": 13129
+    },
+    "post_train_result": {
+      "final_answer": "EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized, ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1, FiniteLivedIntangibleAssetUsefulLife, FiniteLivedIntangibleAssetUsefulLife",
+      "is_correct": false,
+      "playbook_num_tokens": 2820,
+      "playbook_length": 13928
+    }
+  },
+  {
+    "window": 2,
+    "global_step": 24,
+    "target": "DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,GainsLossesOnExtinguishmentOfDebt,DerivativeNotionalAmount",
+    "pre_train_result": {
+      "final_answer": "DebtInstrumentInterestRateEffectivePercentage,DebtInstrumentInterestRateEffectivePercentage,GainsLossesOnExtinguishmentOfDebt,DebtInstrumentFaceAmount",
+      "is_correct": false,
+      "playbook_num_tokens": 2820,
+      "playbook_length": 13928
+    },
+    "post_train_result": {
+      "final_answer": "DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,GainsLossesOnExtinguishmentOfDebt,DerivativeNotionalAmount",
+      "is_correct": true,
+      "playbook_num_tokens": 2971,
+      "playbook_length": 14669
+    }
+  },
+  {
+    "window": 2,
+    "global_step": 25,
+    "target": "LesseeOperatingLeaseTermOfContract,LesseeOperatingLeaseTermOfContract,LossContingencyAccrualAtCarryingValue,LettersOfCreditOutstandingAmount",
+    "pre_train_result": {
+      "final_answer": "OperatingLeaseWeightedAverageRemainingLeaseTerm1,OperatingLeaseWeightedAverageRemainingLeaseTerm1,AccrualForEnvironmentalLossContingencies,LettersOfCreditOutstandingAmount",
+      "is_correct": false,
+      "playbook_num_tokens": 2971,
+      "playbook_length": 14669
+    },
+    "post_train_result": {
+      "final_answer": "LesseeOperatingLeaseTermOfContract,LesseeOperatingLeaseTermOfContract,LossContingencyAccrualAtCarryingValue,LettersOfCreditOutstandingAmount",
+      "is_correct": true,
+      "playbook_num_tokens": 3133,
+      "playbook_length": 15366
+    }
+  },
+  {
+    "window": 2,
+    "global_step": 26,
+    "target": "DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,DeferredFinanceCostsNet",
+    "pre_train_result": {
+      "final_answer": "DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentCarryingAmount,DebtInstrumentUnamortizedDiscount",
+      "is_correct": false,
+      "playbook_num_tokens": 3133,
+      "playbook_length": 15366
+    },
+    "post_train_result": {
+      "final_answer": "DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentCarryingAmount,DeferredFinanceCostsGross",
+      "is_correct": false,
+      "playbook_num_tokens": 3295,
+      "playbook_length": 16175
+    }
+  },
+  {
+    "window": 2,
+    "global_step": 27,
+    "target": "EquityMethodInvestmentOwnershipPercentage,RevenueFromContractWithCustomerExcludingAssessedTax,RevenueFromContractWithCustomerExcludingAssessedTax,EquityMethodInvestmentOwnershipPercentage",
+    "pre_train_result": {
+      "final_answer": "EquityMethodInvestmentOwnershipPercentage,RevenueFromRelatedParties,RevenueFromRelatedParties,EquityMethodInvestmentOwnershipPercentage",
+      "is_correct": false,
+      "playbook_num_tokens": 3295,
+      "playbook_length": 16175
+    },
+    "post_train_result": {
+      "final_answer": "EquityMethodInvestmentOwnershipPercentage,RevenueFromRelatedParties,RevenueFromContractWithCustomerIncludingAssessedTax,EquityMethodInvestmentOwnershipPercentage",
+      "is_correct": false,
+      "playbook_num_tokens": 3400,
+      "playbook_length": 16693
+    }
+  },
+  {
+    "window": 2,
+    "global_step": 28,
+    "target": "ConcentrationRiskPercentage1,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriodWeightedAverageGrantDateFairValue",
+    "pre_train_result": {
+      "final_answer": "Revenues,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,SaleOfStockPricePerShare",
+      "is_correct": false,
+      "playbook_num_tokens": 3400,
+      "playbook_length": 16693
+    },
+    "post_train_result": {
+      "final_answer": "Revenues,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,SharePrice",
+      "is_correct": false,
+      "playbook_num_tokens": 3507,
+      "playbook_length": 17230
+    }
+  },
+  {
+    "window": 2,
+    "global_step": 29,
+    "target": "IncomeTaxExpenseBenefit,EffectiveIncomeTaxRateContinuingOperations,EffectiveIncomeTaxRateContinuingOperations,UnrecognizedTaxBenefits",
+    "pre_train_result": {
+      "final_answer": "IncomeTaxExpenseBenefit,EffectiveIncomeTaxRateContinuingOperations,EffectiveIncomeTaxRateContinuingOperations,UnrecognizedTaxBenefits",
+      "is_correct": true,
+      "playbook_num_tokens": 3507,
+      "playbook_length": 17230
+    },
+    "post_train_result": {
+      "final_answer": "IncomeTaxExpenseBenefit,EffectiveIncomeTaxRateContinuingOperations,EffectiveIncomeTaxRateContinuingOperations,UnrecognizedTaxBenefits",
+      "is_correct": true,
+      "playbook_num_tokens": 3563,
+      "playbook_length": 17516
+    }
+  },
+  {
+    "window": 2,
+    "global_step": 30,
+    "target": "RestructuringCharges,BusinessCombinationConsiderationTransferred1,BusinessCombinationConsiderationTransferred1,AcquiredFiniteLivedIntangibleAssetsWeightedAverageUsefulLife",
+    "pre_train_result": {
+      "final_answer": "RestructuringCharges,BusinessCombinationAcquisitionRelatedCosts,BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedIntangibleAssetsOtherThanGoodwill,FiniteLivedIntangibleAssetUsefulLife",
+      "is_correct": false,
+      "playbook_num_tokens": 3563,
+      "playbook_length": 17516
+    },
+    "post_train_result": {
+      "final_answer": "RestructuringCharges,BusinessCombinationAcquisitionRelatedCosts,BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedIntangibleAssetsOtherThanGoodwill,AcquiredFiniteLivedIntangibleAssetsWeightedAverageUsefulLife",
+      "is_correct": false,
+      "playbook_num_tokens": 3680,
+      "playbook_length": 18066
+    }
+  },
+  {
+    "window": 3,
+    "global_step": 31,
+    "target": "EquityMethodInvestmentOwnershipPercentage,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount,PaymentsToAcquireBusinessesGross",
+    "pre_train_result": {
+      "final_answer": "EquityMethodInvestmentOwnershipPercentage, AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount, StockRepurchasedDuringPeriodShares, PaymentsToAcquireBusinessesNetOfCashAcquired",
+      "is_correct": false,
+      "playbook_num_tokens": 3680,
+      "playbook_length": 18066
+    },
+    "post_train_result": {
+      "final_answer": "EquityMethodInvestmentOwnershipPercentage, AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount, StockRepurchasedDuringPeriodShares, PaymentsToAcquireBusinessesGross",
+      "is_correct": false,
+      "playbook_num_tokens": 3840,
+      "playbook_length": 18800
+    }
+  },
+  {
+    "window": 3,
+    "global_step": 32,
+    "target": "DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage",
+    "pre_train_result": {
+      "final_answer": "DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage",
+      "is_correct": true,
+      "playbook_num_tokens": 3840,
+      "playbook_length": 18800
+    },
+    "post_train_result": {
+      "final_answer": "DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage",
+      "is_correct": true,
+      "playbook_num_tokens": 3958,
+      "playbook_length": 19424
+    }
+  },
+  {
+    "window": 3,
+    "global_step": 33,
+    "target": "AllocatedShareBasedCompensationExpense,AllocatedShareBasedCompensationExpense,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber",
+    "pre_train_result": {
+      "final_answer": "AllocatedShareBasedCompensationExpense,AllocatedShareBasedCompensationExpense,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant",
+      "is_correct": false,
+      "playbook_num_tokens": 3958,
+      "playbook_length": 19424
+    },
+    "post_train_result": {
+      "final_answer": "AllocatedShareBasedCompensationExpense,AllocatedShareBasedCompensationExpense,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant",
+      "is_correct": false,
+      "playbook_num_tokens": 4099,
+      "playbook_length": 20093
+    }
+  },
+  {
+    "window": 3,
+    "global_step": 34,
+    "target": "DebtInstrumentRedemptionPricePercentage,DebtInstrumentInterestRateEffectivePercentage,DebtInstrumentRedemptionPricePercentage,DebtInstrumentInterestRateStatedPercentage",
+    "pre_train_result": {
+      "final_answer": "DebtInstrumentFaceAmount,DebtInstrumentInterestRateEffectivePercentage,DebtInstrumentFaceAmount,DebtInstrumentInterestRateStatedPercentage",
+      "is_correct": false,
+      "playbook_num_tokens": 4099,
+      "playbook_length": 20093
+    },
+    "post_train_result": {
+      "final_answer": "DebtInstrumentFaceAmount,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentFaceAmount,DebtInstrumentInterestRateStatedPercentage",
+      "is_correct": false,
+      "playbook_num_tokens": 4202,
+      "playbook_length": 20601
+    }
+  },
+  {
+    "window": 3,
+    "global_step": 35,
+    "target": "DebtInstrumentUnamortizedDiscount,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentUnamortizedDiscount,DebtInstrumentInterestRateStatedPercentage",
+    "pre_train_result": {
+      "final_answer": "DebtInstrumentUnamortizedDiscount,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentUnamortizedDiscount,DebtInstrumentInterestRateStatedPercentage",
+      "is_correct": true,
+      "playbook_num_tokens": 4202,
+      "playbook_length": 20601
+    },
+    "post_train_result": {
+      "final_answer": "DebtInstrumentUnamortizedDiscount,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentUnamortizedDiscount,DebtInstrumentInterestRateStatedPercentage",
+      "is_correct": true,
+      "playbook_num_tokens": 4363,
+      "playbook_length": 21394
+    }
+  },
+  {
+    "window": 3,
+    "global_step": 36,
+    "target": "MinorityInterestOwnershipPercentageByNoncontrollingOwners,MinorityInterestOwnershipPercentageByNoncontrollingOwners,MinorityInterestOwnershipPercentageByNoncontrollingOwners,OperatingLeaseRightOfUseAsset",
+    "pre_train_result": {
+      "final_answer": "MinorityInterestOwnershipPercentageByParent,MinorityInterestOwnershipPercentageByParent,MinorityInterestOwnershipPercentageByParent,OperatingLeaseRightOfUseAsset",
+      "is_correct": false,
+      "playbook_num_tokens": 4363,
+      "playbook_length": 21394
+    },
+    "post_train_result": {
+      "final_answer": "MinorityInterestOwnershipPercentageByNoncontrollingOwners,MinorityInterestOwnershipPercentageByParent,MinorityInterestOwnershipPercentageByNoncontrollingOwners,OperatingLeaseRightOfUseAsset",
+      "is_correct": false,
+      "playbook_num_tokens": 4426,
+      "playbook_length": 21714
+    }
+  },
+  {
+    "window": 3,
+    "global_step": 37,
+    "target": "NumberOfRealEstateProperties,MinorityInterestOwnershipPercentageByParent,NumberOfRealEstateProperties,MinorityInterestOwnershipPercentageByParent",
+    "pre_train_result": {
+      "final_answer": "NumberOfRealEstateProperties,EquityMethodInvestmentOwnershipPercentage,NumberOfRealEstateProperties,BusinessAcquisitionPercentageOfVotingInterestsAcquired",
+      "is_correct": false,
+      "playbook_num_tokens": 4426,
+      "playbook_length": 21714
+    },
+    "post_train_result": {
+      "final_answer": "NumberOfRealEstateProperties,EquityMethodInvestmentOwnershipPercentage,NumberOfRealEstateProperties,BusinessAcquisitionPercentageOfVotingInterestsAcquired",
+      "is_correct": false,
+      "playbook_num_tokens": 4484,
+      "playbook_length": 22027
+    }
+  },
+  {
+    "window": 3,
+    "global_step": 38,
+    "target": "DeferredFinanceCostsGross,DeferredFinanceCostsNet,DebtInstrumentInterestRateEffectivePercentage,DebtInstrumentInterestRateEffectivePercentage",
+    "pre_train_result": {
+      "final_answer": "DeferredFinanceCostsGross,DeferredFinanceCostsNet,DebtInstrumentInterestRateEffectivePercentage,DebtInstrumentInterestRateEffectivePercentage",
+      "is_correct": true,
+      "playbook_num_tokens": 4484,
+      "playbook_length": 22027
+    },
+    "post_train_result": {
+      "final_answer": "DeferredFinanceCostsGross,DeferredFinanceCostsNet,DebtInstrumentInterestRateEffectivePercentage,DebtInstrumentInterestRateEffectivePercentage",
+      "is_correct": true,
+      "playbook_num_tokens": 4575,
+      "playbook_length": 22520
+    }
+  },
+  {
+    "window": 3,
+    "global_step": 39,
+    "target": "AmortizationOfIntangibleAssets,DebtInstrumentFaceAmount,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentFaceAmount",
+    "pre_train_result": {
+      "final_answer": "AmortizationOfFinancingCosts,DebtInstrumentFaceAmount,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentFaceAmount",
+      "is_correct": false,
+      "playbook_num_tokens": 4575,
+      "playbook_length": 22520
+    },
+    "post_train_result": {
+      "final_answer": "AmortizationOfIntangibleAssets,DebtInstrumentFaceAmount,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentFaceAmount",
+      "is_correct": true,
+      "playbook_num_tokens": 4641,
+      "playbook_length": 22823
+    }
+  },
+  {
+    "window": 3,
+    "global_step": 40,
+    "target": "LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,DebtInstrumentInterestRateEffectivePercentage,LineOfCreditFacilityMaximumBorrowingCapacity",
+    "pre_train_result": {
+      "final_answer": "DebtInstrumentFaceAmount,DebtInstrumentFaceAmount,DebtInstrumentInterestRateStatedPercentage,LineOfCreditFacilityMaximumBorrowingCapacity",
+      "is_correct": false,
+      "playbook_num_tokens": 4641,
+      "playbook_length": 22823
+    },
+    "post_train_result": {
+      "final_answer": "DebtInstrumentFaceAmount,DebtInstrumentFaceAmount,DebtInstrumentInterestRateStatedPercentage,LineOfCreditFacilityMaximumBorrowingCapacity",
+      "is_correct": false,
+      "playbook_num_tokens": 4786,
+      "playbook_length": 23587
+    }
+  },
+  {
+    "window": 3,
+    "global_step": 41,
+    "target": "ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsExercisesInPeriodTotalIntrinsicValue,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue",
+    "pre_train_result": {
+      "final_answer": "ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsExercisesInPeriodTotalIntrinsicValue,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue",
+      "is_correct": false,
+      "playbook_num_tokens": 4786,
+      "playbook_length": 23587
+    },
+    "post_train_result": {
+      "final_answer": "ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsExercisesInPeriodTotalIntrinsicValue,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue",
+      "is_correct": true,
+      "playbook_num_tokens": 4874,
+      "playbook_length": 24033
+    }
+  },
+  {
+    "window": 3,
+    "global_step": 42,
+    "target": "DebtInstrumentTerm,LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,OperatingLeaseWeightedAverageRemainingLeaseTerm1",
+    "pre_train_result": {
+      "final_answer": "DebtInstrumentMaturityDate,LineOfCreditFacilityCurrentBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,OperatingLeaseWeightedAverageRemainingLeaseTerm1",
+      "is_correct": false,
+      "playbook_num_tokens": 4874,
+      "playbook_length": 24033
+    },
+    "post_train_result": {
+      "final_answer": "DebtInstrumentTerm,LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,OperatingLeaseWeightedAverageRemainingLeaseTerm1",
+      "is_correct": true,
+      "playbook_num_tokens": 5048,
+      "playbook_length": 24805
+    }
+  },
+  {
+    "window": 3,
+    "global_step": 43,
+    "target": "DebtInstrumentMaturityDate,DebtInstrumentMaturityDate,DebtInstrumentMaturityDate,DebtInstrumentBasisSpreadOnVariableRate1",
+    "pre_train_result": {
+      "final_answer": "DebtInstrumentMaturityDate, , , DebtInstrumentInterestRateStatedPercentage",
+      "is_correct": false,
+      "playbook_num_tokens": 5048,
+      "playbook_length": 24805
+    },
+    "post_train_result": {
+      "final_answer": "DebtInstrumentMaturityDate,DebtInstrumentMaturityDate,,DebtInstrumentBasisSpreadOnVariableRate1",
+      "is_correct": false,
+      "playbook_num_tokens": 5204,
+      "playbook_length": 25525
+    }
+  },
+  {
+    "window": 3,
+    "global_step": 44,
+    "target": "OperatingLeaseWeightedAverageDiscountRatePercent,DerivativeNotionalAmount,DebtInstrumentFairValue,DebtInstrumentCarryingAmount",
+    "pre_train_result": {
+      "final_answer": "OperatingLeaseWeightedAverageDiscountRatePercent,DerivativeNotionalAmount,LongTermDebtFairValue,DebtInstrumentFaceAmount",
+      "is_correct": false,
+      "playbook_num_tokens": 5204,
+      "playbook_length": 25525
+    },
+    "post_train_result": {
+      "final_answer": "OperatingLeaseWeightedAverageDiscountRatePercent,DerivativeNotionalAmount,LongTermDebtFairValue,DebtInstrumentFaceAmount",
+      "is_correct": false,
+      "playbook_num_tokens": 5309,
+      "playbook_length": 26069
+    }
+  },
+  {
+    "window": 3,
+    "global_step": 45,
+    "target": "ProceedsFromIssuanceOfCommonStock,StockIssuedDuringPeriodSharesNewIssues,StockIssuedDuringPeriodSharesNewIssues,StockIssuedDuringPeriodSharesNewIssues",
+    "pre_train_result": {
+      "final_answer": "SaleOfStockPricePerShare,SaleOfStockNumberOfSharesIssuedInTransaction,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant",
+      "is_correct": false,
+      "playbook_num_tokens": 5309,
+      "playbook_length": 26069
+    },
+    "post_train_result": {
+      "final_answer": "SaleOfStockPricePerShare,SaleOfStockNumberOfSharesIssuedInTransaction,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized",
+      "is_correct": false,
+      "playbook_num_tokens": 5408,
+      "playbook_length": 26633
+    }
+  },
+  {
+    "window": 4,
+    "global_step": 46,
+    "target": "DebtInstrumentInterestRateEffectivePercentage,DebtInstrumentBasisSpreadOnVariableRate1,DebtInstrumentBasisSpreadOnVariableRate1,LineOfCreditFacilityMaximumBorrowingCapacity",
+    "pre_train_result": {
+      "final_answer": "DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,LineOfCreditFacilityCurrentBorrowingCapacity",
+      "is_correct": false,
+      "playbook_num_tokens": 5408,
+      "playbook_length": 26633
+    },
+    "post_train_result": {
+      "final_answer": "DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,LineOfCreditFacilityCurrentBorrowingCapacity",
+      "is_correct": false,
+      "playbook_num_tokens": 5566,
+      "playbook_length": 27384
+    }
+  },
+  {
+    "window": 4,
+    "global_step": 47,
+    "target": "AllocatedShareBasedCompensationExpense,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized",
+    "pre_train_result": {
+      "final_answer": "EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1",
+      "is_correct": false,
+      "playbook_num_tokens": 5566,
+      "playbook_length": 27384
+    },
+    "post_train_result": {
+      "final_answer": "AllocatedShareBasedCompensationExpense,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1",
+      "is_correct": false,
+      "playbook_num_tokens": 5673,
+      "playbook_length": 27923
+    }
+  },
+  {
+    "window": 4,
+    "global_step": 48,
+    "target": "DebtInstrumentInterestRateStatedPercentage,DebtInstrumentFaceAmount,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentFaceAmount",
+    "pre_train_result": {
+      "final_answer": "DebtInstrumentInterestRateStatedPercentage,DebtInstrumentFaceAmount,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentFaceAmount",
+      "is_correct": true,
+      "playbook_num_tokens": 5673,
+      "playbook_length": 27923
+    },
+    "post_train_result": {
+      "final_answer": "DebtInstrumentInterestRateStatedPercentage,DebtInstrumentFaceAmount,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentFaceAmount",
+      "is_correct": true,
+      "playbook_num_tokens": 5771,
+      "playbook_length": 28452
+    }
+  },
+  {
+    "window": 4,
+    "global_step": 49,
+    "target": "CommonStockParOrStatedValuePerShare,BusinessCombinationAcquisitionRelatedCosts,ConcentrationRiskPercentage1,RevenueFromContractWithCustomerExcludingAssessedTax",
+    "pre_train_result": {
+      "final_answer": "CommonStockParOrStatedValuePerShare, BusinessCombinationAcquisitionRelatedCosts, Revenues, RevenueFromContractWithCustomerIncludingAssessedTax",
+      "is_correct": false,
+      "playbook_num_tokens": 5771,
+      "playbook_length": 28452
+    },
+    "post_train_result": {
+      "final_answer": "CommonStockParOrStatedValuePerShare,BusinessCombinationAcquisitionRelatedCosts,ConcentrationRiskPercentage1,Revenues",
+      "is_correct": false,
+      "playbook_num_tokens": 5906,
+      "playbook_length": 29129
+    }
+  },
+  {
+    "window": 4,
+    "global_step": 50,
+    "target": "NumberOfReportableSegments,MinorityInterestOwnershipPercentageByParent,CommonStockDividendsPerShareDeclared,NumberOfReportableSegments",
+    "pre_train_result": {
+      "final_answer": "NumberOfReportableSegments, EquityMethodInvestmentOwnershipPercentage, CommonStockDividendsPerShareDeclared, NumberOfReportableSegments",
+      "is_correct": false,
+      "playbook_num_tokens": 5906,
+      "playbook_length": 29129
+    },
+    "post_train_result": {
+      "final_answer": "NumberOfReportableSegments,MinorityInterestOwnershipPercentageByParent,CommonStockDividendsPerShareDeclared,NumberOfReportableSegments",
+      "is_correct": true,
+      "playbook_num_tokens": 6026,
+      "playbook_length": 29751
+    }
+  },
+  {
+    "window": 4,
+    "global_step": 51,
+    "target": "StockRepurchaseProgramAuthorizedAmount1,StockRepurchasedAndRetiredDuringPeriodShares,StockRepurchasedAndRetiredDuringPeriodShares,StockRepurchasedAndRetiredDuringPeriodShares",
+    "pre_train_result": {
+      "final_answer": "CommonStockDividendsPerShareDeclared,StockIssuedDuringPeriodSharesNewIssues,StockIssuedDuringPeriodSharesNewIssues,StockIssuedDuringPeriodSharesNewIssues",
+      "is_correct": false,
+      "playbook_num_tokens": 6026,
+      "playbook_length": 29751
+    },
+    "post_train_result": {
+      "final_answer": "StockRepurchaseProgramAuthorizedAmount1,StockIssuedDuringPeriodSharesNewIssues,StockIssuedDuringPeriodSharesNewIssues,StockRepurchasedDuringPeriodShares",
+      "is_correct": false,
+      "playbook_num_tokens": 6161,
+      "playbook_length": 30449
+    }
+  },
+  {
+    "window": 4,
+    "global_step": 52,
+    "target": "EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1",
+    "pre_train_result": {
+      "final_answer": "EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1",
+      "is_correct": false,
+      "playbook_num_tokens": 6161,
+      "playbook_length": 30449
+    },
+    "post_train_result": {
+      "final_answer": "EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1",
+      "is_correct": false,
+      "playbook_num_tokens": 6247,
+      "playbook_length": 30912
+    }
+  },
+  {
+    "window": 4,
+    "global_step": 53,
+    "target": "ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsExercisesInPeriodTotalIntrinsicValue",
+    "pre_train_result": {
+      "final_answer": "ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant,SharePrice",
+      "is_correct": false,
+      "playbook_num_tokens": 6247,
+      "playbook_length": 30912
+    },
+    "post_train_result": {
+      "final_answer": "ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant,SharePrice",
+      "is_correct": false,
+      "playbook_num_tokens": 6349,
+      "playbook_length": 31437
+    }
+  },
+  {
+    "window": 4,
+    "global_step": 54,
+    "target": "ConcentrationRiskPercentage1,RestructuringAndRelatedCostExpectedCost1,RestructuringAndRelatedCostExpectedCost1,BusinessCombinationConsiderationTransferred1",
+    "pre_train_result": {
+      "final_answer": "Revenues, RestructuringCharges, RestructuringCharges, PaymentsToAcquireBusinessesNetOfCashAcquired",
+      "is_correct": false,
+      "playbook_num_tokens": 6349,
+      "playbook_length": 31437
+    },
+    "post_train_result": {
+      "final_answer": "Revenues, RestructuringCharges, RestructuringCharges, PaymentsToAcquireBusinessesGross",
+      "is_correct": false,
+      "playbook_num_tokens": 6584,
+      "playbook_length": 32663
+    }
+  },
+  {
+    "window": 4,
+    "global_step": 55,
+    "target": "CommonStockParOrStatedValuePerShare,BusinessAcquisitionEquityInterestsIssuedOrIssuableNumberOfSharesIssued,CommonStockParOrStatedValuePerShare,RevenueFromContractWithCustomerExcludingAssessedTax",
+    "pre_train_result": {
+      "final_answer": "CommonStockParOrStatedValuePerShare,BusinessAcquisitionPercentageOfVotingInterestsAcquired,CommonStockParOrStatedValuePerShare,Revenues",
+      "is_correct": false,
+      "playbook_num_tokens": 6584,
+      "playbook_length": 32663
+    },
+    "post_train_result": {
+      "final_answer": "CommonStockParOrStatedValuePerShare,BusinessAcquisitionPercentageOfVotingInterestsAcquired,CommonStockParOrStatedValuePerShare,Revenues",
+      "is_correct": false,
+      "playbook_num_tokens": 6738,
+      "playbook_length": 33471
+    }
+  },
+  {
+    "window": 4,
+    "global_step": 56,
+    "target": "CommonStockParOrStatedValuePerShare,CommonStockCapitalSharesReservedForFutureIssuance,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1",
+    "pre_train_result": {
+      "final_answer": "CommonStockParOrStatedValuePerShare,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1",
+      "is_correct": false,
+      "playbook_num_tokens": 6738,
+      "playbook_length": 33471
+    },
+    "post_train_result": {
+      "final_answer": "CommonStockParOrStatedValuePerShare,CommonStockCapitalSharesReservedForFutureIssuance,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodWeightedAverageGrantDateFairValue,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1",
+      "is_correct": true,
+      "playbook_num_tokens": 6832,
+      "playbook_length": 33933
+    }
+  },
+  {
+    "window": 4,
+    "global_step": 57,
+    "target": "DebtInstrumentConvertibleConversionPrice1,GainsLossesOnExtinguishmentOfDebt,GainsLossesOnExtinguishmentOfDebt,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1",
+    "pre_train_result": {
+      "final_answer": "SaleOfStockPricePerShare,GainsLossesOnExtinguishmentOfDebt,GainsLossesOnExtinguishmentOfDebt,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1",
+      "is_correct": false,
+      "playbook_num_tokens": 6832,
+      "playbook_length": 33933
+    },
+    "post_train_result": {
+      "final_answer": "SaleOfStockPricePerShare,GainsLossesOnExtinguishmentOfDebt,GainsLossesOnExtinguishmentOfDebt,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1",
+      "is_correct": false,
+      "playbook_num_tokens": 6956,
+      "playbook_length": 34529
+    }
+  },
+  {
+    "window": 4,
+    "global_step": 58,
+    "target": "RevenueRemainingPerformanceObligation,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1,EffectiveIncomeTaxRateContinuingOperations",
+    "pre_train_result": {
+      "final_answer": "RevenueFromContractWithCustomerExcludingAssessedTax,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1,EffectiveIncomeTaxRateContinuingOperations",
+      "is_correct": false,
+      "playbook_num_tokens": 6956,
+      "playbook_length": 34529
+    },
+    "post_train_result": {
+      "final_answer": "RevenueFromContractWithCustomerExcludingAssessedTax,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1,EffectiveIncomeTaxRateContinuingOperations",
+      "is_correct": false,
+      "playbook_num_tokens": 7083,
+      "playbook_length": 35183
+    }
+  },
+  {
+    "window": 4,
+    "global_step": 59,
+    "target": "ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant,SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingRightsPercentage,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1",
+    "pre_train_result": {
+      "final_answer": "ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingRightsPercentage,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1",
+      "is_correct": true,
+      "playbook_num_tokens": 7083,
+      "playbook_length": 35183
+    },
+    "post_train_result": {
+      "final_answer": "ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingRightsPercentage,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1",
+      "is_correct": true,
+      "playbook_num_tokens": 7176,
+      "playbook_length": 35638
+    }
+  },
+  {
+    "window": 4,
+    "global_step": 60,
+    "target": "DebtInstrumentFaceAmount,DebtInstrumentBasisSpreadOnVariableRate1,ClassOfWarrantOrRightExercisePriceOfWarrantsOrRights1,DebtInstrumentFaceAmount",
+    "pre_train_result": {
+      "final_answer": "DebtInstrumentFaceAmount,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentConvertibleConversionPrice1,DebtInstrumentFaceAmount",
+      "is_correct": false,
+      "playbook_num_tokens": 7176,
+      "playbook_length": 35638
+    },
+    "post_train_result": {
+      "final_answer": "DebtInstrumentFaceAmount,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentConvertibleConversionPrice1,DebtInstrumentFaceAmount",
+      "is_correct": false,
+      "playbook_num_tokens": 7385,
+      "playbook_length": 36663
+    }
+  },
+  {
+    "window": 5,
+    "global_step": 61,
+    "target": "SaleOfStockNumberOfSharesIssuedInTransaction,SaleOfStockPricePerShare,LesseeOperatingLeaseTermOfContract,LesseeOperatingLeaseRenewalTerm",
+    "pre_train_result": {
+      "final_answer": "SaleOfStockNumberOfSharesIssuedInTransaction,SaleOfStockPricePerShare,LesseeOperatingLeaseTermOfContract,LesseeOperatingLeaseRenewalTerm",
+      "is_correct": true,
+      "playbook_num_tokens": 7385,
+      "playbook_length": 36663
+    },
+    "post_train_result": {
+      "final_answer": "SaleOfStockNumberOfSharesIssuedInTransaction,SaleOfStockPricePerShare,LesseeOperatingLeaseTermOfContract,LesseeOperatingLeaseRenewalTerm",
+      "is_correct": true,
+      "playbook_num_tokens": 7469,
+      "playbook_length": 37107
+    }
+  },
+  {
+    "window": 5,
+    "global_step": 62,
+    "target": "DebtInstrumentCarryingAmount,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentTerm,DefinedBenefitPlanContributionsByEmployer",
+    "pre_train_result": {
+      "final_answer": "DebtInstrumentFaceAmount,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentTerm,DefinedContributionPlanCostRecognized",
+      "is_correct": false,
+      "playbook_num_tokens": 7469,
+      "playbook_length": 37107
+    },
+    "post_train_result": {
+      "final_answer": "DebtInstrumentFaceAmount,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentTerm,DefinedBenefitPlanContributionsByEmployer",
+      "is_correct": false,
+      "playbook_num_tokens": 7677,
+      "playbook_length": 38101
+    }
+  },
+  {
+    "window": 5,
+    "global_step": 63,
+    "target": "OperatingLeaseExpense,OperatingLeaseExpense,SaleOfStockNumberOfSharesIssuedInTransaction,SaleOfStockPricePerShare",
+    "pre_train_result": {
+      "final_answer": "OperatingLeaseExpense,OperatingLeaseExpense,BusinessAcquisitionEquityInterestsIssuedOrIssuableNumberOfSharesIssued,SaleOfStockPricePerShare",
+      "is_correct": false,
+      "playbook_num_tokens": 7677,
+      "playbook_length": 38101
+    },
+    "post_train_result": {
+      "final_answer": "OperatingLeaseExpense,OperatingLeaseExpense,BusinessAcquisitionPercentageOfVotingInterestsAcquired,SaleOfStockPricePerShare",
+      "is_correct": false,
+      "playbook_num_tokens": 7732,
+      "playbook_length": 38405
+    }
+  },
+  {
+    "window": 5,
+    "global_step": 64,
+    "target": "AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount",
+    "pre_train_result": {
+      "final_answer": "BusinessAcquisitionPercentageOfVotingInterestsAcquired,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodGross,BusinessAcquisitionPercentageOfVotingInterestsAcquired",
+      "is_correct": false,
+      "playbook_num_tokens": 7732,
+      "playbook_length": 38405
+    },
+    "post_train_result": {
+      "final_answer": "BusinessAcquisitionEquityInterestsIssuedOrIssuableNumberOfSharesIssued,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber,ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsGrantsInPeriodGross,BusinessAcquisitionEquityInterestsIssuedOrIssuableNumberOfSharesIssued",
+      "is_correct": false,
+      "playbook_num_tokens": 7866,
+      "playbook_length": 39057
+    }
+  },
+  {
+    "window": 5,
+    "global_step": 65,
+    "target": "AllocatedShareBasedCompensationExpense,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,SharebasedCompensationArrangementBySharebasedPaymentAwardExpirationPeriod,SharebasedCompensationArrangementBySharebasedPaymentAwardExpirationPeriod",
+    "pre_train_result": {
+      "final_answer": "AllocatedShareBasedCompensationExpense,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,SharebasedCompensationArrangementBySharebasedPaymentAwardExpirationPeriod,SharebasedCompensationArrangementBySharebasedPaymentAwardExpirationPeriod",
+      "is_correct": true,
+      "playbook_num_tokens": 7866,
+      "playbook_length": 39057
+    },
+    "post_train_result": {
+      "final_answer": "AllocatedShareBasedCompensationExpense,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,ShareBasedCompensationArrangementByShareBasedPaymentAwardExpirationPeriod,ShareBasedCompensationArrangementByShareBasedPaymentAwardExpirationPeriod",
+      "is_correct": true,
+      "playbook_num_tokens": 8007,
+      "playbook_length": 39748
+    }
+  },
+  {
+    "window": 5,
+    "global_step": 66,
+    "target": "LongTermDebt,DebtInstrumentUnamortizedDiscount,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage",
+    "pre_train_result": {
+      "final_answer": "DebtInstrumentCarryingAmount,DebtInstrumentUnamortizedDiscount,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage",
+      "is_correct": false,
+      "playbook_num_tokens": 8007,
+      "playbook_length": 39748
+    },
+    "post_train_result": {
+      "final_answer": "DebtInstrumentCarryingAmount,DebtInstrumentUnamortizedDiscount,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage",
+      "is_correct": false,
+      "playbook_num_tokens": 8187,
+      "playbook_length": 40617
+    }
+  },
+  {
+    "window": 5,
+    "global_step": 67,
+    "target": "LineOfCredit,LineOfCredit,LineOfCredit,RepaymentsOfDebt",
+    "pre_train_result": {
+      "final_answer": "DebtInstrumentFaceAmount,DebtInstrumentFaceAmount,DebtInstrumentFaceAmount,DebtInstrumentFaceAmount",
+      "is_correct": false,
+      "playbook_num_tokens": 8187,
+      "playbook_length": 40617
+    },
+    "post_train_result": {
+      "final_answer": "DebtInstrumentFaceAmount,DebtInstrumentFaceAmount,DebtInstrumentFaceAmount,RepaymentsOfDebt",
+      "is_correct": false,
+      "playbook_num_tokens": 8311,
+      "playbook_length": 41241
+    }
+  },
+  {
+    "window": 5,
+    "global_step": 68,
+    "target": "PublicUtilitiesRequestedRateIncreaseDecreaseAmount,PublicUtilitiesRequestedRateIncreaseDecreaseAmount,GuaranteeObligationsMaximumExposure,LossContingencyPendingClaimsNumber",
+    "pre_train_result": {
+      "final_answer": "Revenues, Revenues, GuaranteeObligationsMaximumExposure, LossContingencyPendingClaimsNumber",
+      "is_correct": false,
+      "playbook_num_tokens": 8311,
+      "playbook_length": 41241
+    },
+    "post_train_result": {
+      "final_answer": "Revenues,Revenues,GuaranteeObligationsMaximumExposure,LossContingencyPendingClaimsNumber",
+      "is_correct": false,
+      "playbook_num_tokens": 8441,
+      "playbook_length": 41957
+    }
+  },
+  {
+    "window": 5,
+    "global_step": 69,
+    "target": "ProceedsFromIssuanceOfCommonStock,DebtInstrumentFaceAmount,DeferredFinanceCostsGross,DebtInstrumentCarryingAmount",
+    "pre_train_result": {
+      "final_answer": "DebtInstrumentFairValue,DebtInstrumentFaceAmount,DeferredFinanceCostsGross,DebtInstrumentFaceAmount",
+      "is_correct": false,
+      "playbook_num_tokens": 8441,
+      "playbook_length": 41957
+    },
+    "post_train_result": {
+      "final_answer": "DebtInstrumentFairValue,DebtInstrumentFaceAmount,DeferredFinanceCostsGross,DebtInstrumentFaceAmount",
+      "is_correct": false,
+      "playbook_num_tokens": 8529,
+      "playbook_length": 42447
+    }
+  },
+  {
+    "window": 5,
+    "global_step": 70,
+    "target": "EffectiveIncomeTaxRateReconciliationAtFederalStatutoryIncomeTaxRate,DefinedBenefitPlanContributionsByEmployer,DefinedBenefitPlanContributionsByEmployer,DefinedBenefitPlanContributionsByEmployer",
+    "pre_train_result": {
+      "final_answer": "EffectiveIncomeTaxRateContinuingOperations,DefinedContributionPlanCostRecognized,DefinedContributionPlanCostRecognized,OperatingLeasePayments",
+      "is_correct": false,
+      "playbook_num_tokens": 8529,
+      "playbook_length": 42447
+    },
+    "post_train_result": {
+      "final_answer": "EffectiveIncomeTaxRateContinuingOperations,DefinedContributionPlanCostRecognized,DefinedContributionPlanCostRecognized,OperatingLeasePayments",
+      "is_correct": false,
+      "playbook_num_tokens": 8646,
+      "playbook_length": 43053
+    }
+  },
+  {
+    "window": 5,
+    "global_step": 71,
+    "target": "EquityMethodInvestmentOwnershipPercentage,EquityMethodInvestmentOwnershipPercentage,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount",
+    "pre_train_result": {
+      "final_answer": "EquityMethodInvestmentOwnershipPercentage,EquityMethodInvestmentOwnershipPercentage,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount",
+      "is_correct": true,
+      "playbook_num_tokens": 8646,
+      "playbook_length": 43053
+    },
+    "post_train_result": {
+      "final_answer": "EquityMethodInvestmentOwnershipPercentage,EquityMethodInvestmentOwnershipPercentage,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount",
+      "is_correct": true,
+      "playbook_num_tokens": 8751,
+      "playbook_length": 43576
+    }
+  },
+  {
+    "window": 5,
+    "global_step": 72,
+    "target": "DebtInstrumentBasisSpreadOnVariableRate1,DebtInstrumentBasisSpreadOnVariableRate1,DebtInstrumentBasisSpreadOnVariableRate1,LineOfCreditFacilityMaximumBorrowingCapacity",
+    "pre_train_result": {
+      "final_answer": "DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,LineOfCreditFacilityMaximumBorrowingCapacity",
+      "is_correct": false,
+      "playbook_num_tokens": 8751,
+      "playbook_length": 43576
+    },
+    "post_train_result": {
+      "final_answer": "DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,LineOfCreditFacilityMaximumBorrowingCapacity",
+      "is_correct": false,
+      "playbook_num_tokens": 8854,
+      "playbook_length": 44081
+    }
+  },
+  {
+    "window": 5,
+    "global_step": 73,
+    "target": "NumberOfReportableSegments,Goodwill,Goodwill,LineOfCreditFacilityMaximumBorrowingCapacity",
+    "pre_train_result": {
+      "final_answer": "NumberOfReportableSegments,Goodwill,Goodwill,LineOfCreditFacilityMaximumBorrowingCapacity",
+      "is_correct": true,
+      "playbook_num_tokens": 8854,
+      "playbook_length": 44081
+    },
+    "post_train_result": {
+      "final_answer": "NumberOfReportableSegments,Goodwill,Goodwill,LineOfCreditFacilityMaximumBorrowingCapacity",
+      "is_correct": true,
+      "playbook_num_tokens": 8993,
+      "playbook_length": 44804
+    }
+  },
+  {
+    "window": 5,
+    "global_step": 74,
+    "target": "ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedInPeriodTotalFairValue",
+    "pre_train_result": {
+      "final_answer": "ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedInPeriodTotalFairValue",
+      "is_correct": false,
+      "playbook_num_tokens": 8993,
+      "playbook_length": 44804
+    },
+    "post_train_result": {
+      "final_answer": "ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsVestedInPeriodTotalFairValue",
+      "is_correct": false,
+      "playbook_num_tokens": 9081,
+      "playbook_length": 45232
+    }
+  },
+  {
+    "window": 5,
+    "global_step": 75,
+    "target": "SharebasedCompensationArrangementBySharebasedPaymentAwardExpirationPeriod,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensation",
+    "pre_train_result": {
+      "final_answer": "ShareBasedCompensationArrangementByShareBasedPaymentAwardExpirationPeriod,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingRightsPercentage,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized",
+      "is_correct": false,
+      "playbook_num_tokens": 9081,
+      "playbook_length": 45232
+    },
+    "post_train_result": {
+      "final_answer": "ShareBasedCompensationArrangementByShareBasedPaymentAwardExpirationPeriod,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensation",
+      "is_correct": true,
+      "playbook_num_tokens": 9246,
+      "playbook_length": 46018
+    }
+  },
+  {
+    "window": 6,
+    "global_step": 76,
+    "target": "RevenueRemainingPerformanceObligation,ContractWithCustomerLiabilityRevenueRecognized,CapitalizedContractCostAmortization,ContractWithCustomerLiabilityRevenueRecognized",
+    "pre_train_result": {
+      "final_answer": "RevenueRemainingPerformanceObligation,RevenueFromContractWithCustomerExcludingAssessedTax,AmortizationOfIntangibleAssets,ContractWithCustomerLiability",
+      "is_correct": false,
+      "playbook_num_tokens": 9246,
+      "playbook_length": 46018
+    },
+    "post_train_result": {
+      "final_answer": "RevenueRemainingPerformanceObligation,ContractWithCustomerLiabilityRevenueRecognized,AmortizationOfIntangibleAssets,ContractWithCustomerLiability",
+      "is_correct": false,
+      "playbook_num_tokens": 9422,
+      "playbook_length": 46903
+    }
+  },
+  {
+    "window": 6,
+    "global_step": 77,
+    "target": "LossContingencyEstimateOfPossibleLoss,LossContingencyEstimateOfPossibleLoss,EquityMethodInvestments,EquityMethodInvestments",
+    "pre_train_result": {
+      "final_answer": "DerivativeNotionalAmount,DerivativeNotionalAmount,DebtInstrumentCarryingAmount,DebtInstrumentCarryingAmount",
+      "is_correct": false,
+      "playbook_num_tokens": 9422,
+      "playbook_length": 46903
+    },
+    "post_train_result": {
+      "final_answer": "LettersOfCreditOutstandingAmount,LettersOfCreditOutstandingAmount,DebtInstrumentCarryingAmount,DebtInstrumentCarryingAmount",
+      "is_correct": false,
+      "playbook_num_tokens": 9536,
+      "playbook_length": 47538
+    }
+  },
+  {
+    "window": 6,
+    "global_step": 78,
+    "target": "DebtInstrumentFaceAmount,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentFaceAmount,DebtInstrumentInterestRateStatedPercentage",
+    "pre_train_result": {
+      "final_answer": "DebtInstrumentFaceAmount,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentFaceAmount,DebtInstrumentInterestRateStatedPercentage",
+      "is_correct": true,
+      "playbook_num_tokens": 9536,
+      "playbook_length": 47538
+    },
+    "post_train_result": {
+      "final_answer": "DebtInstrumentFaceAmount,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentFaceAmount,DebtInstrumentInterestRateStatedPercentage",
+      "is_correct": true,
+      "playbook_num_tokens": 9627,
+      "playbook_length": 47987
+    }
+  },
+  {
+    "window": 6,
+    "global_step": 79,
+    "target": "DebtInstrumentInterestRateStatedPercentage,DebtInstrumentFaceAmount,LongTermDebt,LeaseAndRentalExpense",
+    "pre_train_result": {
+      "final_answer": "DebtInstrumentInterestRateStatedPercentage,DebtInstrumentFaceAmount,DebtInstrumentCarryingAmount,OperatingLeasePayments",
+      "is_correct": false,
+      "playbook_num_tokens": 9627,
+      "playbook_length": 47987
+    },
+    "post_train_result": {
+      "final_answer": "DebtInstrumentInterestRateStatedPercentage,DebtInstrumentFaceAmount,DebtInstrumentCarryingAmount,OperatingLeasePayments",
+      "is_correct": false,
+      "playbook_num_tokens": 9825,
+      "playbook_length": 48913
+    }
+  },
+  {
+    "window": 6,
+    "global_step": 80,
+    "target": "SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingRightsPercentage,AllocatedShareBasedCompensationExpense,LesseeOperatingLeaseTermOfContract,NumberOfRealEstateProperties",
+    "pre_train_result": {
+      "final_answer": "ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingRightsPercentage,ShareBasedCompensation,LesseeOperatingLeaseTermOfContract,NumberOfRealEstateProperties",
+      "is_correct": false,
+      "playbook_num_tokens": 9825,
+      "playbook_length": 48913
+    },
+    "post_train_result": {
+      "final_answer": "ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingRightsPercentage,ShareBasedCompensation,OperatingLeaseWeightedAverageRemainingLeaseTerm1,NumberOfRealEstateProperties",
+      "is_correct": false,
+      "playbook_num_tokens": 9938,
+      "playbook_length": 49491
+    }
+  },
+  {
+    "window": 6,
+    "global_step": 81,
+    "target": "AllocatedShareBasedCompensationExpense,AllocatedShareBasedCompensationExpense,AllocatedShareBasedCompensationExpense,AllocatedShareBasedCompensationExpense",
+    "pre_train_result": {
+      "final_answer": "ShareBasedCompensation,ShareBasedCompensation,ShareBasedCompensation,ShareBasedCompensation",
+      "is_correct": false,
+      "playbook_num_tokens": 9938,
+      "playbook_length": 49491
+    },
+    "post_train_result": {
+      "final_answer": "ShareBasedCompensation,ShareBasedCompensation,ShareBasedCompensation,ShareBasedCompensation",
+      "is_correct": false,
+      "playbook_num_tokens": 10002,
+      "playbook_length": 49833
+    }
+  },
+  {
+    "window": 6,
+    "global_step": 82,
+    "target": "ContractWithCustomerLiabilityRevenueRecognized,ContractWithCustomerLiabilityRevenueRecognized,BusinessCombinationConsiderationTransferred1,PaymentsToAcquireBusinessesNetOfCashAcquired",
+    "pre_train_result": {
+      "final_answer": "RevenueFromContractWithCustomerExcludingAssessedTax,RevenueFromContractWithCustomerExcludingAssessedTax,BusinessCombinationConsiderationTransferred1,PaymentsToAcquireBusinessesNetOfCashAcquired",
+      "is_correct": false,
+      "playbook_num_tokens": 10002,
+      "playbook_length": 49833
+    },
+    "post_train_result": {
+      "final_answer": "ContractWithCustomerLiabilityRevenueRecognized,ContractWithCustomerLiabilityRevenueRecognized,BusinessCombinationConsiderationTransferred1,BusinessCombinationConsiderationTransferred1",
+      "is_correct": false,
+      "playbook_num_tokens": 10159,
+      "playbook_length": 50642
+    }
+  },
+  {
+    "window": 6,
+    "global_step": 83,
+    "target": "DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,DebtWeightedAverageInterestRate,AssetImpairmentCharges",
+    "pre_train_result": {
+      "final_answer": "DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,GoodwillImpairmentLoss",
+      "is_correct": false,
+      "playbook_num_tokens": 10159,
+      "playbook_length": 50642
+    },
+    "post_train_result": {
+      "final_answer": "DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,AssetImpairmentCharges",
+      "is_correct": false,
+      "playbook_num_tokens": 10339,
+      "playbook_length": 51548
+    }
+  },
+  {
+    "window": 6,
+    "global_step": 84,
+    "target": "LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCredit",
+    "pre_train_result": {
+      "final_answer": "LineOfCreditFacilityCurrentBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityMaximumBorrowingCapacity,LongTermDebt",
+      "is_correct": false,
+      "playbook_num_tokens": 10339,
+      "playbook_length": 51548
+    },
+    "post_train_result": {
+      "final_answer": "LineOfCreditFacilityMaximumBorrowingCapacity,LineOfCreditFacilityCurrentBorrowingCapacity,LineOfCreditFacilityCurrentBorrowingCapacity,LongTermDebt",
+      "is_correct": false,
+      "playbook_num_tokens": 10457,
+      "playbook_length": 52190
+    }
+  },
+  {
+    "window": 6,
+    "global_step": 85,
+    "target": "MinorityInterestOwnershipPercentageByNoncontrollingOwners,StockIssuedDuringPeriodSharesNewIssues,EquityMethodInvestmentOwnershipPercentage,ClassOfWarrantOrRightExercisePriceOfWarrantsOrRights1",
+    "pre_train_result": {
+      "final_answer": "EquityMethodInvestmentOwnershipPercentage,CommonStockSharesOutstanding,EquityMethodInvestmentOwnershipPercentage,DebtInstrumentConvertibleConversionPrice1",
+      "is_correct": false,
+      "playbook_num_tokens": 10457,
+      "playbook_length": 52190
+    },
+    "post_train_result": {
+      "final_answer": "EquityMethodInvestmentOwnershipPercentage,StockIssuedDuringPeriodSharesNewIssues,EquityMethodInvestmentOwnershipPercentage,DebtInstrumentConvertibleConversionPrice1",
+      "is_correct": false,
+      "playbook_num_tokens": 10567,
+      "playbook_length": 52785
+    }
+  },
+  {
+    "window": 6,
+    "global_step": 86,
+    "target": "ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber,SharebasedCompensationArrangementBySharebasedPaymentAwardAwardVestingRightsPercentage,SharePrice,SaleOfStockPricePerShare",
+    "pre_train_result": {
+      "final_answer": "ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingRightsPercentage,SaleOfStockPricePerShare,SaleOfStockPricePerShare",
+      "is_correct": false,
+      "playbook_num_tokens": 10567,
+      "playbook_length": 52785
+    },
+    "post_train_result": {
+      "final_answer": "ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingRightsPercentage,SaleOfStockPricePerShare,SaleOfStockPricePerShare",
+      "is_correct": false,
+      "playbook_num_tokens": 10674,
+      "playbook_length": 53314
+    }
+  },
+  {
+    "window": 6,
+    "global_step": 87,
+    "target": "ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant,AllocatedShareBasedCompensationExpense,AllocatedShareBasedCompensationExpense,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized",
+    "pre_train_result": {
+      "final_answer": "ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant,ShareBasedCompensation,ShareBasedCompensation,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized",
+      "is_correct": false,
+      "playbook_num_tokens": 10674,
+      "playbook_length": 53314
+    },
+    "post_train_result": {
+      "final_answer": "ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAvailableForGrant,ShareBasedCompensation,ShareBasedCompensation,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognized",
+      "is_correct": false,
+      "playbook_num_tokens": 10789,
+      "playbook_length": 53914
+    }
+  },
+  {
+    "window": 6,
+    "global_step": 88,
+    "target": "DebtInstrumentMaturityDate,DebtInstrumentMaturityDate,DebtInstrumentBasisSpreadOnVariableRate1,DebtInstrumentBasisSpreadOnVariableRate1",
+    "pre_train_result": {
+      "final_answer": "DebtInstrumentMaturityDate, , DebtInstrumentInterestRateStatedPercentage, DebtInstrumentInterestRateStatedPercentage",
+      "is_correct": false,
+      "playbook_num_tokens": 10789,
+      "playbook_length": 53914
+    },
+    "post_train_result": {
+      "final_answer": "DebtInstrumentMaturityDate,,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage",
+      "is_correct": false,
+      "playbook_num_tokens": 10889,
+      "playbook_length": 54465
+    }
+  },
+  {
+    "window": 6,
+    "global_step": 89,
+    "target": "PaymentsToAcquireBusinessesGross,BusinessCombinationContingentConsiderationLiability,PaymentsToAcquireBusinessesGross,PaymentsToAcquireBusinessesGross",
+    "pre_train_result": {
+      "final_answer": "BusinessCombinationConsiderationTransferred1, BusinessCombinationContingentConsiderationLiability, PaymentsToAcquireBusinessesGross, PaymentsToAcquireBusinessesGross",
+      "is_correct": false,
+      "playbook_num_tokens": 10889,
+      "playbook_length": 54465
+    },
+    "post_train_result": {
+      "final_answer": "BusinessCombinationConsiderationTransferred1, BusinessCombinationContingentConsiderationLiability, PaymentsToAcquireBusinessesGross, PaymentsToAcquireBusinessesGross",
+      "is_correct": false,
+      "playbook_num_tokens": 10996,
+      "playbook_length": 55068
+    }
+  },
+  {
+    "window": 6,
+    "global_step": 90,
+    "target": "IncomeTaxExpenseBenefit,ConcentrationRiskPercentage1,ConcentrationRiskPercentage1,FiniteLivedIntangibleAssetUsefulLife",
+    "pre_train_result": {
+      "final_answer": "IncomeTaxExpenseBenefit, ConcentrationRiskPercentage1, ConcentrationRiskPercentage1, OperatingLeaseWeightedAverageRemainingLeaseTerm1",
+      "is_correct": false,
+      "playbook_num_tokens": 10996,
+      "playbook_length": 55068
+    },
+    "post_train_result": {
+      "final_answer": "IncomeTaxExpenseBenefit,ConcentrationRiskPercentage1,ConcentrationRiskPercentage1,OperatingLeaseWeightedAverageRemainingLeaseTerm1",
+      "is_correct": false,
+      "playbook_num_tokens": 11082,
+      "playbook_length": 55499
+    }
+  },
+  {
+    "window": 7,
+    "global_step": 91,
+    "target": "DebtInstrumentCarryingAmount,LineOfCreditFacilityRemainingBorrowingCapacity,DebtInstrumentCarryingAmount,LossContingencyEstimateOfPossibleLoss",
+    "pre_train_result": {
+      "final_answer": "LineOfCredit,LineOfCreditFacilityRemainingBorrowingCapacity,LettersOfCreditOutstandingAmount,LossContingencyAccrualAtCarryingValue",
+      "is_correct": false,
+      "playbook_num_tokens": 11082,
+      "playbook_length": 55499
+    },
+    "post_train_result": {
+      "final_answer": "LineOfCredit,LineOfCreditFacilityRemainingBorrowingCapacity,LettersOfCreditOutstandingAmount,LossContingencyAccrualAtCarryingValue",
+      "is_correct": false,
+      "playbook_num_tokens": 11178,
+      "playbook_length": 56026
+    }
+  },
+  {
+    "window": 7,
+    "global_step": 92,
+    "target": "EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1,EmployeeServiceShareBasedCompensationNonvestedAwardsTotalCompensationCostNotYetRecognizedPeriodForRecognition1,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriod,ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsNonvestedNumber",
+    "pre_train_result": {
+      "final_answer": "ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesOutstanding",
+      "is_correct": false,
+      "playbook_num_tokens": 11178,
+      "playbook_length": 56026
+    },
+    "post_train_result": {
+      "final_answer": "ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardAwardVestingPeriod1,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesAuthorized,ShareBasedCompensationArrangementByShareBasedPaymentAwardNumberOfSharesOutstanding",
+      "is_correct": false,
+      "playbook_num_tokens": 11351,
+      "playbook_length": 56888
+    }
+  },
+  {
+    "window": 7,
+    "global_step": 93,
+    "target": "DebtInstrumentRedemptionPricePercentage,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentFaceAmount,DebtInstrumentInterestRateStatedPercentage",
+    "pre_train_result": {
+      "final_answer": "DebtInstrumentRedemptionPricePercentage,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentFaceAmount,DebtInstrumentInterestRateStatedPercentage",
+      "is_correct": true,
+      "playbook_num_tokens": 11351,
+      "playbook_length": 56888
+    },
+    "post_train_result": {
+      "final_answer": "DebtInstrumentRedemptionPricePercentage,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentFaceAmount,DebtInstrumentInterestRateStatedPercentage",
+      "is_correct": true,
+      "playbook_num_tokens": 11444,
+      "playbook_length": 57376
+    }
+  },
+  {
+    "window": 7,
+    "global_step": 94,
+    "target": "RevenueFromRelatedParties,NumberOfOperatingSegments,NumberOfOperatingSegments,DeferredFinanceCostsGross",
+    "pre_train_result": {
+      "final_answer": "Revenues,NumberOfOperatingSegments,NumberOfOperatingSegments,InterestExpense",
+      "is_correct": false,
+      "playbook_num_tokens": 11444,
+      "playbook_length": 57376
+    },
+    "post_train_result": {
+      "final_answer": "Revenues,NumberOfOperatingSegments,NumberOfOperatingSegments,InterestExpense",
+      "is_correct": false,
+      "playbook_num_tokens": 11604,
+      "playbook_length": 58208
+    }
+  },
+  {
+    "window": 7,
+    "global_step": 95,
+    "target": "DebtInstrumentInterestRateEffectivePercentage,DerivativeNotionalAmount,DerivativeNotionalAmount,DerivativeNotionalAmount",
+    "pre_train_result": {
+      "final_answer": "DebtInstrumentInterestRateStatedPercentage,DerivativeNotionalAmount,DerivativeNotionalAmount,DerivativeNotionalAmount",
+      "is_correct": false,
+      "playbook_num_tokens": 11604,
+      "playbook_length": 58208
+    },
+    "post_train_result": {
+      "final_answer": "DebtInstrumentInterestRateStatedPercentage,DerivativeNotionalAmount,DerivativeNotionalAmount,DerivativeNotionalAmount",
+      "is_correct": false,
+      "playbook_num_tokens": 11689,
+      "playbook_length": 58650
+    }
+  },
+  {
+    "window": 7,
+    "global_step": 96,
+    "target": "FiniteLivedIntangibleAssetUsefulLife,FiniteLivedIntangibleAssetUsefulLife,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount",
+    "pre_train_result": {
+      "final_answer": "FiniteLivedIntangibleAssetUsefulLife,FiniteLivedIntangibleAssetUsefulLife,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount",
+      "is_correct": true,
+      "playbook_num_tokens": 11689,
+      "playbook_length": 58650
+    },
+    "post_train_result": {
+      "final_answer": "FiniteLivedIntangibleAssetUsefulLife,FiniteLivedIntangibleAssetUsefulLife,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount,AntidilutiveSecuritiesExcludedFromComputationOfEarningsPerShareAmount",
+      "is_correct": true,
+      "playbook_num_tokens": 11831,
+      "playbook_length": 59375
+    }
+  },
+  {
+    "window": 7,
+    "global_step": 97,
+    "target": "LongTermDebt,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage",
+    "pre_train_result": {
+      "final_answer": "DebtInstrumentCarryingAmount,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage",
+      "is_correct": false,
+      "playbook_num_tokens": 11831,
+      "playbook_length": 59375
+    },
+    "post_train_result": {
+      "final_answer": "DebtInstrumentCarryingAmount,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage",
+      "is_correct": false,
+      "playbook_num_tokens": 12043,
+      "playbook_length": 60427
+    }
+  },
+  {
+    "window": 7,
+    "global_step": 98,
+    "target": "DebtInstrumentCarryingAmount,DebtInstrumentFaceAmount,DebtInstrumentFaceAmount,GainsLossesOnExtinguishmentOfDebt",
+    "pre_train_result": {
+      "final_answer": "DebtInstrumentFaceAmount,DebtInstrumentFaceAmount,DebtInstrumentFaceAmount,GainsLossesOnExtinguishmentOfDebt",
+      "is_correct": false,
+      "playbook_num_tokens": 12043,
+      "playbook_length": 60427
+    },
+    "post_train_result": {
+      "final_answer": "DebtInstrumentFaceAmount,DebtInstrumentFaceAmount,DebtInstrumentFaceAmount,GainsLossesOnExtinguishmentOfDebt",
+      "is_correct": false,
+      "playbook_num_tokens": 12142,
+      "playbook_length": 60897
+    }
+  },
+  {
+    "window": 7,
+    "global_step": 99,
+    "target": "TreasuryStockAcquiredAverageCostPerShare,StockIssuedDuringPeriodSharesNewIssues,StockIssuedDuringPeriodSharesNewIssues,RevenueFromRelatedParties",
+    "pre_train_result": {
+      "final_answer": "SaleOfStockPricePerShare,SaleOfStockNumberOfSharesIssuedInTransaction,SaleOfStockNumberOfSharesIssuedInTransaction,RelatedPartyTransactionAmountsOfTransaction",
+      "is_correct": false,
+      "playbook_num_tokens": 12142,
+      "playbook_length": 60897
+    },
+    "post_train_result": {
+      "final_answer": "SaleOfStockPricePerShare,StockIssuedDuringPeriodSharesNewIssues,StockIssuedDuringPeriodSharesNewIssues,RelatedPartyTransactionAmountsOfTransaction",
+      "is_correct": false,
+      "playbook_num_tokens": 12308,
+      "playbook_length": 61666
+    }
+  },
+  {
+    "window": 7,
+    "global_step": 100,
+    "target": "DebtInstrumentInterestRateStatedPercentage,DebtInstrumentFaceAmount,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage",
+    "pre_train_result": {
+      "final_answer": "DebtInstrumentInterestRateStatedPercentage,DebtInstrumentFaceAmount,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage",
+      "is_correct": true,
+      "playbook_num_tokens": 12308,
+      "playbook_length": 61666
+    },
+    "post_train_result": {
+      "final_answer": "DebtInstrumentInterestRateStatedPercentage,DebtInstrumentFaceAmount,DebtInstrumentInterestRateStatedPercentage,DebtInstrumentInterestRateStatedPercentage",
+      "is_correct": true,
+      "playbook_num_tokens": 12502,
+      "playbook_length": 62696
+    }
+  }
+]
