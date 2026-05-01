@@ -65,7 +65,7 @@ Build a minimal Generator–Reflector–Curator pipeline that:
   - Test set size: 441 evaluation units
   - Baseline accuracy reported by the ACE evaluator: `0.4813` / `48.13%`
   - Results saved under:
-    - `test_results/ace_run_20260429_160647_finer_eval_only`
+    - `full_data_eval_only/ace_run_20260429_160647_finer_eval_only`
 
 - Mini ACE offline training:
   - Created a small local subset for smoke testing:
@@ -78,7 +78,7 @@ Build a minimal Generator–Reflector–Curator pipeline that:
   - Model: `gpt-4o-mini`
   - Number of epochs: 1
   - Results saved under:
-    - `mini_results/ace_run_20260430_000809_finer_offline`
+    - `mini_batch_offline/ace_run_20260430_000809_finer_offline`
 
 - Mini ACE results:
   - Initial test accuracy: `0.500`
@@ -117,7 +117,7 @@ Note: For FiNER, the reported `accuracy` should be interpreted as the metric com
   - Task: `finer`
   - Model: `gpt-4o-mini`
   - Results saved under:
-    - `subset_results/ace_run_20260430_145001_finer_offline`
+    - `medium_batch_offline/ace_run_20260430_145001_finer_offline`
 
 - Medium run results:
   - Initial test accuracy: `0.492`
@@ -138,7 +138,7 @@ Note: For FiNER, the reported `accuracy` should be interpreted as the metric com
 - Task: `finer`
 - Model: `gpt-4o-mini`
 - Results saved to:
-  - `online_subset_results/ace_run_20260430_170207_finer_online`
+  - `medium_batch_online/ace_run_20260430_170207_finer_online`
 
 Results:
 - Initial test accuracy: `0.4575`
@@ -161,7 +161,7 @@ Interpretation:
 - Task: `finer`
 - Model: `gpt-4o-mini`
 - Results saved to:
-  - `subset_eval_results/ace_run_20260430_214254_finer_eval_only`
+  - `medium_batch_baseline/ace_run_20260430_214254_finer_eval_only`
 
 Results:
 - Test accuracy: `0.4825`
