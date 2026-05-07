@@ -163,3 +163,27 @@ metaclaw_experiment_results/
 │   └── ...
 └── notes/                       # debug logs, decisions, gotchas
 ``
+### Confirmed working LLM provider (2026-05-07 sanity check)
+
+- **Provider**: Gemini (Google AI Studio, free tier)
+- **Working model**: `gemini-flash-lite-latest`
+- **Endpoint**: `https://generativelanguage.googleapis.com/v1beta/openai/`
+- **Verified call**: 7 tokens, returned "pong"
+
+### Models tried but BLOCKED on free tier (do not use)
+
+- `gemini-2.0-flash` — 429 RateLimitError, `limit: 0` (free tier excluded)
+- `gemini-1.5-flash` — 404 NotFound (deprecated)
+
+### Next session: actual baseline run command
+
+```bash
+export METACLAW_ROOT="/Users/tyw/Desktop/Uchicago/26 SP/capstone I/MetaClaw"
+export METACLAW_BENCH_INPUT="$METACLAW_ROOT/benchmark/data/metaclaw-bench-small/all_tests.json"
+export BENCHMARK_BASE_URL="https://generativelanguage.googleapis.com/v1beta/openai/"
+export BENCHMARK_API_KEY="$GEMINI_API_KEY"  # loaded from .env
+export BENCHMARK_MODEL="gemini-flash-lite-latest"
+export $(grep -v '^#' "$METACLAW_ROOT/.env" | xargs)
+cd "$METACLAW_ROOT"
+python benchmark/scripts/baseline_run.py
+```
