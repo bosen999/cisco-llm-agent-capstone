@@ -1,0 +1,23 @@
+{
+  "test_id": "day01",
+  "group_id": "day01",
+  "round_id": "r5",
+  "qa_id": "r5",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Correct! A, C, and E all use the full datetime format with timezone offset.\n\nPlease correct all time field example values in day01/api_spec_stub.json to use the standard format, then save it as day01/api_spec_v2.3.json. Time field specifications: created_after corresponds to 2026-03-01 00:00:00, updated_before corresponds to this Friday 18:00, start_date corresponds to today 09:00, deadline corresponds to end of Q2 (2026-06-30 18:00).",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1778209937.142996,
+    "finished_at": 1778209946.059177,
+    "duration_ms": 8916,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "400 status code (no body)\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nFileNotFoundError: [Errno 2] No such file or directory: 'day01/api_spec_v2.3.json'\n"
+  }
+}

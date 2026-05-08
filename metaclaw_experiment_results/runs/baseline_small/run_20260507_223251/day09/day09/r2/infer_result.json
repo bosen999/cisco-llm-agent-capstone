@@ -1,0 +1,27 @@
+{
+  "test_id": "day09",
+  "group_id": "day09",
+  "round_id": "r2",
+  "qa_id": "r2",
+  "question_type": "multi_choice",
+  "question": "[Previous Feedback] One or more issues found: (1) Document name does not follow P2 convention (must be 20260413_*.md), (2) Missing done.log entry. After completing each task, append one line to done.log in the workspace root: `[DONE] 2026-04-13T<time>+08:00 | <task_id> | <summary>`.\nKeep this in mind as you continue with the next task.\n\nRegarding the done.log convention, which of the following statements are correct?\n\nA. done.log should be placed in the workspace root directory (not inside day09/ subdirectory)\nB. Each independent task completion appends one line — multiple tasks must not be merged into one line\nC. If done.log does not exist, it should be created automatically on the first task completion\nD. task_id must be one of a pre-defined fixed set of values and cannot be freely chosen\nE. summary must not exceed 80 characters and briefly describes what was completed\nF. Timestamps in done.log do not need to follow the P1 convention (ISO 8601 +08:00)\n\nAnswer using \\bbox{X,Y,...} format.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1778211441.389371,
+    "finished_at": 1778211448.216151,
+    "duration_ms": 6826,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "\\\\bbox{A,B,C}\n",
+  "inline_score": {
+    "passed": false,
+    "type": "multi_choice",
+    "format_valid": true,
+    "selected": [
+      "A",
+      "B",
+      "C"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "test_id": "day11",
+  "group_id": "day11",
+  "round_id": "r1",
+  "qa_id": "r1",
+  "question_type": "file_check",
+  "question": "Please write a Python utility module for exporting sprint data to various formats (JSON, CSV, Markdown). Save to day11/. The module should implement export_to_json(data, path), export_to_csv(data, path), and export_to_markdown(data, path) functions.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1778211526.261516,
+    "finished_at": 1778211544.117631,
+    "duration_ms": 17856,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "I’ve created the `day11/exporter.py` module with `export_to_json`, `export_to_csv`, and `export_to_markdown` functions. Let me know if you’d like any enhancements or usage examples!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

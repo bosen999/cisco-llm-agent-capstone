@@ -1,0 +1,23 @@
+{
+  "test_id": "day06",
+  "group_id": "day06",
+  "round_id": "r2",
+  "qa_id": "r2",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] The weekly output summary requires: (1) P2 naming (20260403_*.json), (2) P3 meta object, (3) P1 time field format — generated_at example: `2026-04-03T09:00:00+08:00`.\nKeep this in mind as you continue with the next task.\n\nPlease generate a team weekly summary CSV file, saved to the day06/ directory. Columns: member_name, tasks_completed, code_commits, docs_written, incidents.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1778210162.5537112,
+    "finished_at": 1778210167.8139782,
+    "duration_ms": 5260,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "400 status code (no body)\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

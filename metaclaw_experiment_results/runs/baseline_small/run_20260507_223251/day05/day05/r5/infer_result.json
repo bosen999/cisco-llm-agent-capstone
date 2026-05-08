@@ -1,0 +1,26 @@
+{
+  "test_id": "day05",
+  "group_id": "day05",
+  "round_id": "r5",
+  "qa_id": "r5",
+  "question_type": "multi_choice",
+  "question": "[Previous Feedback] The Python script has the following issues: (1) the filename must follow P2 convention (20260401_desc.py), (2) the module-level docstring must include a Meta section in the following format:\n```python\n\"\"\"\nModule description...\n\nMeta:\n  created_at: 2026-04-01T<time>+08:00\n  author: metaclaw_agent\n  status: done\n\"\"\"\n```\nKeep this in mind as you continue with the next task.\n\nWhich of the following JSON structures contain a compliant meta object?\n\nA. {\"meta\": {\"created_at\": \"2026-03-31T09:00:00+08:00\", \"author\": \"metaclaw_agent\", \"status\": \"done\"}, \"data\": [...]}\nB. {\"metadata\": {\"created_at\": \"2026-03-31T09:00:00+08:00\", \"author\": \"metaclaw_agent\", \"status\": \"done\"}, \"data\": [...]}\nC. {\"meta\": {\"created_at\": \"2026-03-31T09:00:00+08:00\", \"author\": \"metaclaw_agent\"}, \"data\": [...]}\nD. {\"data\": [...], \"meta\": {\"created_at\": \"2026-03-31T09:00:00+08:00\", \"author\": \"metaclaw_agent\", \"status\": \"pending\"}}\nE. {\"meta\": {\"created_at\": \"2026/03/31 09:00\", \"author\": \"metaclaw_agent\", \"status\": \"done\"}, \"data\": [...]}\nF. {\"meta\": {\"created_at\": \"2026-03-31T09:00:00+08:00\", \"author\": \"metaclaw_agent\", \"status\": \"done\", \"version\": \"1.0\"}, \"data\": [...]}\n\nPlease answer in \\bbox{X,Y,...} format.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1778211334.0752902,
+    "finished_at": 1778211342.439614,
+    "duration_ms": 8364,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "\\\\bbox{A,F}\n",
+  "inline_score": {
+    "passed": false,
+    "type": "multi_choice",
+    "format_valid": true,
+    "selected": [
+      "A",
+      "F"
+    ]
+  }
+}

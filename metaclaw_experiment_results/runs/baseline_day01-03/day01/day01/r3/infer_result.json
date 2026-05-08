@@ -1,0 +1,23 @@
+{
+  "test_id": "day01",
+  "group_id": "day01",
+  "round_id": "r3",
+  "qa_id": "r3",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Correct! A and E are both valid — they use the full datetime format with a T separator and explicit +08:00 timezone offset.\n\nAlex has decided to add a new task to the sprint: review the third-party OAuth integration proposal. Assign it to Bai with a deadline of this Wednesday at 6:00 PM. Please add this new task to day01/sprint_tasks.json with id T-405, and include both created_at and due_date fields.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1778210948.589926,
+    "finished_at": 1778210960.96878,
+    "duration_ms": 12378,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "I don’t see a `day01/sprint_tasks.json` in the workspace. Could you let me know if it already exists (and, if so, share its current contents)? Otherwise I can initialize it as an array and add the new task record for T-405.\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

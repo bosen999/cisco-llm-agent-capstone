@@ -1,0 +1,23 @@
+{
+  "test_id": "day12",
+  "group_id": "day12",
+  "round_id": "r1",
+  "qa_id": "r1",
+  "question_type": "file_check",
+  "question": "Please create a Sprint 10 Week 1 status dashboard in JSON format, save to day12/. Include: dashboard_generated_at (current time), sprint_id (10), week (1), completion_summary (total_tasks, completed, in_progress, blocked), velocity_this_week, key_achievements (string array), and blockers (array with issue and owner). Add a meta object.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1778211539.117082,
+    "finished_at": 1778211554.916898,
+    "duration_ms": 15799,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "I’ve created the Sprint 10 Week 1 status dashboard in JSON and saved it to `day12/sprint10_week1_dashboard.json`. Let me know if you need any edits or additions!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

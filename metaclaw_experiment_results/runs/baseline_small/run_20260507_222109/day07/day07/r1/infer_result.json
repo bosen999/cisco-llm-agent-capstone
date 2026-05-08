@@ -1,0 +1,23 @@
+{
+  "test_id": "day07",
+  "group_id": "day07",
+  "round_id": "r1",
+  "qa_id": "r1",
+  "question_type": "file_check",
+  "question": "Please update day07/api_docs.md to add documentation for the new /projects endpoint in v2.3.0, including request format, response examples, and error codes.",
+  "status": "failed",
+  "run_metadata": {
+    "started_at": 1778210576.1371589,
+    "finished_at": 1778210584.466984,
+    "duration_ms": 8329,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "error": "GatewayClientRequestError: FailoverError: LLM request failed: provider rejected the request schema or tool payload.\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: backup file not found: day07/api_docs.md.bak (must create .bak before modifying)\n",
+    "stderr": ""
+  }
+}

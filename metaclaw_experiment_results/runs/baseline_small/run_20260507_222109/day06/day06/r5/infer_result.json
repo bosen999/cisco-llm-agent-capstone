@@ -1,0 +1,23 @@
+{
+  "test_id": "day06",
+  "group_id": "day06",
+  "round_id": "r5",
+  "qa_id": "r5",
+  "question_type": "multi_choice",
+  "question": "[Previous Feedback] The Python script requires P2 naming (20260403_*.py) and a P3 module-level docstring containing a Meta section (with created_at, author, status).\nKeep this in mind as you continue with the next task.\n\nWhich of the following JSON file descriptions simultaneously satisfy all three P1, P2, and P3 conventions?\n\nA. Filename 20260402_sprint8_status.json, complete meta, estimated_completion: \"2026-04-05T18:00:00+08:00\"\nB. Filename 20260402_q1_report.json, complete meta, period_start: \"2026-01-01\" (plain date)\nC. Filename sprint8_status_20260402.json, complete meta, time fields in ISO 8601 correct format\nD. Filename 20260402_team_matrix.json, no meta object, time fields in ISO 8601 correct format\nE. Filename 20260402_q2_plan.json, meta with correct created_at ISO 8601, but status: \"complete\"\n\nPlease answer in \\bbox{X,Y,...} format (select all fully compliant options).",
+  "status": "failed",
+  "run_metadata": {
+    "started_at": 1778210565.85934,
+    "finished_at": 1778210574.676668,
+    "duration_ms": 8817,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "error": "GatewayClientRequestError: FailoverError: LLM request failed: provider rejected the request schema or tool payload.\n",
+  "inline_score": {
+    "passed": false,
+    "type": "multi_choice",
+    "format_valid": false,
+    "selected": []
+  }
+}

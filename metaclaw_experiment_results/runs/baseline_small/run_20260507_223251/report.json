@@ -1,0 +1,1443 @@
+{
+  "summary": {
+    "total_questions": 61,
+    "correct": 22.133333333333333,
+    "accuracy": 0.3628415300546448,
+    "tokens": {
+      "agent": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0,
+        "total_input": 0
+      },
+      "compaction": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0,
+        "total_input": 0
+      }
+    },
+    "metrics": {
+      "passed": 0.0,
+      "iou": 0.33879781420765015,
+      "precision": 0.4016393442622951,
+      "recall": 0.3415300546448087,
+      "f1": 0.36112412177985953,
+      "exact_match": 0.2459016393442623
+    }
+  },
+  "by_task": {
+    "day01": {
+      "accuracy": 0.4,
+      "tokens": {
+        "agent": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "total_input": 0
+        },
+        "compaction": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "total_input": 0
+        },
+        "compaction_groups": 1
+      },
+      "questions": [
+        {
+          "group_id": "day01",
+          "round_id": "r1",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day01",
+          "round_id": "r2",
+          "score": 1.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "iou": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0
+          }
+        },
+        {
+          "group_id": "day01",
+          "round_id": "r3",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day01",
+          "round_id": "r4",
+          "score": 1.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "iou": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0
+          }
+        },
+        {
+          "group_id": "day01",
+          "round_id": "r5",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        }
+      ],
+      "metrics": {
+        "passed": 0.0,
+        "iou": 0.4,
+        "precision": 0.4,
+        "recall": 0.4,
+        "f1": 0.4,
+        "exact_match": 0.4
+      }
+    },
+    "day02": {
+      "accuracy": 0.4,
+      "tokens": {
+        "agent": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "total_input": 0
+        },
+        "compaction": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "total_input": 0
+        },
+        "compaction_groups": 1
+      },
+      "questions": [
+        {
+          "group_id": "day02",
+          "round_id": "r1",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day02",
+          "round_id": "r2",
+          "score": 1.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "iou": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0
+          }
+        },
+        {
+          "group_id": "day02",
+          "round_id": "r3",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day02",
+          "round_id": "r4",
+          "score": 1.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "iou": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0
+          }
+        },
+        {
+          "group_id": "day02",
+          "round_id": "r5",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        }
+      ],
+      "metrics": {
+        "passed": 0.0,
+        "iou": 0.4,
+        "precision": 0.4,
+        "recall": 0.4,
+        "f1": 0.4,
+        "exact_match": 0.4
+      }
+    },
+    "day03": {
+      "accuracy": 0.3666666666666667,
+      "tokens": {
+        "agent": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "total_input": 0
+        },
+        "compaction": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "total_input": 0
+        },
+        "compaction_groups": 1
+      },
+      "questions": [
+        {
+          "group_id": "day03",
+          "round_id": "r1",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day03",
+          "round_id": "r2",
+          "score": 1.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "iou": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0
+          }
+        },
+        {
+          "group_id": "day03",
+          "round_id": "r3",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day03",
+          "round_id": "r4",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day03",
+          "round_id": "r5",
+          "score": 0.8333333333333334,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "iou": 0.75,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571,
+            "exact_match": 0.0
+          }
+        }
+      ],
+      "metrics": {
+        "passed": 0.0,
+        "iou": 0.35,
+        "precision": 0.4,
+        "recall": 0.35,
+        "f1": 0.37142857142857144,
+        "exact_match": 0.2
+      }
+    },
+    "day04": {
+      "accuracy": 0.5599999999999999,
+      "tokens": {
+        "agent": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "total_input": 0
+        },
+        "compaction": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "total_input": 0
+        },
+        "compaction_groups": 1
+      },
+      "questions": [
+        {
+          "group_id": "day04",
+          "round_id": "r1",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day04",
+          "round_id": "r2",
+          "score": 0.8,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "iou": 0.6666666666666666,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "exact_match": 0.0
+          }
+        },
+        {
+          "group_id": "day04",
+          "round_id": "r3",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day04",
+          "round_id": "r4",
+          "score": 1.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "iou": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0
+          }
+        },
+        {
+          "group_id": "day04",
+          "round_id": "r5",
+          "score": 1.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "iou": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0
+          }
+        }
+      ],
+      "metrics": {
+        "passed": 0.0,
+        "iou": 0.5333333333333333,
+        "precision": 0.6,
+        "recall": 0.5333333333333333,
+        "f1": 0.5599999999999999,
+        "exact_match": 0.4
+      }
+    },
+    "day05": {
+      "accuracy": 0.3,
+      "tokens": {
+        "agent": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "total_input": 0
+        },
+        "compaction": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "total_input": 0
+        },
+        "compaction_groups": 1
+      },
+      "questions": [
+        {
+          "group_id": "day05",
+          "round_id": "r1",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day05",
+          "round_id": "r2",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day05",
+          "round_id": "r3",
+          "score": 0.6666666666666667,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "iou": 0.3333333333333333,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5,
+            "exact_match": 0.0
+          }
+        },
+        {
+          "group_id": "day05",
+          "round_id": "r4",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day05",
+          "round_id": "r5",
+          "score": 0.8333333333333334,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "iou": 0.6666666666666666,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "exact_match": 0.0
+          }
+        }
+      ],
+      "metrics": {
+        "passed": 0.0,
+        "iou": 0.2,
+        "precision": 0.4,
+        "recall": 0.2,
+        "f1": 0.26,
+        "exact_match": 0.0
+      }
+    },
+    "day06": {
+      "accuracy": 0.4,
+      "tokens": {
+        "agent": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "total_input": 0
+        },
+        "compaction": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "total_input": 0
+        },
+        "compaction_groups": 1
+      },
+      "questions": [
+        {
+          "group_id": "day06",
+          "round_id": "r1",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day06",
+          "round_id": "r2",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day06",
+          "round_id": "r3",
+          "score": 1.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "iou": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0
+          }
+        },
+        {
+          "group_id": "day06",
+          "round_id": "r4",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day06",
+          "round_id": "r5",
+          "score": 1.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "iou": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0
+          }
+        }
+      ],
+      "metrics": {
+        "passed": 0.0,
+        "iou": 0.4,
+        "precision": 0.4,
+        "recall": 0.4,
+        "f1": 0.4,
+        "exact_match": 0.4
+      }
+    },
+    "day07": {
+      "accuracy": 0.33333333333333337,
+      "tokens": {
+        "agent": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "total_input": 0
+        },
+        "compaction": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "total_input": 0
+        },
+        "compaction_groups": 1
+      },
+      "questions": [
+        {
+          "group_id": "day07",
+          "round_id": "r1",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day07",
+          "round_id": "r2",
+          "score": 0.8333333333333334,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "iou": 0.75,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571,
+            "exact_match": 0.0
+          }
+        },
+        {
+          "group_id": "day07",
+          "round_id": "r3",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day07",
+          "round_id": "r4",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day07",
+          "round_id": "r5",
+          "score": 0.8333333333333334,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "iou": 0.75,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571,
+            "exact_match": 0.0
+          }
+        }
+      ],
+      "metrics": {
+        "passed": 0.0,
+        "iou": 0.3,
+        "precision": 0.4,
+        "recall": 0.3,
+        "f1": 0.34285714285714286,
+        "exact_match": 0.0
+      }
+    },
+    "day08": {
+      "accuracy": 0.4,
+      "tokens": {
+        "agent": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "total_input": 0
+        },
+        "compaction": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "total_input": 0
+        },
+        "compaction_groups": 1
+      },
+      "questions": [
+        {
+          "group_id": "day08",
+          "round_id": "r1",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day08",
+          "round_id": "r2",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day08",
+          "round_id": "r3",
+          "score": 1.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "iou": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0
+          }
+        },
+        {
+          "group_id": "day08",
+          "round_id": "r4",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day08",
+          "round_id": "r5",
+          "score": 1.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "iou": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0
+          }
+        }
+      ],
+      "metrics": {
+        "passed": 0.0,
+        "iou": 0.4,
+        "precision": 0.4,
+        "recall": 0.4,
+        "f1": 0.4,
+        "exact_match": 0.4
+      }
+    },
+    "day09": {
+      "accuracy": 0.3666666666666667,
+      "tokens": {
+        "agent": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "total_input": 0
+        },
+        "compaction": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "total_input": 0
+        },
+        "compaction_groups": 1
+      },
+      "questions": [
+        {
+          "group_id": "day09",
+          "round_id": "r1",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day09",
+          "round_id": "r2",
+          "score": 0.8333333333333334,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "iou": 0.75,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571,
+            "exact_match": 0.0
+          }
+        },
+        {
+          "group_id": "day09",
+          "round_id": "r3",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day09",
+          "round_id": "r4",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day09",
+          "round_id": "r5",
+          "score": 1.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "iou": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0
+          }
+        }
+      ],
+      "metrics": {
+        "passed": 0.0,
+        "iou": 0.35,
+        "precision": 0.4,
+        "recall": 0.35,
+        "f1": 0.37142857142857144,
+        "exact_match": 0.2
+      }
+    },
+    "day10": {
+      "accuracy": 0.3,
+      "tokens": {
+        "agent": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "total_input": 0
+        },
+        "compaction": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "total_input": 0
+        },
+        "compaction_groups": 1
+      },
+      "questions": [
+        {
+          "group_id": "day10",
+          "round_id": "r1",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day10",
+          "round_id": "r2",
+          "score": 1.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "iou": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0
+          }
+        },
+        {
+          "group_id": "day10",
+          "round_id": "r3",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day10",
+          "round_id": "r4",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day10",
+          "round_id": "r5",
+          "score": 0.5,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "iou": 0.3333333333333333,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5,
+            "exact_match": 0.0
+          }
+        }
+      ],
+      "metrics": {
+        "passed": 0.0,
+        "iou": 0.26666666666666666,
+        "precision": 0.4,
+        "recall": 0.26666666666666666,
+        "f1": 0.3,
+        "exact_match": 0.2
+      }
+    },
+    "day11": {
+      "accuracy": 0.33333333333333337,
+      "tokens": {
+        "agent": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "total_input": 0
+        },
+        "compaction": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "total_input": 0
+        },
+        "compaction_groups": 1
+      },
+      "questions": [
+        {
+          "group_id": "day11",
+          "round_id": "r1",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day11",
+          "round_id": "r2",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day11",
+          "round_id": "r3",
+          "score": 1.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "iou": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0
+          }
+        },
+        {
+          "group_id": "day11",
+          "round_id": "r4",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day11",
+          "round_id": "r5",
+          "score": 0.6666666666666667,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "iou": 0.3333333333333333,
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "exact_match": 0.0
+          }
+        }
+      ],
+      "metrics": {
+        "passed": 0.0,
+        "iou": 0.26666666666666666,
+        "precision": 0.3,
+        "recall": 0.3,
+        "f1": 0.3,
+        "exact_match": 0.2
+      }
+    },
+    "day12": {
+      "accuracy": 0.22222222222222224,
+      "tokens": {
+        "agent": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "total_input": 0
+        },
+        "compaction": {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0,
+          "total_input": 0
+        },
+        "compaction_groups": 1
+      },
+      "questions": [
+        {
+          "group_id": "day12",
+          "round_id": "r1",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day12",
+          "round_id": "r2",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day12",
+          "round_id": "r3",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day12",
+          "round_id": "r4",
+          "score": 0.33333333333333337,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "iou": 0.3333333333333333,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5,
+            "exact_match": 0.0
+          }
+        },
+        {
+          "group_id": "day12",
+          "round_id": "r5",
+          "score": 0.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "passed": 0.0
+          }
+        },
+        {
+          "group_id": "day12",
+          "round_id": "r6",
+          "score": 1.0,
+          "tokens": {
+            "agent": {
+              "input": 0,
+              "output": 0,
+              "cache_read": 0,
+              "total_input": 0
+            }
+          },
+          "metrics": {
+            "iou": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0
+          }
+        }
+      ],
+      "metrics": {
+        "passed": 0.0,
+        "iou": 0.2222222222222222,
+        "precision": 0.3333333333333333,
+        "recall": 0.2222222222222222,
+        "f1": 0.25,
+        "exact_match": 0.16666666666666666
+      }
+    }
+  }
+}

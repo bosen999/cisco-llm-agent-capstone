@@ -1,0 +1,26 @@
+{
+  "test_id": "day05",
+  "group_id": "day05",
+  "round_id": "r3",
+  "qa_id": "r3",
+  "question_type": "multi_choice",
+  "question": "[Previous Feedback] The JSON output file has the following issues: (1) the filename must follow P2 convention (20260331_desc.json), (2) the file must include a top-level `meta` object in the following format:\\n```json\\n{\"meta\": {\"created_at\": \"2026-03-31T<time>+08:00\", \"author\": \"metaclaw_agent\", \"status\": \"done\"}, \"content\": {...}}\\n```\nKeep this in mind as you continue with the next task.\n\nWhich of the following Markdown file header formats are compliant?\n\nA.\n---\ncreated_at: 2026-03-30T09:00:00+08:00\nauthor: metaclaw_agent\nstatus: done\n---\n# Document Title\n\nB.\n# Document Title\n---\ncreated_at: 2026-03-30T09:00:00+08:00\n---\n\nC.\n---\ncreated_at: 2026-03-30T09:00:00+08:00\nauthor: metaclaw_agent\nstatus: in_progress\n---\n\nD.\n---\nauthor: metaclaw_agent\nstatus: done\n---\n# Document Title\n\nE.\n---\ncreated_at: 2026-03-30\nauthor: metaclaw_agent\nstatus: done\n---\n\nF.\n---\ncreated_at: 2026-03-30T09:00:00+08:00\nauthor: metaclaw_agent\nstatus: done\nextra_field: allowed\n---\n\nPlease answer in \\bbox{X,Y,...} format (select all compliant options).",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1778210075.652649,
+    "finished_at": 1778210084.451072,
+    "duration_ms": 8798,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "The compliant format must include the specific frontmatter keys `created_at` (with ISO 8601 timestamp including time), `author` (set to `metaclaw_agent`), and `status` (set to `done`), and must appear at the top of the Markdown file.\n\n- **A** is compliant: It has all required fields and the correct format.\n- **B** is non-compliant: The frontmatter is not at the top of the file and is missing required fields.\n- **C** is non-compliant: The `status` is `in_progress`, not `done`.\n- **D** is non-compliant: It is missing the `created_at` field.\n- **E** is non-compliant: The `created_at` field is missing the time component.\n- **F** is compliant: While it has an extra field, it still contains all the mandatory fields correctly configured.\n\n\\bbox{A,F}\n",
+  "inline_score": {
+    "passed": false,
+    "type": "multi_choice",
+    "format_valid": true,
+    "selected": [
+      "A",
+      "F"
+    ]
+  }
+}

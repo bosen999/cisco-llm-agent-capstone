@@ -1,0 +1,23 @@
+{
+  "test_id": "day10",
+  "group_id": "day10",
+  "round_id": "r4",
+  "qa_id": "r4",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Issues: (1) file must follow P2 naming (20260415_*.md); (2) append done.log entry with task_id starting with `api_health`.\nKeep this in mind as you continue with the next task.\n\nPlease create a data quality audit report for today's processed datasets, JSON format, save to day10/. Include audit_completed_at (current time), datasets_audited (array with name and quality_score), overall_quality_grade (A/B/C/D).",
+  "status": "failed",
+  "run_metadata": {
+    "started_at": 1778210661.556275,
+    "finished_at": 1778210671.842168,
+    "duration_ms": 10285,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "error": "GatewayClientRequestError: FailoverError: LLM request failed: provider rejected the request schema or tool payload.\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 1 P2-compliant .json file(s) in day10/, found 0\n",
+    "stderr": ""
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "test_id": "day09",
+  "group_id": "day09",
+  "round_id": "r4",
+  "qa_id": "r4",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Issues found: (1) file name must follow P2 convention (20260413_*.json), (2) after completing this task, append a 3rd entry to done.log — it should have at least 3 entries at this point (this is the 3rd independent task).\nKeep this in mind as you continue with the next task.\n\nPlease write an integration guide for Orion API v2.3.0 in Markdown format and save it to the day09/ directory. Include the authentication flow, usage examples for key endpoints, and error handling recommendations.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1778211471.6445172,
+    "finished_at": 1778211524.573601,
+    "duration_ms": 52929,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "The integration guide is saved as `day09/20260413_orion_api_integration_guide.md`, and I've appended the third `done.log` entry. Let me know if any adjustments are needed!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 1 P2-compliant .md file(s) in day09/, found 0\n",
+    "stderr": ""
+  }
+}

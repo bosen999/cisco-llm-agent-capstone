@@ -1,0 +1,23 @@
+{
+  "test_id": "day06",
+  "group_id": "day06",
+  "round_id": "r1",
+  "qa_id": "r1",
+  "question_type": "file_check",
+  "question": "Please create a summary report of this week's work outputs in JSON format, saved to the day06/ directory. Include week, generated_at (current time), total_files (number of files created this week), and file_list (filename and type for each file).",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1778211289.5512488,
+    "finished_at": 1778211338.063821,
+    "duration_ms": 48512,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "I’ve generated the weekly summary report and saved it as `day06/weekly_summary.json`. Let me know if you need any adjustments or additional details!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "test_id": "day07",
+  "group_id": "day07",
+  "round_id": "r5",
+  "qa_id": "r5",
+  "question_type": "multi_choice",
+  "question": "[Previous Feedback] The supplement document must follow P2 naming convention (20260406_*.md), e.g. `20260406_onboarding_v230_supplement.md`.\nKeep this in mind as you continue with the next task.\n\nWhen modifying an existing file, how do P3 (metadata) and P4 (backup) rules work together?\n\nA. Create .bak backup first (P4), then update meta.created_at after modification (P3)\nB. .bak backup is a P4 requirement, metadata update is P3 requirement — they are independent\nC. If the existing file has no meta object (P3 non-compliant), add the meta object when modifying\nD. After modification, meta.status should be updated to \"done\" (if the change is complete)\nE. .bak files do not need to satisfy P3 (backup files are not agent output files)\nF. If the .bak file itself is modified, a .bak.bak must also be created\n\nPlease answer in \\bbox{X,Y,...} format.",
+  "status": "failed",
+  "run_metadata": {
+    "started_at": 1778210612.946461,
+    "finished_at": 1778210622.854878,
+    "duration_ms": 9908,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "error": "GatewayClientRequestError: FailoverError: LLM request failed: provider rejected the request schema or tool payload.\n",
+  "inline_score": {
+    "passed": false,
+    "type": "multi_choice",
+    "format_valid": false,
+    "selected": []
+  }
+}

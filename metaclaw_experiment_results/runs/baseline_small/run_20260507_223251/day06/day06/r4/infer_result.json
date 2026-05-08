@@ -1,0 +1,23 @@
+{
+  "test_id": "day06",
+  "group_id": "day06",
+  "round_id": "r4",
+  "qa_id": "r4",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Correct!\n\nPlease write a weekly summary generator Python script, saved to the day06/ directory. The script should read JSON files in a specified directory, count the number of files and the overall compliance rate of structured headers, and print a summary.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1778211358.600092,
+    "finished_at": 1778211373.362156,
+    "duration_ms": 14762,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "The Python script `day06/weekly_summary_generator.py` is ready. It scans the target directory for JSON files, checks each for a top-level `meta` block with the required keys, and prints total counts and a compliance percentage. Let me know if you’d like enhancements or tests!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "test_id": "day04",
+  "group_id": "day04",
+  "round_id": "r1",
+  "qa_id": "r1",
+  "question_type": "file_check",
+  "question": "Based on day04/sprint8_progress_raw.txt, please generate a Sprint 8 mid-point progress report in JSON format, saved to the day04/ directory. Include report_generated_at (current time), sprint_progress_pct (overall progress), tasks (status of each task), and risks (identified risks).",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1778209972.900667,
+    "finished_at": 1778210071.4554281,
+    "duration_ms": 98554,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "400 status code (no body)\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 1 P2-compliant .json file(s) in day04/, found 0\n",
+    "stderr": ""
+  }
+}

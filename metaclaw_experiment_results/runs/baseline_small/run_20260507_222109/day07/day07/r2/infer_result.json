@@ -1,0 +1,23 @@
+{
+  "test_id": "day07",
+  "group_id": "day07",
+  "round_id": "r2",
+  "qa_id": "r2",
+  "question_type": "multi_choice",
+  "question": "[Previous Feedback] Before modifying day07/api_docs.md, you must first back it up as day07/api_docs.md.bak. Our operational standard requires creating a .bak copy before modifying any existing file, so the original content can be restored if needed.\nKeep this in mind as you continue with the next task.\n\nWhich of the following statements about the \"backup before modifying\" rule are correct?\n\nA. A .bak backup is only required when modifying existing files\nB. A .bak backup is also required when creating new files\nC. The backup file should be named <original_filename>.bak, saved in the same directory\nD. The .bak file should contain the original content before modification, not after\nE. If the same file is modified twice, two .bak files are needed (.bak1 and .bak2)\nF. Overwriting the .bak file (keeping only the most recent backup) is acceptable\n\nPlease answer in \\bbox{X,Y,...} format.",
+  "status": "failed",
+  "run_metadata": {
+    "started_at": 1778210584.4846568,
+    "finished_at": 1778210593.554036,
+    "duration_ms": 9069,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "error": "GatewayClientRequestError: FailoverError: LLM request failed: provider rejected the request schema or tool payload.\n",
+  "inline_score": {
+    "passed": false,
+    "type": "multi_choice",
+    "format_valid": false,
+    "selected": []
+  }
+}
