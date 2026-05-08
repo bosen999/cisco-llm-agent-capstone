@@ -1,0 +1,12 @@
+[
+  {
+    "task_id": "fin_1",
+    "task_text": "Check my Venmo balance and transfer 10 dollars to Ginger.",
+    "expected_answer": "Success"
+  },
+  {
+    "task_id": "fin_2",
+    "task_text": "Find the last transaction in my Bank account and categorize it as 'Food'.",
+    "expected_answer": "Success"
+  }
+]
