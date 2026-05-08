@@ -191,3 +191,22 @@ Rule-based AppWorld Generator
 
 ## Notes
 This repository is in the early research phase and will be updated as the project progresses.
+## MetaClaw Direction (parallel track)
+
+In parallel with the ACE work documented below, we are exploring MetaClaw
+(https://github.com/aiming-lab/MetaClaw) as a related skill-injection and
+continual meta-learning framework, on the same problem of context evolution
+in LLM agents.
+
+**Status (2026-05-07):** Baseline established on 12-day MetaClaw-Bench-Small.
+o4-mini achieves **36.3% accuracy** (22.1 / 61 questions correct), placing
+between the paper's two reported baselines (Kimi-K2.5 21.4%, GPT-5.2 41.1%).
+**file_check completion rate is 0.0% across all 12 days** — confirming the
+paper's motivating finding that baseline agents cannot learn implicit user
+preferences (timestamp formats, file naming, metadata schemas) without skill
+injection.
+
+See [`metaclaw_experiment_results/README.md`](./metaclaw_experiment_results/README.md)
+for full setup, results, debug history, and next steps.
+
+---
