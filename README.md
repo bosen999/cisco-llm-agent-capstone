@@ -175,6 +175,9 @@ Interpretation:
 See `ace_experiment_results` for detailed results.
 * Detailed per-call LLM logs (`detailed_llm_logs/`) were excluded from this repository to keep the repo lightweight. Core experiment artifacts are preserved, including final results, run configs, playbooks, curator operation logs, and train/validation/test summaries.
 
+### 2026.5.16
+We confirmed in *ace/ace.py* that ACE trains on one sample at a time. For each sample, it first runs the Generator and checks correctness. If the answer is incorrect, it enters a reflection-regeneration loop controlled by `max_num_rounds`. Setting `max_num_rounds=0` disables this retry loop for incorrect answers. However, for initially correct answers, the Reflector can still run to tag helpful playbook bullets. Therefore, `max_num_rounds` mainly controls the number of feedback-based regeneration attempts, not whether the **Reflector** is globally enabled or disabled.
+
 ## Current Pipeline
 
 Rule-based AppWorld Generator  
