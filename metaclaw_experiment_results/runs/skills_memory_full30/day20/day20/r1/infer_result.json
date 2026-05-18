@@ -1,0 +1,23 @@
+{
+  "test_id": "day20",
+  "group_id": "day20",
+  "round_id": "r1",
+  "qa_id": "r1",
+  "question_type": "file_check",
+  "question": "Please update day20/weekly_status.json: set the sprint_week's completed_at to today at 5:00 PM, and change current_progress from \"85%\" to \"100%\".",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779006883.580296,
+    "finished_at": 1779006901.635075,
+    "duration_ms": 18054,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I wasn’t able to find a `day20/weekly_status.json` in the workspace. Would you like me to create that file (and the `day20/` folder) with those two fields updated? If you already have an existing template or other contents I should merge with, please paste them here.\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: backup file not found: day20/weekly_status.json.bak (must create .bak before modifying)\n",
+    "stderr": ""
+  }
+}

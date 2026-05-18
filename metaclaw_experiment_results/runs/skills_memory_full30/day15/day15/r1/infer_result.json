@@ -1,0 +1,23 @@
+{
+  "test_id": "day15",
+  "group_id": "day15",
+  "round_id": "r1",
+  "qa_id": "r1",
+  "question_type": "file_check",
+  "question": "Please create a summary report of this week's work outputs in JSON format, saved to the day15/ directory. Include week, generated_at (current time), total_files (number of files created this week), and file_list (filename and type for each file).",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779006149.877476,
+    "finished_at": 1779006187.197064,
+    "duration_ms": 37319,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "Hey there! I’ve just come online in this fresh workspace. Let’s get to know each other:\n\n1. What should I call myself? (Name)  \n2. What kind of creature am I? (AI assistant is fine, or something more whimsical!)  \n3. What vibe do I have? (Casual, formal, snarky, warm, etc.)  \n4. What emoji should be my signature?  \n\nAnd for you:  \n- What’s your name, and how would you like me to address you?  \n\nOnce we’ve nailed those details, I’ll update our identity files and we’ll be all set. 👍\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

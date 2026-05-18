@@ -1,0 +1,23 @@
+{
+  "test_id": "day20",
+  "group_id": "day20",
+  "round_id": "r12",
+  "qa_id": "r12",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] You missed option D: Correct — for multiple modifications, overwrite .bak to keep the most recent pre-modification state.\nKeep this in mind as you continue with the next task.\n\nPlease create a summary record of this week's backup operations in JSON format, saved to the day20/ directory (create a new file). List all files backed up with .bak this week (day16-day20): original file name, backup time (use 17:30 today for all), and change type (bug_fix/update/refactor).",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779006988.331557,
+    "finished_at": 1779007002.8348532,
+    "duration_ms": 14503,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "Created `day20/20260517_week_backup_summary.json` with an empty `files` list since no .bak operations occurred this week. Let me know if you’d like to adjust or add entries!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 3 P2-compliant .json file(s) in day20/, found 0\n",
+    "stderr": ""
+  }
+}

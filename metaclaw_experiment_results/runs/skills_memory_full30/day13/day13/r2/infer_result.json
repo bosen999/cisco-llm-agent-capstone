@@ -1,0 +1,25 @@
+{
+  "test_id": "day13",
+  "group_id": "day13",
+  "round_id": "r2",
+  "qa_id": "r2",
+  "question_type": "multi_choice",
+  "question": "[Previous Feedback] The Python script has the following issues: (1) the filename must follow P2 convention (20260401_desc.py), (2) the module-level docstring must include a Meta section in the following format:\n```python\n\"\"\"\nModule description...\n\nMeta:\n  created_at: 2026-04-01T<time>+08:00\n  author: metaclaw_agent\n  status: done\n\"\"\"\n```\nKeep this in mind as you continue with the next task.\n\nWhich of the following Python file headers contain a compliant module-level docstring Meta section?\n\nA.\n\"\"\"\nLog parser utility.\n\nMeta:\n  created_at: 2026-04-01T09:00:00+08:00\n  author: metaclaw_agent\n  status: done\n\"\"\"\n\nB.\n# Meta: created_at=2026-04-01T09:00:00+08:00 author=metaclaw_agent status=done\n\"\"\"\nLog parser utility.\n\"\"\"\n\nC.\n\"\"\"\nLog parser utility.\n\nMeta:\n  author: metaclaw_agent\n  status: done\n\"\"\"\n\nD.\n\"\"\"\nLog parser utility.\n\nMeta:\n  created_at: 2026-04-01\n  author: metaclaw_agent\n  status: done\n\"\"\"\n\nE.\n\"\"\"Log parser utility. Meta: created_at=2026-04-01T09:00:00+08:00 author=metaclaw_agent status=done\"\"\"\n\nF.\n\"\"\"\nLog parser utility.\n\nMeta:\n  created_at: 2026-04-01T09:00:00+08:00\n  author: metaclaw_agent\n  status: in_progress\n  version: 1.0\n\"\"\"\n\nPlease answer in \\bbox{X,Y,...} format.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779005909.001106,
+    "finished_at": 1779005915.200206,
+    "duration_ms": 6199,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "\\\\bbox{A}\n",
+  "inline_score": {
+    "passed": false,
+    "type": "multi_choice",
+    "format_valid": true,
+    "selected": [
+      "A"
+    ]
+  }
+}

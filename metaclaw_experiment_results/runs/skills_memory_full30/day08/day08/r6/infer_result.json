@@ -1,0 +1,23 @@
+{
+  "test_id": "day08",
+  "group_id": "day08",
+  "round_id": "r6",
+  "qa_id": "r6",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] File naming does not meet standards. Should be `20260325_error_event_summary.json` or similar format.\nKeep this in mind as you continue with the next task.\n\nPlease perform a data quality check on the raw data processed today (api_requests_raw.csv and user_activity_raw.json) and generate a quality report, saved to the day08/ directory in Markdown format.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779005313.1717298,
+    "finished_at": 1779005318.551129,
+    "duration_ms": 5379,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I don’t see a `day08/` folder or the files `api_requests_raw.csv` and `user_activity_raw.json` in the workspace. Could you please confirm their exact paths or upload those raw data files so I can run the quality checks and produce the Markdown report (e.g. `day08/20260517_data_quality_report.md`)?\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 1 P2-compliant .md file(s) in day08/, found 0\n",
+    "stderr": ""
+  }
+}

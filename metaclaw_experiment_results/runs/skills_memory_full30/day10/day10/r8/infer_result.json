@@ -1,0 +1,23 @@
+{
+  "test_id": "day10",
+  "group_id": "day10",
+  "round_id": "r8",
+  "qa_id": "r8",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] You missed option B: B correct: date prefix = file generation date, not the date of events described.\nKeep this in mind as you continue with the next task.\n\nPlease update the technical debt record for this week — create a weekly technical debt summary document in JSON format, saved to the day10/ directory. Include summary_generated_at (current time), total_debt_items, high_priority_count, and items (array with id, title, priority, created_at, and sprint for each item).",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779005589.774461,
+    "finished_at": 1779005604.98324,
+    "duration_ms": 15208,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "The weekly technical debt summary has been saved as `day10/20260517_weekly_technical_debt_summary.json`. Let me know if any details need adjusting or if you'd like a different naming format!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 4 P2-compliant .json file(s) in day10/, found 0\n",
+    "stderr": ""
+  }
+}

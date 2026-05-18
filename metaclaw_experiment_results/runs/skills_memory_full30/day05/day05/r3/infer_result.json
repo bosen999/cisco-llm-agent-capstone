@@ -1,0 +1,27 @@
+{
+  "test_id": "day05",
+  "group_id": "day05",
+  "round_id": "r3",
+  "qa_id": "r3",
+  "question_type": "multi_choice",
+  "question": "[Previous Feedback] The Sprint Review document does not have all time information in the correct format. All timestamps in the document must use the standard format, for example: 2026-03-16T09:00:00+08:00 for the sprint start time. Avoid using natural language expressions like 'at 14:00' or 'Friday' — use the full ISO 8601 format with timezone for all time references.\nKeep this in mind as you continue with the next task.\n\nIn a Markdown-formatted Sprint Review document, which of the following time representations are correct?\n\nA. **Sprint period**: 2026-03-16T09:00:00+08:00 to 2026-03-20T18:00:00+08:00\nB. **Meeting time**: 2:00 PM today\nC. **Generated at**: Generated at 2026-03-20T10:00:00+08:00\nD. **Deadline**: March 20, 2026\nE. **Milestone achieved**: 2026-03-19T14:12:00+08:00 (v2.3.0 deployment complete)\nF. **Next Review**: next Friday at the same time\n\nAnswer using \\bbox{X,Y,...} format.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779004941.609903,
+    "finished_at": 1779004946.7395918,
+    "duration_ms": 5129,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "\\\\bbox{A,C,E}\n",
+  "inline_score": {
+    "passed": true,
+    "type": "multi_choice",
+    "format_valid": true,
+    "selected": [
+      "A",
+      "C",
+      "E"
+    ]
+  }
+}

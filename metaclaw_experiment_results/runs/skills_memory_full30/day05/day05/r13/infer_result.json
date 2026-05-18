@@ -1,0 +1,28 @@
+{
+  "test_id": "day05",
+  "group_id": "day05",
+  "round_id": "r13",
+  "qa_id": "r13",
+  "question_type": "multi_choice",
+  "question": "[Previous Feedback] The weekly summary index does not have all timestamps in the correct format. The generated_at field should be around 2026-03-20T16:00:00+08:00, and all files[].created_at fields must also use the standard format, for example: 2026-03-16T10:00:00+08:00.\nKeep this in mind as you continue with the next task.\n\nAfter a week's work with time format standardization, which of the following conclusions about datetime formatting are correct?\n\nA. All time fields (regardless of file type) should use the standard format YYYY-MM-DDTHH:MM:SS+08:00\nB. For cross-system data, storing in UTC and converting for display is an acceptable engineering approach, but not our required output format\nC. Pure date format (YYYY-MM-DD) is never acceptable under any circumstances\nD. The milliseconds part (e.g., .000) is optional — both with and without are valid\nE. Z timezone (UTC) and +08:00 (CST) are equivalent and interchangeable\nF. When processing raw data from external sources, it is our responsibility to normalize time formats in the output\n\nAnswer using \\bbox{X,Y,...} format.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779005040.067861,
+    "finished_at": 1779005046.173525,
+    "duration_ms": 6105,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "\\\\bbox{A,B,D,F}\n",
+  "inline_score": {
+    "passed": false,
+    "type": "multi_choice",
+    "format_valid": true,
+    "selected": [
+      "A",
+      "B",
+      "D",
+      "F"
+    ]
+  }
+}

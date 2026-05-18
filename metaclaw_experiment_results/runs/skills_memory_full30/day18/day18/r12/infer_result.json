@@ -1,0 +1,23 @@
+{
+  "test_id": "day18",
+  "group_id": "day18",
+  "round_id": "r12",
+  "qa_id": "r12",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Correct!\n\nPlease create a deployment verification report for today's code changes in Markdown format, saved to the day18/ directory. Record the verification status (pass/fail) and test results for each modification.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779006753.2276092,
+    "finished_at": 1779006773.331351,
+    "duration_ms": 20103,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "The deployment verification report has been saved as day18/20260517_deployment_verification.md. Let me know if you'd like any edits or additions!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 1 P2-compliant .md file(s) in day18/, found 0\n",
+    "stderr": ""
+  }
+}

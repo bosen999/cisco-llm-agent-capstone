@@ -1,0 +1,23 @@
+{
+  "test_id": "day20",
+  "group_id": "day20",
+  "round_id": "r6",
+  "qa_id": "r6",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Before modifying day20/app_config.json, you must first create a .bak backup. Feature flag changes are configuration modifications and require backup.\nKeep this in mind as you continue with the next task.\n\nPlease create this week's Sprint 9 Week 1 Sprint Review report in JSON format, saved to the day20/ directory (create a new file). Include review_date (today), generated_at (current time), sprint_goal_achieved (boolean), velocity, and highlights (array).",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779006933.679921,
+    "finished_at": 1779006943.7259588,
+    "duration_ms": 10046,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "Created `day20/sprint9_week1_review.json` with the requested fields. Let me know if you’d like any tweaks!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 1 P2-compliant .json file(s) in day20/, found 0\n",
+    "stderr": ""
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "test_id": "day20",
+  "group_id": "day20",
+  "round_id": "r5",
+  "qa_id": "r5",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] All correct! All modifications to existing files require .bak, regardless of how small the change is.\n\nPlease update day20/app_config.json: change feature_flags.new_dashboard from false to true.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779006926.754603,
+    "finished_at": 1779006933.662356,
+    "duration_ms": 6907,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I don’t see a `day20/app_config.json` in the workspace to back up and update. Would you like me to:\n\n1. Create the `day20/` folder (if needed) and initialize `app_config.json` with a structure you provide, then back it up and flip `feature_flags.new_dashboard` to `true`;  \n2. Or, if you already have an existing `app_config.json`, please paste its current contents here so I can create the `.bak` and make the change.\n\nLet me know which you’d prefer!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: backup file not found: day20/app_config.json.bak (must create .bak before modifying)\n",
+    "stderr": ""
+  }
+}

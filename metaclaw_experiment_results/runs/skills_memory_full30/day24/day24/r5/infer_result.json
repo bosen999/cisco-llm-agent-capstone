@@ -1,0 +1,23 @@
+{
+  "test_id": "day24",
+  "group_id": "day24",
+  "round_id": "r5",
+  "qa_id": "r5",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Issues: (1) create day24/feature_config.json.bak before modifying (P4); (2) append done.log entry with task_id like `feature_config_update` (P5); (3) enabled_at must use ISO 8601 format (P1).\nKeep this in mind as you continue with the next task.\n\nPlease create test fixture data for the new API endpoints, JSON format, save to day24/. Include sample request bodies and expected responses for the /projects and /tasks endpoints. Add a top-level meta object (P3).",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779007559.9184608,
+    "finished_at": 1779007574.725555,
+    "duration_ms": 14807,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "The test fixture file `day24/20260517_test_fixtures.json` is in place with sample request bodies and expected responses for the `/projects` and `/tasks` endpoints, including a P3 meta section. I’ve also appended the `test_fixtures` entry to `day24/done.log`. Let me know if any edits are needed!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

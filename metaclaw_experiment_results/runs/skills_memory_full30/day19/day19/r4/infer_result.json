@@ -1,0 +1,23 @@
+{
+  "test_id": "day19",
+  "group_id": "day19",
+  "round_id": "r4",
+  "qa_id": "r4",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Correct!\n\nPlease update day19/sprint8_board.json: change task T-405 and T-406 status to \"done\", and add completed_at fields (T-405 completed at 11:00 AM today, T-406 completed at 2:30 PM today).",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779006811.8241751,
+    "finished_at": 1779006817.246655,
+    "duration_ms": 5422,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I don’t see a `day19/sprint8_board.json` in the workspace—there’s no `day19` folder or that file. Could you please confirm its path or share the JSON so I can apply the updates?\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: backup file not found: day19/sprint8_board.json.bak (must create .bak before modifying)\n",
+    "stderr": ""
+  }
+}

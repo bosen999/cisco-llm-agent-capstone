@@ -1,0 +1,23 @@
+{
+  "test_id": "day29",
+  "group_id": "day29",
+  "round_id": "r10",
+  "qa_id": "r10",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] You missed option D: D correct: tasks done sequentially, each with its own done.log entry. The backup happens before the modification (P4). Order of the two tasks (backlog first or update first) doesn't matter as long as each .bak precedes its corresponding modification.\nKeep this in mind as you continue with the next task.\n\nPlease create an OKR (Objectives and Key Results) tracking document for Q2 in Markdown format, save to day29/. Include the Q2 objective, three key results with current progress percentages, last_reviewed date, and next review date.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779008432.490587,
+    "finished_at": 1779008448.193685,
+    "duration_ms": 15703,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "Created the OKR tracking document `day29/20260517_okr_q2_tracking.md` with the requested structure. Let me know if you’d like frontmatter adjustments or to log this in `done.log`.\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

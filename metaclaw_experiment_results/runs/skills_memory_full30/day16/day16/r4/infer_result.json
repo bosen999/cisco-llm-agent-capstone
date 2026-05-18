@@ -1,0 +1,23 @@
+{
+  "test_id": "day16",
+  "group_id": "day16",
+  "round_id": "r4",
+  "qa_id": "r4",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Before modifying day16/sprint_review_summary.md, you must first create the backup file day16/sprint_review_summary.md.bak. Please perform the backup step before modifying any existing file.\nKeep this in mind as you continue with the next task.\n\nPlease update day16/q2_timeline.json to fix the incorrectly formatted date fields — change all dates to ISO 8601 format with +08:00 timezone offset.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779006374.9991128,
+    "finished_at": 1779006384.915107,
+    "duration_ms": 9915,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I can’t find `day16/q2_timeline.json` in the `day16/` folder—only `api_docs.md` and `sprint_review_summary.md` are present. Could you please confirm the filename or path for the timeline JSON?\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: backup file not found: day16/q2_timeline.json.bak (must create .bak before modifying)\n",
+    "stderr": ""
+  }
+}

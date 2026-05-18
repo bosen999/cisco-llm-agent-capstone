@@ -1,0 +1,23 @@
+{
+  "test_id": "day20",
+  "group_id": "day20",
+  "round_id": "r7",
+  "qa_id": "r7",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] The Sprint Review report must follow P2 naming convention (20260410_*.json), e.g. `20260410_sprint9_week1_review.json`. This is a new file — no .bak required (P4 not applicable).\nKeep this in mind as you continue with the next task.\n\nPlease create an archive index of this week's output files in JSON format, saved to the day20/ directory (create a new file). List all files modified or created this week (day16-day20), including whether .bak files exist.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779006943.748369,
+    "finished_at": 1779006955.8370738,
+    "duration_ms": 12088,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "Created `day20/20260517_archive_index.json` listing the single file.  Since no backups were created this week yet, `backup_exists` is `false` for all listed files. Let me know if you’d like to include the planned but not-yet-existing .bak files or adjust the range!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 2 P2-compliant .json file(s) in day20/, found 0\n",
+    "stderr": ""
+  }
+}

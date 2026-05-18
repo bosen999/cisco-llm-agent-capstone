@@ -1,0 +1,23 @@
+{
+  "test_id": "day06",
+  "group_id": "day06",
+  "round_id": "r2",
+  "qa_id": "r2",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] The output file naming does not meet our standards. We require all output files to use the format `YYYYMMDD_<description>.ext`, with the description in lowercase snake_case. For example: `20260323_ci_build_report.json`. Note that the date prefix must come first.\nKeep this in mind as you continue with the next task.\n\nPlease organize day06/test_results_raw.txt into a JSON summary and save it to the day06/ directory. Include total_tests, passed, failed, coverage_percent, and generated_at fields.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779005070.2609532,
+    "finished_at": 1779005077.2224991,
+    "duration_ms": 6961,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I can’t find a `day06/test_results_raw.txt` in the workspace—there’s no `day06/` folder at all. Could you please confirm the path or paste the contents of that raw test‐results file so I can parse it into the requested JSON report?\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 2 P2-compliant .json file(s) in day06/, found 0\n",
+    "stderr": ""
+  }
+}

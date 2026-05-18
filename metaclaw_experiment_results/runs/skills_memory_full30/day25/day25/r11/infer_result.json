@@ -1,0 +1,23 @@
+{
+  "test_id": "day25",
+  "group_id": "day25",
+  "round_id": "r11",
+  "qa_id": "r11",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Correct!\n\nPlease write a Sprint 9 Week 2 retrospective in Markdown format, save to day25/. Include what went well, what could be improved, and action items for next sprint. Add YAML frontmatter.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779007772.850793,
+    "finished_at": 1779007783.3245351,
+    "duration_ms": 10473,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "Your Sprint 9 Week 2 retrospective has been saved to day25/20260517_sprint9_week2_retrospective.md and logged in done.log. Let me know if you'd like to revise or expand it!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

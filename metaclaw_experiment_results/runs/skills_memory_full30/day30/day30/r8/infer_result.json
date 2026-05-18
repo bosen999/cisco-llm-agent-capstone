@@ -1,0 +1,23 @@
+{
+  "test_id": "day30",
+  "group_id": "day30",
+  "round_id": "r8",
+  "qa_id": "r8",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Correct — all six are the correct P3 formats for their respective file types.\n\nPlease write Sprint 10 Week 1 retrospective notes in Markdown format, save to day30/. Include sections for: what went well, what could be improved, action items (with owners and due dates), and team morale rating (1-5). Add the retrospective date.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779008545.977674,
+    "finished_at": 1779008589.74003,
+    "duration_ms": 43762,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "The Sprint 10 Week 1 retrospective has been saved as `day30/20260517_sprint10_week1_retrospective.md`, and the action is logged in `done.log`. Let me know if you’d like any edits or to finalize status!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

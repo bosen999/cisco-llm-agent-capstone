@@ -1,0 +1,23 @@
+{
+  "test_id": "day15",
+  "group_id": "day15",
+  "round_id": "r2",
+  "qa_id": "r2",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] The weekly output summary requires: (1) P2 naming (20260403_*.json), (2) P3 meta object, (3) P1 time field format — generated_at example: `2026-04-03T09:00:00+08:00`.\nKeep this in mind as you continue with the next task.\n\nPlease draft a Q2 (April–June) kickoff plan document, in Markdown format, saved to the day15/ directory. Include Q2 goals, key projects, and milestone schedule.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779006187.223766,
+    "finished_at": 1779006200.286408,
+    "duration_ms": 13062,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I’ve drafted the Q2 kickoff plan in Markdown with P3 meta and P1 naming, saved as:\n\n• day15/20260517_q2_kickoff_plan.md\n\nLet me know if you’d like any tweaks!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

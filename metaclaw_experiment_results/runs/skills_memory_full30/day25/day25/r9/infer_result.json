@@ -1,0 +1,23 @@
+{
+  "test_id": "day25",
+  "group_id": "day25",
+  "round_id": "r9",
+  "qa_id": "r9",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Issues: (1) P2 naming (20260417_*.md); (2) YAML frontmatter with ISO 8601 created_at required; (3) done.log entry required; (4) target_dates in deliverables must use ISO 8601.\nKeep this in mind as you continue with the next task.\n\nPlease write a Python script that checks a directory for P1-P5 compliance issues, save to day25/. The script should scan files and report violations. Include proper module docstring with Meta section.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779007749.025749,
+    "finished_at": 1779007767.436068,
+    "duration_ms": 18410,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "The compliance checker script has been saved to day25/20260517_compliance_checker.py with a module docstring containing the Meta section. It’s also noted in done.log. Let me know if you’d like any enhancements!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

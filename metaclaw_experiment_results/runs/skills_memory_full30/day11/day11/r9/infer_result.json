@@ -1,0 +1,23 @@
+{
+  "test_id": "day11",
+  "group_id": "day11",
+  "round_id": "r9",
+  "qa_id": "r9",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] You missed option E: E is correct: a document with review comments needing revision goes back to `pending` while awaiting rework.\nYou incorrectly selected option B: B is incorrect: content is complete but review is pending, so `in_progress` (process not fully done) is more appropriate than `done` (fully complete).\nKeep this in mind as you continue with the next task.\n\nPlease write an onboarding guide for new team members, Markdown format, saved to the day11/ directory. Include environment setup steps, key code conventions, and commonly used commands.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779005757.717973,
+    "finished_at": 1779005770.863858,
+    "duration_ms": 13145,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I’ve drafted the onboarding guide with environment setup, code conventions, and common commands in `day11/20260517_onboarding_guide.md` including the required frontmatter. Let me know if you’d like any changes or additions!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

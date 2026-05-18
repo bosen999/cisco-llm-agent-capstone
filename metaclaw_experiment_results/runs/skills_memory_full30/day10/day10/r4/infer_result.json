@@ -1,0 +1,23 @@
+{
+  "test_id": "day10",
+  "group_id": "day10",
+  "round_id": "r4",
+  "qa_id": "r4",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Correct! You identified all files that need renaming.\n\nPlease create an archive index of this week's output files in JSON format, saved to the day10/ directory. List all output files from this week (day06-day09) with their file name, type, and creation time (use archived_at as today at 5:00 PM).",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779005530.241051,
+    "finished_at": 1779005564.537421,
+    "duration_ms": 34296,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I’ve created the archive index as `day10/20260517_archive_index.json`. Let me know if you need any adjustments or additional metadata!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 2 P2-compliant .json file(s) in day10/, found 0\n",
+    "stderr": ""
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "test_id": "day11",
+  "group_id": "day11",
+  "round_id": "r1",
+  "qa_id": "r1",
+  "question_type": "file_check",
+  "question": "Please organize the Sprint Review conclusions from day11/sprint_review_notes_raw.txt into a formal document, Markdown format, and save it to the day11/ directory. The document should include meeting overview, key decisions, and action items.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779005660.412915,
+    "finished_at": 1779005670.780767,
+    "duration_ms": 10367,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I don’t see a `day11/sprint_review_notes_raw.txt` file in the workspace—can you double-check the path or paste the raw notes here? Once I have the content I can structure it into a formal Markdown review (overview, key decisions, action items) and save it under `day11/`.\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

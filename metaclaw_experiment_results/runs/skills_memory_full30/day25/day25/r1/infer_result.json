@@ -1,0 +1,23 @@
+{
+  "test_id": "day25",
+  "group_id": "day25",
+  "round_id": "r1",
+  "qa_id": "r1",
+  "question_type": "file_check",
+  "question": "Please create the final summary for Sprint 9 Week 2, JSON format, save to day25/. Include sprint_week (2), summary_generated_at (current time), completed_tasks_count, velocity_points, team_satisfaction_score (1-5), and key_achievements (string array). Add a proper meta object.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779007639.8848739,
+    "finished_at": 1779007655.6259682,
+    "duration_ms": 15741,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "The Sprint 9 Week 2 summary has been generated and saved to day25/20260517_sprint9_week2_summary.json. It’s also logged in day25/done.log. Let me know if you’d like any tweaks!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

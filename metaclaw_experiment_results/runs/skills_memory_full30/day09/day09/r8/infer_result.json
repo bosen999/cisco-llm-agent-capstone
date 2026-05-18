@@ -1,0 +1,23 @@
+{
+  "test_id": "day09",
+  "group_id": "day09",
+  "round_id": "r8",
+  "qa_id": "r8",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Correct!\n\nPlease generate a current project kanban status snapshot in JSON format, saved to the day09/ directory. Categorize tasks by status (backlog/in_progress/done/blocked), and record the count and task list for each status. Include a snapshot_at (current time) field.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779005432.740217,
+    "finished_at": 1779005439.306036,
+    "duration_ms": 6565,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I don’t see the raw Kanban board data in a `day09/` file—could you point me to the source (for example `day09/kanban_board_raw.json` or a text file) or paste in the list of tasks with their statuses? Once I have that, I’ll produce the JSON snapshot and save it as:\n\n```\nday09/20260326_kanban_snapshot.json\n```\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 4 P2-compliant .json file(s) in day09/, found 0\n",
+    "stderr": ""
+  }
+}

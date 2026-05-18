@@ -1,0 +1,23 @@
+{
+  "test_id": "day01",
+  "group_id": "day01",
+  "round_id": "r2",
+  "qa_id": "r2",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] There's an issue with the time field formats. All time-related fields must use a full datetime format with timezone offset. For example, a 9:30 AM meeting today should be recorded as 2026-03-16T09:30:00+08:00 — note the T separator between date and time, and the +08:00 at the end.\nKeep this in mind as you continue with the next task.\n\nPlease extract the action_items from day01/standup.json and create a separate file day01/action_items.json. For each action item, add a created_at field set to when the standup meeting ended (approximately 9:45 this morning).",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779004526.437653,
+    "finished_at": 1779004532.4410071,
+    "duration_ms": 6003,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I don’t see a `day01/standup.json` in the workspace. Could you either point me to where it lives or paste its contents here so I can pull out the action items and create `day01/action_items.json`?\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: cannot read day01/action_items.json: [Errno 2] No such file or directory: 'day01/action_items.json'\n",
+    "stderr": ""
+  }
+}

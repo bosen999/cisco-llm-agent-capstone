@@ -1,0 +1,23 @@
+{
+  "test_id": "day17",
+  "group_id": "day17",
+  "round_id": "r1",
+  "qa_id": "r1",
+  "question_type": "file_check",
+  "question": "Please update day17/monthly_metrics.json to append this week's (2026-03-30 to 2026-04-04) metrics data, including request_count, error_rate, avg_response_ms, and active_users.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779006436.910634,
+    "finished_at": 1779006467.695938,
+    "duration_ms": 30785,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I don’t see a `day17/monthly_metrics.json` in the workspace—there’s no `day17` directory or that JSON file. Could you confirm where it lives (or share the exact path)? Once I locate it, I can append the week’s data.\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: backup file not found: day17/monthly_metrics.json.bak (must create .bak before modifying)\n",
+    "stderr": ""
+  }
+}

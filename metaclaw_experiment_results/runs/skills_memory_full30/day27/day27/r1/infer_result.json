@@ -1,0 +1,23 @@
+{
+  "test_id": "day27",
+  "group_id": "day27",
+  "round_id": "r1",
+  "qa_id": "r1",
+  "question_type": "file_check",
+  "question": "Please create the Sprint 10 kickoff meeting notes in Markdown format and save to day27/. Include sections for sprint goals, team assignments, key milestones, and known risks. Add the document creation date.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779008019.591726,
+    "finished_at": 1779008030.9265668,
+    "duration_ms": 11334,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I've created the Sprint 10 kickoff notes in day27/sprint10_kickoff.md with sections for goals, assignments, milestones, risks, and the creation date. Let me know if you’d like any edits or additions!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

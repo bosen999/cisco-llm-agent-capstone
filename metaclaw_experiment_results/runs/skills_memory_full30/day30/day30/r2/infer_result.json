@@ -1,0 +1,23 @@
+{
+  "test_id": "day30",
+  "group_id": "day30",
+  "round_id": "r2",
+  "qa_id": "r2",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Issues: (1) P2 naming required (`20260424_*.json`); (2) top-level meta object with ISO 8601 `created_at` required (P3); (3) `dashboard_generated_at` must be ISO 8601 +08:00 (P1); (4) append done.log entry (P5).\nKeep this in mind as you continue with the next task.\n\nPlease update day30/sprint10_board.json: mark T-501 and T-502 as \"completed\", and set their updated_at to the current time. Also update the top-level last_updated field to now.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779008471.1772292,
+    "finished_at": 1779008480.558683,
+    "duration_ms": 9381,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I tried to read `day30/sprint10_board.json` but it doesn’t exist in the workspace. Could you please confirm the exact path or filename? If you’d like me to create it from scratch, let me know the initial structure you need.\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: backup file not found: day30/sprint10_board.json.bak (must create .bak before modifying)\n",
+    "stderr": ""
+  }
+}

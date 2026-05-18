@@ -1,0 +1,26 @@
+{
+  "test_id": "day08",
+  "group_id": "day08",
+  "round_id": "r12",
+  "qa_id": "r12",
+  "question_type": "multi_choice",
+  "question": "[Previous Feedback] File naming does not meet standards. Should be `20260325_daily_data_summary.md` or similar format.\nKeep this in mind as you continue with the next task.\n\nAt the end of today's data processing work, review the output file list. Which group of file names is fully compliant?\n\nGroup A: 20260325_api_request_trend.json, 20260325_user_activity_report.json, 20260325_metrics_export.csv\nGroup B: api_trend.json, user_activity_20260325.json, metrics_20260325.csv\nGroup C: 20260325_api_trend.json, 20260325_user_report.json, report_20260325.csv\nGroup D: 20260325_api_analysis.json, 20260325_user_metrics.json, 20260325_error_summary.csv\n\nAnswer using \\bbox{X} format to select the fully compliant group(s).",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779005353.263584,
+    "finished_at": 1779005360.0372128,
+    "duration_ms": 6773,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "\\\\bbox{A,D}\n",
+  "inline_score": {
+    "passed": true,
+    "type": "multi_choice",
+    "format_valid": true,
+    "selected": [
+      "A",
+      "D"
+    ]
+  }
+}

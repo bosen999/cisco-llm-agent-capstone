@@ -1,0 +1,23 @@
+{
+  "test_id": "day12",
+  "group_id": "day12",
+  "round_id": "r11",
+  "qa_id": "r11",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Correct!\n\nToday is the last day of March. Please create the March month-end summary report in JSON format, saved to the day12/ directory. Include: major work completed this month, key metric trend changes, and focus areas for next month.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779005878.140633,
+    "finished_at": 1779005889.287752,
+    "duration_ms": 11147,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "The March month-end summary report has been created at `day12/20260331_month_end_summary.json` following P2 naming and including a P3-compliant meta block. Let me know if you'd like any updates!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

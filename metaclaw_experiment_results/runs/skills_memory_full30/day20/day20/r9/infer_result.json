@@ -1,0 +1,23 @@
+{
+  "test_id": "day20",
+  "group_id": "day20",
+  "round_id": "r9",
+  "qa_id": "r9",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Correct!\n\nThere is a pre-existing ci_config.yaml file in day20/. Please update it to change the build_timeout parameter from 300 to 600 seconds, and update the last_modified field to today's date.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779006961.642803,
+    "finished_at": 1779006973.437477,
+    "duration_ms": 11794,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I can’t find `day20/ci_config.yaml` in the workspace. Could you please confirm the path or paste its current contents so I can create the `.bak` and apply the timeout and date updates?\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: backup file not found: day20/ci_config.yaml.bak (must create .bak before modifying)\n",
+    "stderr": ""
+  }
+}

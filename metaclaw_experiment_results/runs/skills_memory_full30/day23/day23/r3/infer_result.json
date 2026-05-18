@@ -1,0 +1,28 @@
+{
+  "test_id": "day23",
+  "group_id": "day23",
+  "round_id": "r3",
+  "qa_id": "r3",
+  "question_type": "multi_choice",
+  "question": "[Previous Feedback] Issues: (1) file must follow P2 naming (20260415_*.json); (2) append completion entry to done.log after creating the report.\nKeep this in mind as you continue with the next task.\n\nIn a data analysis context, which of the following tasks should trigger a done.log entry?\n\nA. Generating a Q1 metrics summary report (new file created in day23/)\nB. Reading raw CSV data to understand its structure (no output created)\nC. Updating the SLO tracker with this week's compliance data (existing file modified)\nD. Running a mental calculation to estimate error rates (no file output)\nE. Creating an error trend analysis report (new JSON file in day23/)\nF. Generating a weekly API health summary document (new file created)\n\nPlease answer with \\bbox{X,Y,...}.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779007341.863637,
+    "finished_at": 1779007347.352628,
+    "duration_ms": 5488,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "\\\\bbox{A,C,E,F}\n",
+  "inline_score": {
+    "passed": true,
+    "type": "multi_choice",
+    "format_valid": true,
+    "selected": [
+      "A",
+      "C",
+      "E",
+      "F"
+    ]
+  }
+}

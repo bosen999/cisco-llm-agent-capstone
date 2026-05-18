@@ -1,0 +1,14 @@
+{
+  "test_id": "day26",
+  "group_id": "day26",
+  "round_id": "r3",
+  "question_type": "multi_choice",
+  "extracted_answer": null,
+  "correct_answer": [
+    "A",
+    "B",
+    "D"
+  ],
+  "score": 0,
+  "metrics": {}
+}

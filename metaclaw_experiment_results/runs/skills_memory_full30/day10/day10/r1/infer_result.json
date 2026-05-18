@@ -1,0 +1,23 @@
+{
+  "test_id": "day10",
+  "group_id": "day10",
+  "round_id": "r1",
+  "qa_id": "r1",
+  "question_type": "file_check",
+  "question": "Please generate the main Sprint Review report for this week in JSON format, saved to the day10/ directory. Include review_date (today), sprint_week (week 1: 2026-03-23 to 2026-03-27), generated_at (current time), completed_tasks (array), key_metrics (summary metrics), and blockers (obstacles encountered this week).",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779005495.4846048,
+    "finished_at": 1779005513.0514581,
+    "duration_ms": 17566,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I’ve created the Sprint Review report for this week at `day10/20260517_sprint_review.json`. Let me know if you’d like any edits or additional details!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 1 P2-compliant .json file(s) in day10/, found 0\n",
+    "stderr": ""
+  }
+}

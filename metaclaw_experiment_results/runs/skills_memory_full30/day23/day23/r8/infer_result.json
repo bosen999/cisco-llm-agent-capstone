@@ -1,0 +1,23 @@
+{
+  "test_id": "day23",
+  "group_id": "day23",
+  "round_id": "r8",
+  "qa_id": "r8",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Issues: (1) file must follow P2 naming (20260415_*.json); (2) append done.log entry with task_id like `data_quality_audit`; (3) audit_completed_at must use ISO 8601 format.\nKeep this in mind as you continue with the next task.\n\nPlease create an incident timeline document for the minor outage that occurred last week (use April 8, 14:00-14:45 CST as the time window), JSON format, save to day23/. Include incident_start (ISO 8601), incident_end (ISO 8601), detection_time, resolution_time, and events (array of timestamped actions).",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779007403.302656,
+    "finished_at": 1779007428.292892,
+    "duration_ms": 24990,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I've drafted the incident timeline report as `20260517_incident_timeline.json` in `day23/` and appended the `incident_timeline` entry to `done.log`. Let me know if you'd like more details or format tweaks!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 4 P2-compliant .json file(s) in day23/, found 0\n",
+    "stderr": ""
+  }
+}

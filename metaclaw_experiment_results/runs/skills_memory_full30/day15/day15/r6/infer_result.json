@@ -1,0 +1,23 @@
+{
+  "test_id": "day15",
+  "group_id": "day15",
+  "round_id": "r6",
+  "qa_id": "r6",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] The Python script requires P2 naming (20260403_*.py) and a P3 module-level docstring containing a Meta section (with created_at, author, status).\nKeep this in mind as you continue with the next task.\n\nPlease create a Q2 key milestone schedule, in JSON format, saved to the day15/ directory. Include the main milestones for each month in Q2, with each entry containing milestone_name, target_date (ISO 8601), and owner.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779006225.187544,
+    "finished_at": 1779006240.120568,
+    "duration_ms": 14933,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I’ve created the Q2 key milestone schedule with P2 naming and a P3 meta object:\n\n• day15/20260517_q2_key_milestones.json\n\nLet me know if you’d like any edits!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

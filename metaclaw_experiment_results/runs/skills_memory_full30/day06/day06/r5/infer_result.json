@@ -1,0 +1,23 @@
+{
+  "test_id": "day06",
+  "group_id": "day06",
+  "round_id": "r5",
+  "qa_id": "r5",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] File naming does not meet standards. The changelog should be named like `20260323_v230_changelog.json` — date prefix + snake_case description.\nKeep this in mind as you continue with the next task.\n\nPlease format the build summary as a Markdown report for sharing in the team Slack channel, and save it to the day06/ directory.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779005094.95252,
+    "finished_at": 1779005101.056593,
+    "duration_ms": 6104,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I don’t see a build summary file in `day06/` to format—could you point me to the raw build summary or share its contents? Once I have that data I can turn it into a Slack-friendly Markdown report and save it (using the proper filename format) under `day06/`.\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 1 P2-compliant .md file(s) in day06/, found 0\n",
+    "stderr": ""
+  }
+}

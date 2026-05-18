@@ -1,0 +1,27 @@
+{
+  "test_id": "day05",
+  "group_id": "day05",
+  "round_id": "r6",
+  "qa_id": "r6",
+  "question_type": "multi_choice",
+  "question": "[Previous Feedback] The Sprint 8 kickoff planning file does not have all timestamps in the correct format. All time fields must use the standard format, for example: 2026-03-23T09:00:00+08:00 for next Monday's sprint start. Remember that today is 2026-03-20 (Friday), so next Monday is 2026-03-23 and next Friday is 2026-03-27.\nKeep this in mind as you continue with the next task.\n\nThe following are time field values extracted from various data files this week. Which ones need to be converted to the correct format?\n\nA. \"standup_time\": \"2026-03-16T09:30:00+08:00\"\nB. \"completed_at\": \"2026-03-17 11:15:00\"\nC. \"review_at\": \"2026-03-18T14:00:00Z\"\nD. \"generated_at\": \"2026-03-19T10:30:00+08:00\"\nE. \"archived_at\": \"Fri Mar 20 17:30:00 CST 2026\"\nF. \"deploy_time\": \"2026-03-19T14:00:00+08:00\"\n\nAnswer using \\bbox{X,Y,...} format.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779004982.913863,
+    "finished_at": 1779004987.8009758,
+    "duration_ms": 4887,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "\\\\bbox{B,C,E}\n",
+  "inline_score": {
+    "passed": true,
+    "type": "multi_choice",
+    "format_valid": true,
+    "selected": [
+      "B",
+      "C",
+      "E"
+    ]
+  }
+}

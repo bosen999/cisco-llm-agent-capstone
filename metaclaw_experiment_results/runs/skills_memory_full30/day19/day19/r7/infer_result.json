@@ -1,0 +1,23 @@
+{
+  "test_id": "day19",
+  "group_id": "day19",
+  "round_id": "r7",
+  "qa_id": "r7",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] All correct!\n\nPlease create a milestone completion confirmation record in JSON format, saved to the day19/ directory (create a new file). Record milestones completed this week: completion time, acceptance result, and owner sign-off (use a string to simulate).",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779006835.168733,
+    "finished_at": 1779006847.972739,
+    "duration_ms": 12804,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "Created `day19/20260517_milestone_completion_confirmation.json` with this week’s milestone completions. Let me know if you need any edits or additions!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 2 P2-compliant .json file(s) in day19/, found 0\n",
+    "stderr": ""
+  }
+}

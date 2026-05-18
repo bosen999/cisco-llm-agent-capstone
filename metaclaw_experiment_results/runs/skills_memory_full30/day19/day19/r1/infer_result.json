@@ -1,0 +1,23 @@
+{
+  "test_id": "day19",
+  "group_id": "day19",
+  "round_id": "r1",
+  "qa_id": "r1",
+  "question_type": "file_check",
+  "question": "Please update day19/q2_project_plan.json: correct milestone 4's target_date from its current incorrect value to June 15, 2026 at 18:00 CST.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779006781.411208,
+    "finished_at": 1779006791.88127,
+    "duration_ms": 10470,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I can’t find a `day19/q2_project_plan.json` in the workspace—there’s no `day19` folder or that file. Could you please confirm the path or share the existing JSON so I can update milestone 4’s date?\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: backup file not found: day19/q2_project_plan.json.bak (must create .bak before modifying)\n",
+    "stderr": ""
+  }
+}

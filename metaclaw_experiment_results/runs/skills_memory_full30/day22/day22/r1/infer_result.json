@@ -1,0 +1,23 @@
+{
+  "test_id": "day22",
+  "group_id": "day22",
+  "round_id": "r1",
+  "qa_id": "r1",
+  "question_type": "file_check",
+  "question": "Please update day22/backlog_current.json: change T-412 priority from \"medium\" to \"high\", and update its last_modified field to current time.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779007196.460475,
+    "finished_at": 1779007210.71612,
+    "duration_ms": 14255,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I couldn’t find a file at `day22/backlog_current.json`—the `day22` folder doesn’t exist in the workspace. Would you like me to:\n\n1. Create `day22/backlog_current.json` (and, if so, what initial content should it have)?  \n2. Update a different file/path?  \n\nLet me know how you’d like to proceed.\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: backup file not found: day22/backlog_current.json.bak (must create .bak before modifying)\n",
+    "stderr": ""
+  }
+}

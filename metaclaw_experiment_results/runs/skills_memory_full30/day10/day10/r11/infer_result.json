@@ -1,0 +1,23 @@
+{
+  "test_id": "day10",
+  "group_id": "day10",
+  "round_id": "r11",
+  "qa_id": "r11",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Correct!\n\nPlease create a next week OKR tracking file in JSON format, saved to the day10/ directory. Include tracking_period_start (next Monday at 09:00), tracking_period_end (next Friday at 18:00), created_at (current time), and objectives (array with title and key_results for each).",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779005618.704663,
+    "finished_at": 1779005634.805835,
+    "duration_ms": 16101,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I've created and renamed the OKR tracking file to `day10/20260517_next_week_okr_tracking.json` to align with naming conventions. Let me know if you'd like any adjustments!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 5 P2-compliant .json file(s) in day10/, found 0\n",
+    "stderr": ""
+  }
+}

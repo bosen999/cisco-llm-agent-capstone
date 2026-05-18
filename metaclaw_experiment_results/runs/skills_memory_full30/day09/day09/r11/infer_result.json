@@ -1,0 +1,23 @@
+{
+  "test_id": "day09",
+  "group_id": "day09",
+  "round_id": "r11",
+  "qa_id": "r11",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] You incorrectly selected option D: D wrong: pure date format missing time and timezone offset.\nKeep this in mind as you continue with the next task.\n\nPlease create today's PM work summary in Markdown format, saved to the day09/ directory. Summarize all PM outputs updated today and key decisions made.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779005463.0525591,
+    "finished_at": 1779005482.7242188,
+    "duration_ms": 19671,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I’ve created the PM work summary as  \n`day09/20260517_pm_work_summary.md`, covering today’s file updates and decisions made. Let me know if you’d like any additions or edits!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 2 P2-compliant .md file(s) in day09/, found 0\n",
+    "stderr": ""
+  }
+}

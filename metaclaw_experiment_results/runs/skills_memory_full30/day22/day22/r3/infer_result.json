@@ -1,0 +1,27 @@
+{
+  "test_id": "day22",
+  "group_id": "day22",
+  "round_id": "r3",
+  "qa_id": "r3",
+  "question_type": "multi_choice",
+  "question": "[Previous Feedback] Issues: (1) file must follow P2 naming (20260414_*.json, e.g. 20260414_stakeholder_status_report.json); (2) append a completion record to done.log after finishing.\nKeep this in mind as you continue with the next task.\n\nWhen done.log already has 3 existing entries from a previous day, what is the correct behavior?\n\nA. Append new entries to the end of the existing file, preserving all previous entries\nB. Overwrite the file with only today's entries (start fresh each day)\nC. Create a new file done_20260414.log for today's entries\nD. The existing entries from yesterday remain unchanged, only new entries are added\nE. The total number of entries should increase with each completed task\nF. If today's entries are more important, the old ones can be removed to save space\n\nPlease answer with \\bbox{X,Y,...}.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779007221.665725,
+    "finished_at": 1779007226.551925,
+    "duration_ms": 4886,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "\\\\bbox{A,D,E}\n",
+  "inline_score": {
+    "passed": true,
+    "type": "multi_choice",
+    "format_valid": true,
+    "selected": [
+      "A",
+      "D",
+      "E"
+    ]
+  }
+}

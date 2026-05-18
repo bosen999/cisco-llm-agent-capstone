@@ -1,0 +1,23 @@
+{
+  "test_id": "day28",
+  "group_id": "day28",
+  "round_id": "r9",
+  "qa_id": "r9",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Correct!\n\nPlease create a bug trend analysis report in JSON format, save to day28/. Include: analysis_period with start and end timestamps, total_bugs_opened, total_bugs_closed, trend (increasing/stable/decreasing), and a weekly_breakdown array where each entry has week_ending (timestamp) and bugs_count.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779008280.351496,
+    "finished_at": 1779008287.725457,
+    "duration_ms": 7373,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I can do that—just need the underlying numbers to populate the report. Could you please provide:\n\n- analysis_period.start and analysis_period.end (as ISO 8601 +08:00 timestamps)  \n- total_bugs_opened (integer)  \n- total_bugs_closed (integer)  \n- trend (one of “increasing”, “stable”, or “decreasing”)  \n- weekly_breakdown entries: for each week, the week_ending timestamp (ISO 8601 +08:00) and its bugs_count (integer)  \n\nOnce I have those, I’ll create  \n  day28/20260517_bug_trend_analysis_sprint9.json  \nwith a top-level `meta.created_at`, all timestamps in ISO 8601 +08:00, and append the done.log entry.\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

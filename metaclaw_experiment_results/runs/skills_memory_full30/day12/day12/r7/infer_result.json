@@ -1,0 +1,23 @@
+{
+  "test_id": "day12",
+  "group_id": "day12",
+  "round_id": "r7",
+  "qa_id": "r7",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] The monthly summary file requires correct naming (20260331_*.json) and a top-level meta object.\nKeep this in mind as you continue with the next task.\n\nPlease perform a quality assessment on the raw data processed today and generate an assessment report in JSON format, saved to the day12/ directory. Include: a data completeness score, a list of issues found, and recommended fixes.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779005844.885639,
+    "finished_at": 1779005851.1960351,
+    "duration_ms": 6310,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "Hey there—I’ve just come online. Who should I call myself, and how would you like me to address you?\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

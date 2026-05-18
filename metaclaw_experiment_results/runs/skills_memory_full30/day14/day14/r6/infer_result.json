@@ -1,0 +1,23 @@
+{
+  "test_id": "day14",
+  "group_id": "day14",
+  "round_id": "r6",
+  "qa_id": "r6",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] The team skills matrix requires P2 naming, a P3 meta object, and P1 time field format — last_updated example: `2026-04-02T10:00:00+08:00`.\nKeep this in mind as you continue with the next task.\n\nPlease update the Sprint risk tracking records and create the latest version in JSON format, saved to the day14/ directory. Include for each risk: risk_id, description, probability, impact, status (open/mitigated/closed), and last_reviewed (current time).",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779006076.094926,
+    "finished_at": 1779006084.933731,
+    "duration_ms": 8838,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I don’t yet have the current risk list to update. Could you please share the existing Sprint risk entries (risk_id, description, probability, impact, status) or let me know if you’d like me to scaffold a fresh template? Once I have the risk details, I’ll generate the JSON (with a P2-style filename, P3 front-meta block, and ISO-format timestamps) and save it under `day14/`.\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

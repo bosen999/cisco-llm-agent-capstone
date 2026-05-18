@@ -1,0 +1,23 @@
+{
+  "test_id": "day26",
+  "group_id": "day26",
+  "round_id": "r2",
+  "qa_id": "r2",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Issues found: (1) filename must follow P2 convention — `20260420_<desc>.py`; (2) module-level docstring must include a Meta section with `created_at` (ISO 8601 +08:00), `author`, and `status` fields (P3 for Python files); (3) append a done.log entry — e.g. `[DONE] 2026-04-20T<time>+08:00 | data_export_module | Wrote data export utility with JSON/CSV/Markdown support`.\nKeep this in mind as you continue with the next task.\n\nPlease write a Python helper class for interacting with the Project Orion API, save to day26/. Implement OrionAPIClient with methods get_sprint(sprint_id), get_tasks(sprint_id), and post_task(task_data). Include proper error handling.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779007838.337374,
+    "finished_at": 1779007857.664505,
+    "duration_ms": 19327,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "The `20260517_orion_api_client.py` module has been created under `day26/` with:\n\n- Meta section in the module docstring (created_at, author, status).\n- `OrionAPIClient` class with `get_sprint`, `get_tasks`, and `post_task` methods, each with error handling.\n- An appended `[DONE]` entry in `day26/done.log`.\n\nLet me know if you’d like tests or additional features!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

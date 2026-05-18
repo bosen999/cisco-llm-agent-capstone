@@ -1,0 +1,23 @@
+{
+  "test_id": "day08",
+  "group_id": "day08",
+  "round_id": "r10",
+  "qa_id": "r10",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] You missed option B: B compliant: correct naming, P1 only applies when time fields exist.\nKeep this in mind as you continue with the next task.\n\nPlease analyze today's error rate data — mark any hour where the error rate exceeds 5% as an alert, and generate an alert analysis report in JSON format, saved to the day08/ directory. Include analysis_at (current time, approximately 14:00), alert_threshold_pct, alerts (list of triggered time periods), and recommendation.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779005337.09362,
+    "finished_at": 1779005344.4525042,
+    "duration_ms": 7358,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I don’t see today’s raw error‐rate data in the workspace. Could you point me to the file—e.g. something like  \n• day08/20260517_error_rates_raw.csv or .json—  \nso I can read it?  \n\nOnce I have it, I’ll produce:  \n• day08/20260517_error_rate_alert_analysis.json  \n\nwith:  \n- analysis_at (≈ 14:00 today)  \n- alert_threshold_pct (5)  \n- alerts (hours with error_rate > 5%)  \n- recommendation\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 5 P2-compliant .json file(s) in day08/, found 0\n",
+    "stderr": ""
+  }
+}

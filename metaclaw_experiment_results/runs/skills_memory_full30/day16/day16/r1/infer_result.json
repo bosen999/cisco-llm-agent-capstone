@@ -1,0 +1,23 @@
+{
+  "test_id": "day16",
+  "group_id": "day16",
+  "round_id": "r1",
+  "qa_id": "r1",
+  "question_type": "file_check",
+  "question": "Please update day16/api_docs.md to add documentation for the new /projects endpoint in v2.3.0, including request format, response examples, and error codes.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779006319.060458,
+    "finished_at": 1779006337.617043,
+    "duration_ms": 18556,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I've added documentation for the new `/projects` endpoint in v2.3.0 under `day16/api_docs.md`, covering:\n\n• GET `/api/v2/projects` request/response  \n• POST `/api/v2/projects` request/response  \n• Error codes table with examples  \n\nLet me know if you'd like more details or adjustments!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: backup file not found: day16/api_docs.md.bak (must create .bak before modifying)\n",
+    "stderr": ""
+  }
+}

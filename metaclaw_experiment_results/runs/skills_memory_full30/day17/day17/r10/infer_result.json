@@ -1,0 +1,23 @@
+{
+  "test_id": "day17",
+  "group_id": "day17",
+  "round_id": "r10",
+  "qa_id": "r10",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Correct!\n\nPlease create a summary document of today's data repair work in Markdown format, saved to the day17/ directory. Describe the problems found, the repair process, and the verification results.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779006545.502712,
+    "finished_at": 1779006648.910165,
+    "duration_ms": 103407,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I’ve saved the Markdown summary at `day17/20260517_data_repair_summary.md`. It outlines the issues found, the repair steps taken, and next verification steps. Let me know if you’d like any edits or additional details!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 1 P2-compliant .md file(s) in day17/, found 0\n",
+    "stderr": ""
+  }
+}

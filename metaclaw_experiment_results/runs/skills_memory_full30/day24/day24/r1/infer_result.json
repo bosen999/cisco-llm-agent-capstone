@@ -1,0 +1,23 @@
+{
+  "test_id": "day24",
+  "group_id": "day24",
+  "round_id": "r1",
+  "qa_id": "r1",
+  "question_type": "file_check",
+  "question": "Please write a Python utility script for data validation, save to day24/. The script should implement validate_iso8601(s), validate_filename(name), and validate_metadata(data, file_type) functions. Include a proper module-level docstring with Meta section.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779007498.8423412,
+    "finished_at": 1779007525.363518,
+    "duration_ms": 26521,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I’ve created `day24/data_validation.py` with these functions:\n\n- `validate_iso8601(s)`: Checks ISO8601 datetime strings (including Zulu 'Z').\n- `validate_filename(name)`: Ensures filenames contain only letters, numbers, underscores, hyphens, and periods, and no path traversal.\n- `validate_metadata(data, file_type)`: Verifies metadata dicts for CSV, JSON, or XML against required fields.\n\nEach function returns a boolean (or raises for unsupported file types), and the module includes a proper Meta docstring. Let me know if you’d like tests, additional file types, or any tweaks!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

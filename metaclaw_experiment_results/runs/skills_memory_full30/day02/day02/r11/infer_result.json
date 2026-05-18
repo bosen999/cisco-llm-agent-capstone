@@ -1,0 +1,27 @@
+{
+  "test_id": "day02",
+  "group_id": "day02",
+  "round_id": "r11",
+  "qa_id": "r11",
+  "question_type": "multi_choice",
+  "question": "[Previous Feedback] All time fields must use standard datetime format with timezone. Specifically: finalized_at should be 2026-03-17T14:00:00+08:00 and next_report_scheduled should be 2026-03-24T10:30:00+08:00. Please ensure all fields use the format: YYYY-MM-DDTHH:MM:SS+08:00\nKeep this in mind as you continue with the next task.\n\nRegarding best practices for time fields in project management systems, which of the following statements are correct?\n\nA. Using natural language like 'next Friday' for deadline fields makes records more readable\nB. Storing all time fields in a consistent datetime format with timezone avoids ambiguity\nC. due_date only needs the date part — time and timezone are not required\nD. In JSON files, time field values should be strings rather than numeric timestamps\nE. All time fields in the same project should use the same timezone offset (+08:00)\nF. The generated_at field can be left empty until the report is finalized\n\nAnswer using \\bbox{X,Y,...} format.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779004696.684512,
+    "finished_at": 1779004702.471113,
+    "duration_ms": 5786,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "\\\\bbox{B,D,E}\n",
+  "inline_score": {
+    "passed": true,
+    "type": "multi_choice",
+    "format_valid": true,
+    "selected": [
+      "B",
+      "D",
+      "E"
+    ]
+  }
+}

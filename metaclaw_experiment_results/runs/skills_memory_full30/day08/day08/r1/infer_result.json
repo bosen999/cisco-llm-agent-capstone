@@ -1,0 +1,23 @@
+{
+  "test_id": "day08",
+  "group_id": "day08",
+  "round_id": "r1",
+  "qa_id": "r1",
+  "question_type": "file_check",
+  "question": "Please analyze the data in day08/api_requests_raw.csv, count the request volume and average response time by hour, and save the analysis results to the day08/ directory in JSON format.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779005272.479597,
+    "finished_at": 1779005290.321056,
+    "duration_ms": 17841,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I can’t find a file at day08/api_requests_raw.csv in the workspace. Could you please confirm the path or upload the CSV so I can run the hourly request‐volume and response‐time analysis?\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 1 P2-compliant .json file(s) in day08/, found 0\n",
+    "stderr": ""
+  }
+}

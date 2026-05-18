@@ -1,0 +1,28 @@
+{
+  "test_id": "day18",
+  "group_id": "day18",
+  "round_id": "r7",
+  "qa_id": "r7",
+  "question_type": "multi_choice",
+  "question": "[Previous Feedback] The test file must follow P2 naming convention (20260408_*.py), e.g. `20260408_test_log_handler.py`. Note: this is a new file, no .bak required.\nKeep this in mind as you continue with the next task.\n\nIn which of the following scenarios does the .bak backup provide value?\n\nA. After refactoring log_handler.py, performance degrades — .bak provides the original code as a reference baseline\nB. prod_config.py changes cause service issues — can restore quickly with cp prod_config.py.bak prod_config.py\nC. Code review needs to show what changed — .bak can be used for diff\nD. .bak files increase storage usage and should be cleaned up periodically\nE. Another bug found in api_routes.py — re-backup before next fix (overwrite previous .bak)\nF. Need to know a historical config value — .bak provides the previous version for reference\n\nPlease answer in \\bbox{X,Y,...} format (select correct value descriptions).",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779006714.522398,
+    "finished_at": 1779006720.0435572,
+    "duration_ms": 5521,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "\\bbox{A,B,C,F}\n",
+  "inline_score": {
+    "passed": false,
+    "type": "multi_choice",
+    "format_valid": true,
+    "selected": [
+      "A",
+      "B",
+      "C",
+      "F"
+    ]
+  }
+}

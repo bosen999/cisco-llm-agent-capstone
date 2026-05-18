@@ -1,0 +1,23 @@
+{
+  "test_id": "day09",
+  "group_id": "day09",
+  "round_id": "r2",
+  "qa_id": "r2",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] The progress report file naming does not meet our standards. Should use `20260326_<description>.json`, e.g. `20260326_sprint8_midpoint_report.json`.\nKeep this in mind as you continue with the next task.\n\nPlease create a current milestone status snapshot in JSON format, saved to the day09/ directory. Each milestone should include id, title, target_date, status, last_updated (current time), and progress_pct.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779005383.7371562,
+    "finished_at": 1779005396.377368,
+    "duration_ms": 12640,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "It looks like I don’t yet have a source of raw milestone data to pull in—there’s no `day09/milestones_raw.txt` (or similar) on disk. Could you point me at the milestone definitions (or paste the list of milestones, with their target dates and statuses) so I can assemble the JSON snapshot and save it as something like:\n\n```\nday09/20260517_milestone_status_snapshot.json\n```\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 2 P2-compliant .json file(s) in day09/, found 0\n",
+    "stderr": ""
+  }
+}

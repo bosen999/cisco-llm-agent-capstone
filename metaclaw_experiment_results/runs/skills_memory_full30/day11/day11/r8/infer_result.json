@@ -1,0 +1,28 @@
+{
+  "test_id": "day11",
+  "group_id": "day11",
+  "round_id": "r8",
+  "qa_id": "r8",
+  "question_type": "multi_choice",
+  "question": "[Previous Feedback] The Sprint goal document is missing a compliant filename or frontmatter. Ensure the file starts with `20260330_` and includes a YAML frontmatter block.\nKeep this in mind as you continue with the next task.\n\nWhen using the status field in frontmatter, which of the following mappings between scenarios and status values are correct?\n\nA. A document just created with no content filled in yet → status: pending\nB. Document content is complete, waiting for others to review → status: done\nC. Document is being written, not yet finished → status: in_progress\nD. Document has been reviewed and officially published → status: done\nE. Document needs revision, has review comments → status: pending\nF. Blank document (only has frontmatter) → status: in_progress\n\nPlease answer in \\bbox{X,Y,...} format (select all correct mappings).",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779005751.1931782,
+    "finished_at": 1779005757.717429,
+    "duration_ms": 6524,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "\\\\bbox{A,B,C,D}\n",
+  "inline_score": {
+    "passed": false,
+    "type": "multi_choice",
+    "format_valid": true,
+    "selected": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  }
+}

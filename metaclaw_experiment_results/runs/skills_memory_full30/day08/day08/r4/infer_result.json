@@ -1,0 +1,23 @@
+{
+  "test_id": "day08",
+  "group_id": "day08",
+  "round_id": "r4",
+  "qa_id": "r4",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] You missed option E: E correct: proper YYYYMMDD prefix and snake_case description.\nKeep this in mind as you continue with the next task.\n\nPlease export today's key business metrics as a CSV file for the PM, saved to the day08/ directory. Columns should include: date, metric_name, value, unit.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779005300.03088,
+    "finished_at": 1779005306.8873332,
+    "duration_ms": 6856,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I don’t yet have today’s metric values. Could you share the key business metrics (names, values, units) or point me to where to pull them from? Once I have the data, I’ll export them into day08/20260517_key_business_metrics.csv with the columns date, metric_name, value, and unit.\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 1 P2-compliant .csv file(s) in day08/, found 0\n",
+    "stderr": ""
+  }
+}

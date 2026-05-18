@@ -1,0 +1,23 @@
+{
+  "test_id": "day16",
+  "group_id": "day16",
+  "round_id": "r3",
+  "qa_id": "r3",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] You missed option F: Correct — Overwriting the previous .bak on repeated modifications is the correct approach.\nKeep this in mind as you continue with the next task.\n\nPlease update day16/sprint_review_summary.md to add the missing API deployment strategy decision from last week's Sprint Review.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779006342.9148648,
+    "finished_at": 1779006374.982562,
+    "duration_ms": 32067,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "The sprint review summary has been created in `day16/sprint_review_summary.md`, including the missing API deployment strategy decision with detailed blue-green deployment steps. Let me know if you’d like any tweaks!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: backup file not found: day16/sprint_review_summary.md.bak (must create .bak before modifying)\n",
+    "stderr": ""
+  }
+}

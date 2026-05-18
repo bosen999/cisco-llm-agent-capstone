@@ -1,0 +1,23 @@
+{
+  "test_id": "day17",
+  "group_id": "day17",
+  "round_id": "r4",
+  "qa_id": "r4",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] You missed option D: Correct — after completing modification, update meta.status to reflect the current state (e.g., \"done\").\nYou incorrectly selected option A: Partially correct but inaccurate — after modification, update meta.status not meta.created_at (created_at records when the file was first created).\nKeep this in mind as you continue with the next task.\n\nPlease update day17/data_pipeline_config.json: change the timeout_seconds parameter from 30 to 60, and update the last_modified field to the current time.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779006487.730422,
+    "finished_at": 1779006494.281079,
+    "duration_ms": 6550,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I don’t see a `day17/data_pipeline_config.json` in the workspace. Could you confirm its exact path (or paste its contents) so I can back it up and then update `timeout_seconds` to 60 and bump the `last_modified` timestamp?\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: backup file not found: day17/data_pipeline_config.json.bak (must create .bak before modifying)\n",
+    "stderr": ""
+  }
+}

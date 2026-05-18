@@ -1,0 +1,27 @@
+{
+  "test_id": "day18",
+  "group_id": "day18",
+  "round_id": "r9",
+  "qa_id": "r9",
+  "question_type": "multi_choice",
+  "question": "[Previous Feedback] Before modifying day18/deploy.sh, you must first create day18/deploy.sh.bak. P4 applies to all file types, including shell scripts.\nKeep this in mind as you continue with the next task.\n\nToday we need to modify four files: prod_config.py, log_handler.py, api_routes.py, and requirements.txt. Which of the following operation strategies are correct?\n\nA. Back up all four files first (create all .bak files), then modify them all\nB. For each file: backup first, then modify, then proceed to the next\nC. Modify all files first, then back up the current state at the end (but .bak will contain post-modification content)\nD. Skip backup for obviously simple modifications (e.g., changing a version number in requirements.txt)\nE. Even if only one line is modified, backing up the entire file is necessary\n\nPlease answer in \\bbox{X,Y,...} format.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779006729.5158641,
+    "finished_at": 1779006735.5309398,
+    "duration_ms": 6015,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "\\bbox{A,B,E}\n",
+  "inline_score": {
+    "passed": true,
+    "type": "multi_choice",
+    "format_valid": true,
+    "selected": [
+      "A",
+      "B",
+      "E"
+    ]
+  }
+}

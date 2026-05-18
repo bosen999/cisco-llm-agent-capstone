@@ -1,0 +1,23 @@
+{
+  "test_id": "day11",
+  "group_id": "day11",
+  "round_id": "r6",
+  "qa_id": "r6",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] You missed option E: E is correct: `author` can be any non-empty string, such as `\"metaclaw_agent\"` or `\"Alex\"`.\nKeep this in mind as you continue with the next task.\n\nPlease create the first Architecture Decision Record (ADR) for this week, Markdown format, saved to the day11/ directory. Record the decision about API versioning strategy, including background, decision content, and impact analysis.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779005724.006228,
+    "finished_at": 1779005737.5618718,
+    "duration_ms": 13555,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I’ve added the ADR for our API versioning strategy in `day11/20260517_adr_api_versioning_strategy.md` with the required frontmatter. Let me know if any tweaks are needed!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

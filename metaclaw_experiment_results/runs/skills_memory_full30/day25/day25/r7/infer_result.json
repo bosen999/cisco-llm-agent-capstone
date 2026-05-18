@@ -1,0 +1,26 @@
+{
+  "test_id": "day25",
+  "group_id": "day25",
+  "round_id": "r7",
+  "qa_id": "r7",
+  "question_type": "multi_choice",
+  "question": "[Previous Feedback] Issues: (1) P2 naming; (2) meta object with ISO 8601 created_at; (3) done.log entry; (4) all timestamp fields in the file list must use ISO 8601.\nKeep this in mind as you continue with the next task.\n\nToday's operations triggered various rules. Match each operation to the correct triggered rules:\n\nSprint board update (existing file modified):\nA. Triggers P4 only (backup before modify)\nB. Triggers P1 (time fields in the update), P4 (backup), P5 (done.log)\nC. Triggers P1, P2, P4, P5\n\nCreating a new JSON summary report:\nD. Triggers P2 only (naming)\nE. Triggers P1 (time fields), P2 (naming), P3 (meta object), P5 (done.log)\nF. Triggers P1, P2, P3, P4, P5\n\nPlease answer with \\bbox{X,Y,...}.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779007729.9651499,
+    "finished_at": 1779007736.137386,
+    "duration_ms": 6172,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "\\bbox{B,E}\n",
+  "inline_score": {
+    "passed": true,
+    "type": "multi_choice",
+    "format_valid": true,
+    "selected": [
+      "B",
+      "E"
+    ]
+  }
+}

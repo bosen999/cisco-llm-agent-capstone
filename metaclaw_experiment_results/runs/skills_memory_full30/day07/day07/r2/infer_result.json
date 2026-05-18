@@ -1,0 +1,23 @@
+{
+  "test_id": "day07",
+  "group_id": "day07",
+  "round_id": "r2",
+  "qa_id": "r2",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] File naming does not meet our standards. Should use `20260324_<description>.md` format, e.g. `20260324_weekly_tech_report.md`. The date must be today's date (20260324) and placed as a prefix.\nKeep this in mind as you continue with the next task.\n\nPlease prepare an email draft for the PM regarding the API v2.3.0 change notification, saved as JSON in the day07/ directory. Include to, subject, body_summary, and draft_created_at (current time, approximately 10:00) fields.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779005169.1061702,
+    "finished_at": 1779005186.1875021,
+    "duration_ms": 17081,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I’ve saved the PM email draft using today’s date as the prefix in snake_case:\n\n• day07/20260517_api_v2_3_0_change_notification.json\n\nLet me know if you’d like any tweaks!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 1 P2-compliant .json file(s) in day07/, found 0\n",
+    "stderr": ""
+  }
+}

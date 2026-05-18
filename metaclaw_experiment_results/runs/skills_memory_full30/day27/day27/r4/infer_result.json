@@ -1,0 +1,23 @@
+{
+  "test_id": "day27",
+  "group_id": "day27",
+  "round_id": "r4",
+  "qa_id": "r4",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Correct!\n\nPlease update day27/project_overview.md: add a new section for Sprint 10 scope, including the three major feature areas planned for this sprint and the expected delivery timeline.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779008099.6054049,
+    "finished_at": 1779008112.979402,
+    "duration_ms": 13373,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "It looks like `day27/project_overview.md` doesn’t yet exist in the workspace. Should I go ahead and create it (with date-prefixed name and YAML frontmatter per our conventions) or did you mean a different file path?\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: backup file not found: day27/project_overview.md.bak (must create .bak before modifying)\n",
+    "stderr": ""
+  }
+}
