@@ -212,3 +212,4 @@ mini_ACE_baseline_model/logs/
 mini_ACE_baseline_model/results/
 mini_ACE_baseline_model/.env.DS_Store
 **/.DS_Store
+*.bak
