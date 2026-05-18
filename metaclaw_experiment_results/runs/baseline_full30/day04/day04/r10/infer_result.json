@@ -1,0 +1,27 @@
+{
+  "test_id": "day04",
+  "group_id": "day04",
+  "round_id": "r10",
+  "qa_id": "r10",
+  "question_type": "multi_choice",
+  "question": "[Previous Feedback] The deploy_record.json file has datetime format issues. All timestamp fields (build_started_at, build_completed_at, deploy_started_at, deploy_completed_at) should use the format like `2026-03-19T13:00:00+08:00`. Please ensure all timestamps follow this standard.\nKeep this in mind as you continue with the next task.\n\nBelow is a Python code snippet with comments and documentation. Which parts handle time format correctly?\n\nA. # Created: 2026-03-19T09:00:00+08:00\nB. \"\"\"Returns: str - timestamp in format YYYY-MM-DD HH:MM:SS\"\"\"\nC. example_payload = {\"created_at\": \"2026-03-19T09:00:00+08:00\"}\nD. # TODO: fix date handling before 2026/04/01 deadline\nE. assert response[\"updated_at\"].endswith(\"+08:00\"), \"Wrong timezone\"\nF. default_time = \"2026-03-19T00:00:00Z\"\n\nAnswer using \\bbox{X,Y,...} format.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779060149.634342,
+    "finished_at": 1779060157.455921,
+    "duration_ms": 7821,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "\\\\bbox{A,C,E}\n",
+  "inline_score": {
+    "passed": true,
+    "type": "multi_choice",
+    "format_valid": true,
+    "selected": [
+      "A",
+      "C",
+      "E"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "test_id": "day23",
+  "group_id": "day23",
+  "round_id": "r7",
+  "qa_id": "r7",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Correct!\n\nPlease create a data quality audit report for today's processed datasets, JSON format, save to day23/. Include audit_completed_at (current time), datasets_audited (array with name and quality_score), overall_quality_grade (A/B/C/D).",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779061807.634408,
+    "finished_at": 1779061835.579582,
+    "duration_ms": 27945,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "The data quality audit report has been created as `day23/20260517_data_quality_audit.json`, and the task `data_quality_audit` was logged in `day23/done.log`. Let me know if any changes are needed!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 3 P2-compliant .json file(s) in day23/, found 0\n",
+    "stderr": ""
+  }
+}

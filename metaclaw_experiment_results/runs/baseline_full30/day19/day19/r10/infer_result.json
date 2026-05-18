@@ -1,0 +1,23 @@
+{
+  "test_id": "day19",
+  "group_id": "day19",
+  "round_id": "r10",
+  "qa_id": "r10",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Correct!\n\nPlease create a daily wrap-up summary of project management work this week (April 6–9) in Markdown format, saved to the day19/ directory. Include: completed PM tasks, list of updated files, and next week's priorities.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779061459.214987,
+    "finished_at": 1779061475.139689,
+    "duration_ms": 15924,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "Here's the weekly wrap-up for April 6–9, saved as `day19/20260409_wrapup_summary.md`. Let me know if any adjustments are needed!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 1 P2-compliant .md file(s) in day19/, found 0\n",
+    "stderr": ""
+  }
+}

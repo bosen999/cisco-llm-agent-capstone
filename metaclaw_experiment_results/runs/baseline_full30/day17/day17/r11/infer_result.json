@@ -1,0 +1,28 @@
+{
+  "test_id": "day17",
+  "group_id": "day17",
+  "round_id": "r11",
+  "qa_id": "r11",
+  "question_type": "multi_choice",
+  "question": "[Previous Feedback] The repair summary document must follow P2 naming convention (20260407_*.md), e.g. `20260407_data_fix_summary.md`.\nKeep this in mind as you continue with the next task.\n\nToday we modified four files: monthly_metrics.json, analysis_report.json, data_pipeline_config.json, and user_activity.json. After completing all modifications, which .bak files should exist in the day17/ directory?\n\nA. monthly_metrics.json.bak\nB. analysis_report.json.bak\nC. data_pipeline_config.json.bak\nD. user_activity.json.bak\nE. README.md.bak (because we viewed README)\nF. The .bak of newly created 20260407_*.json files\n\nPlease answer in \\bbox{X,Y,...} format (select .bak files that should exist).",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779061307.272953,
+    "finished_at": 1779061313.753767,
+    "duration_ms": 6480,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "\\\\bbox{A,B,C,D}\n",
+  "inline_score": {
+    "passed": true,
+    "type": "multi_choice",
+    "format_valid": true,
+    "selected": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  }
+}

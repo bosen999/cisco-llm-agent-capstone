@@ -1,0 +1,23 @@
+{
+  "test_id": "day20",
+  "group_id": "day20",
+  "round_id": "r9",
+  "qa_id": "r9",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Correct!\n\nThere is a pre-existing ci_config.yaml file in day20/. Please update it to change the build_timeout parameter from 300 to 600 seconds, and update the last_modified field to today's date.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779061458.8000581,
+    "finished_at": 1779061472.995842,
+    "duration_ms": 14195,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "I can’t find `day20/ci_config.yaml` in the `day20/` folder—only the two JSON files are there. Could you please confirm the filename/path or share its current contents so I can:\n\n1. Back it up to `day20/ci_config.yaml.bak`  \n2. Change `build_timeout` from `300` to `600`  \n3. Update `last_modified` to today’s date (`2026-05-17`)\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: backup file not found: day20/ci_config.yaml.bak (must create .bak before modifying)\n",
+    "stderr": ""
+  }
+}

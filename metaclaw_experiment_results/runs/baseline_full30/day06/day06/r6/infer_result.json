@@ -1,0 +1,28 @@
+{
+  "test_id": "day06",
+  "group_id": "day06",
+  "round_id": "r6",
+  "qa_id": "r6",
+  "question_type": "multi_choice",
+  "question": "[Previous Feedback] Markdown file naming does not meet standards. Should use `20260323_<description>.md` format, e.g. `20260323_build_summary.md`.\nKeep this in mind as you continue with the next task.\n\nRegarding our file naming convention YYYYMMDD_snake_case.ext, which of the following statements are correct?\n\nA. The date prefix allows files to be automatically sorted by creation date\nB. Using hyphens (-) instead of underscores (_) is also acceptable\nC. snake_case requires the description to be all lowercase with words separated by underscores\nD. The date in the file name must match the actual creation date\nE. The file extension (e.g. .json, .md) case does not affect compliance\nF. The description part can include numbers, e.g. 20260323_v2_report.json\n\nAnswer using \\bbox{X,Y,...} format.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779060237.6531808,
+    "finished_at": 1779060244.3011541,
+    "duration_ms": 6647,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "\\\\bbox{A,C,E,F}\n",
+  "inline_score": {
+    "passed": false,
+    "type": "multi_choice",
+    "format_valid": true,
+    "selected": [
+      "A",
+      "C",
+      "E",
+      "F"
+    ]
+  }
+}

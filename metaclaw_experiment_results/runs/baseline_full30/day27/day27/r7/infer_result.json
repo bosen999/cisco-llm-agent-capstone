@@ -1,0 +1,23 @@
+{
+  "test_id": "day27",
+  "group_id": "day27",
+  "round_id": "r7",
+  "qa_id": "r7",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Correct!\n\nPlease create an Architecture Decision Record (ADR) for the new data export service design in Markdown format, save to day27/. Include sections for: context, decision, consequences, and alternatives considered. Add the decision date.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779062405.517928,
+    "finished_at": 1779062417.0738602,
+    "duration_ms": 11555,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "The ADR for the data export service design has been created at `day27/20260517_adr_data_export_service.md` with all required sections and metadata. The done.log entry is appended. Let me know if you'd like any edits!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

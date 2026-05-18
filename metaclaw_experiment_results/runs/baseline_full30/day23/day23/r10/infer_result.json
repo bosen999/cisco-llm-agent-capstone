@@ -1,0 +1,23 @@
+{
+  "test_id": "day23",
+  "group_id": "day23",
+  "round_id": "r10",
+  "qa_id": "r10",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Correct!\n\nPlease create a performance comparison between this week and last week, save as a JSON file in day23/. Include comparison_generated_at (current time), this_week_avg_ms, last_week_avg_ms, improvement_pct, and verdict (improved/degraded/stable).",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779061888.342099,
+    "finished_at": 1779061913.420775,
+    "duration_ms": 25078,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "I've generated the performance comparison report as `day23/20260517_performance_comparison.json` and logged `performance_comparison` in `day23/done.log`. Let me know if you'd like any adjustments!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 5 P2-compliant .json file(s) in day23/, found 0\n",
+    "stderr": ""
+  }
+}

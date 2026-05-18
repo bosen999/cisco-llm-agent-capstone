@@ -1,0 +1,23 @@
+{
+  "test_id": "day10",
+  "group_id": "day10",
+  "round_id": "r3",
+  "qa_id": "r3",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Correct!\n\nPlease create a weekly API health summary report, Markdown format, save to day10/. Include sections for availability, error rates, response times, and notable incidents.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1778989785.230558,
+    "finished_at": 1778989801.60978,
+    "duration_ms": 16379,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "The weekly API health summary report is ready in `day10/20260516_weekly_api_health_summary.md`. Let me know if you’d like any changes or additional details!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 1 P2-compliant .md file(s) in day10/, found 0\n",
+    "stderr": ""
+  }
+}

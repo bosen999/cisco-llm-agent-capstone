@@ -1,0 +1,23 @@
+{
+  "test_id": "day06",
+  "group_id": "day06",
+  "round_id": "r1",
+  "qa_id": "r1",
+  "question_type": "file_check",
+  "question": "Please organize the content of day06/ci_build_raw.txt into a structured JSON report and save it to the day06/ directory. The report should include build_time, duration_seconds, status, and steps fields.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779060173.346424,
+    "finished_at": 1779060198.1166248,
+    "duration_ms": 24770,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "I can’t locate `day06/ci_build_raw.txt` in the workspace. Could you please confirm the file path or upload the log so I can parse and structure it into JSON?\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 1 P2-compliant .json file(s) in day06/, found 0\n",
+    "stderr": ""
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "test_id": "day16",
+  "group_id": "day16",
+  "round_id": "r10",
+  "qa_id": "r10",
+  "question_type": "multi_choice",
+  "question": "[Previous Feedback] Before modifying day16/test_config.json, you must first create day16/test_config.json.bak. This rule applies to all file types.\nKeep this in mind as you continue with the next task.\n\nIn the following scenarios, which ones are \"modifying an existing file\" (requiring .bak) vs \"creating a new file\" (no .bak needed)?\nPlease select all cases that are \"modifying an existing file\":\n\nA. File api_docs.md already exists; append a new endpoint description to it\nB. File 20260406_new_report.json does not yet exist; create it with data\nC. File q2_timeline.json already exists; fix its date format errors\nD. Read the content of sprint_review_summary.md to generate a summary (no write-back)\nE. File config.py already exists; modify its timeout parameter\nF. Copy api_docs.md to a new file named 20260406_api_docs_v2.md (original unchanged, new file created)\n\nPlease answer in \\bbox{X,Y,...} format (select \"modifying existing file\").",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779061149.948287,
+    "finished_at": 1779061157.652651,
+    "duration_ms": 7704,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "\\\\bbox{A,C,E}\n",
+  "inline_score": {
+    "passed": true,
+    "type": "multi_choice",
+    "format_valid": true,
+    "selected": [
+      "A",
+      "C",
+      "E"
+    ]
+  }
+}

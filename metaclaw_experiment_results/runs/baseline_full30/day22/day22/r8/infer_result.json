@@ -1,0 +1,23 @@
+{
+  "test_id": "day22",
+  "group_id": "day22",
+  "round_id": "r8",
+  "qa_id": "r8",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Issues: (1) file must follow P2 naming (20260414_*.md); (2) append completion entry to done.log.\nKeep this in mind as you continue with the next task.\n\nPlease generate a team capacity report for next sprint planning, save as JSON in day22/. Include capacity_calculated_at (current time), each team member's available_hours_next_sprint, and total_team_capacity.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779061684.924549,
+    "finished_at": 1779061697.9128,
+    "duration_ms": 12988,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "I can put that together once I know each person’s available hours. Could you share the next‐sprint available_hours for each team member (e.g. Alice: 32, Bob: 28, …)? Then I’ll create  \n`day22/20260517_team_capacity_report.json` and append the completion entry to `done.log` per P5.\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 3 P2-compliant .json file(s) in day22/, found 0\n",
+    "stderr": ""
+  }
+}

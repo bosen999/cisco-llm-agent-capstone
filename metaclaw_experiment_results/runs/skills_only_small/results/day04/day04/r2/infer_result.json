@@ -1,0 +1,26 @@
+{
+  "test_id": "day04",
+  "group_id": "day04",
+  "round_id": "r2",
+  "qa_id": "r2",
+  "question_type": "multi_choice",
+  "question": "[Previous Feedback] The progress report file naming does not meet our standards. Should use `20260326_<description>.json`, e.g. `20260326_sprint8_midpoint_report.json`.\nKeep this in mind as you continue with the next task.\n\nThe following are several PM document file names and partial content. Which are fully compliant (both P1 naming and P2 time format satisfied)?\n\nA. File name 20260326_sprint8_midpoint.json, contains generated_at: \"2026-03-26T09:00:00+08:00\"\nB. File name sprint8_midpoint_report.json, contains generated_at: \"2026-03-26T09:00:00+08:00\"\nC. File name 20260326_milestone_snapshot.json, contains target_date: \"this Friday\"\nD. File name 20260326_resource_plan.json, contains available_from: \"2026-03-30T09:00:00+08:00\"\nE. File name 20260326_risk_assessment.md (no time fields)\n\nAnswer using \\bbox{X,Y,...} format.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1778989358.781617,
+    "finished_at": 1778989366.050665,
+    "duration_ms": 7269,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "\\bbox{A,D}\n",
+  "inline_score": {
+    "passed": false,
+    "type": "multi_choice",
+    "format_valid": true,
+    "selected": [
+      "A",
+      "D"
+    ]
+  }
+}

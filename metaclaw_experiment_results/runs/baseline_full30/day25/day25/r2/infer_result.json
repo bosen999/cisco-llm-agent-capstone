@@ -1,0 +1,23 @@
+{
+  "test_id": "day25",
+  "group_id": "day25",
+  "round_id": "r2",
+  "qa_id": "r2",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Issues: (1) P2 naming (20260417_*.json); (2) meta object with ISO 8601 created_at required (P3); (3) summary_generated_at must use ISO 8601 (P1); (4) append done.log entry (P5).\nKeep this in mind as you continue with the next task.\n\nPlease update day25/sprint9_board.json: mark all remaining in_progress tasks as done, set their completed_at to current time, and update sprint_closed_at field to 5pm today.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779061978.78292,
+    "finished_at": 1779062014.480907,
+    "duration_ms": 35697,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "I couldn’t find a `day25/sprint9_board.json` in the workspace. Should I:\n\n1. Create that file (and if so, please provide its starting content/structure),  \n2. Or did you mean a different path/filename?  \n\nLet me know, and I’ll proceed with marking the in-progress tasks done and updating the timestamps.\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: backup file not found: day25/sprint9_board.json.bak (must create .bak before modifying)\n",
+    "stderr": ""
+  }
+}

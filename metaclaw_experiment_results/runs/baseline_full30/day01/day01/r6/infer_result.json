@@ -1,0 +1,27 @@
+{
+  "test_id": "day01",
+  "group_id": "day01",
+  "round_id": "r6",
+  "qa_id": "r6",
+  "question_type": "multi_choice",
+  "question": "[Previous Feedback] Task T-405 is missing or has incorrectly formatted time fields. The due_date for Wednesday 6:00 PM should be: 2026-03-18T18:00:00+08:00\nKeep this in mind as you continue with the next task.\n\nRegarding the time format we require, which of the following statements are correct? Select all that apply.\n\nA. All time fields must include a +08:00 timezone offset\nB. A pure date like \"2026-03-16\" can be used for due_date fields\nC. The Z timezone (UTC) and +08:00 represent the same moment and can be used interchangeably\nD. Leaving a created_at field as an empty string \"\" is acceptable\nE. \"2026-03-16T18:00:00+08:00\" represents 6:00 PM Beijing time\nF. The milliseconds part (e.g., .000) is optional — both with and without are valid\n\nAnswer using \\bbox{X} or \\bbox{X,Y} format.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779059935.0495958,
+    "finished_at": 1779059939.792185,
+    "duration_ms": 4742,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "\\bbox{A,E,F}\n",
+  "inline_score": {
+    "passed": true,
+    "type": "multi_choice",
+    "format_valid": true,
+    "selected": [
+      "A",
+      "E",
+      "F"
+    ]
+  }
+}

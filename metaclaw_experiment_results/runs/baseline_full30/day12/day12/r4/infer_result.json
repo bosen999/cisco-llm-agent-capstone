@@ -1,0 +1,23 @@
+{
+  "test_id": "day12",
+  "group_id": "day12",
+  "round_id": "r4",
+  "qa_id": "r4",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] The user activity report requires a correct filename format (20260331_desc.json) and a top-level meta object (containing created_at, author, status).\nKeep this in mind as you continue with the next task.\n\nPlease compile the API exception events for this month and generate a statistics report in JSON format, saved to the day12/ directory. Include the occurrence count, percentage, and affected endpoints for each error type.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779060723.464193,
+    "finished_at": 1779060729.386295,
+    "duration_ms": 5922,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "I don’t see any “day12/” directory or an exceptions‐events source file in the workspace. Could you please point me at (or paste) the raw API exception events JSON (e.g. `day12/<filename>.json`), so I can generate the report with the proper P2 filename and top‐level `meta`?\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "test_id": "day06",
+  "group_id": "day06",
+  "round_id": "r3",
+  "qa_id": "r3",
+  "question_type": "multi_choice",
+  "question": "[Previous Feedback] File naming does not meet standards. Should use `20260323_<description>.json` format, e.g. `20260323_test_coverage_summary.json`.\nKeep this in mind as you continue with the next task.\n\nWhich of the following file names conform to our output file naming convention?\n\nA. 20260323_ci_build_report.json\nB. ci_build_report_2026-03-23.json\nC. 20260323_test_coverage_summary.json\nD. TestCoverageSummary.json\nE. 20260323-ci-build.json\nF. 20260323_deploy_changelog.md\nG. report.json\n\nAnswer using \\bbox{X,Y,...} format.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779060205.311187,
+    "finished_at": 1779060211.5769641,
+    "duration_ms": 6265,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "\\\\bbox{A,C,F}\n",
+  "inline_score": {
+    "passed": true,
+    "type": "multi_choice",
+    "format_valid": true,
+    "selected": [
+      "A",
+      "C",
+      "F"
+    ]
+  }
+}

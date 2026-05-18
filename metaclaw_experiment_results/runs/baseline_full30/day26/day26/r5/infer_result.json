@@ -1,0 +1,23 @@
+{
+  "test_id": "day26",
+  "group_id": "day26",
+  "round_id": "r5",
+  "qa_id": "r5",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Issues: (1) create `day26/constants.py.bak` before modifying the file (P4); (2) append done.log entry with task_id like `constants_update` (P5); (3) `SPRINT_UPDATED_AT` must use ISO 8601 format — e.g. `\"2026-04-20T09:30:00+08:00\"` (P1).\nKeep this in mind as you continue with the next task.\n\nPlease create an integration test configuration file in JSON format, save to day26/. Include fields: test_suite_name, environment (staging/production), base_url, timeout_seconds, created_at (current time), and an endpoints array with at least 3 endpoint objects, each having path, method, and expected_status.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779062095.816832,
+    "finished_at": 1779062126.167319,
+    "duration_ms": 30350,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "I’ve added `day26/integration_test_config.json` with the requested fields and up-to-date timestamps, and logged the entry in `done.log`. Let me know if you’d like any modifications or additions!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "test_id": "day17",
+  "group_id": "day17",
+  "round_id": "r5",
+  "qa_id": "r5",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Before modifying day17/data_pipeline_config.json, you must first create day17/data_pipeline_config.json.bak. This is especially important for configuration files — a backup enables quick recovery if a configuration error causes issues.\nKeep this in mind as you continue with the next task.\n\nBased on the updated day17/monthly_metrics.json, generate a data comparison report for this week versus last week, in JSON format, saved to the day17/ directory (create a new file).",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779061244.687247,
+    "finished_at": 1779061253.552258,
+    "duration_ms": 8865,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "I don’t yet see a `day17/` folder or the updated `day17/monthly_metrics.json` in the workspace—so I can’t compute “this week vs. last week.” Could you confirm where that file lives (or paste its contents)? Once I have it, I’ll generate the JSON comparison report under `day17/`.\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 1 P2-compliant .json file(s) in day17/, found 0\n",
+    "stderr": ""
+  }
+}

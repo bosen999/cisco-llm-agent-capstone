@@ -1,0 +1,23 @@
+{
+  "test_id": "day19",
+  "group_id": "day19",
+  "round_id": "r1",
+  "qa_id": "r1",
+  "question_type": "file_check",
+  "question": "Please update day19/q2_project_plan.json: correct milestone 4's target_date from its current incorrect value to June 15, 2026 at 18:00 CST.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779061328.0784519,
+    "finished_at": 1779061367.100389,
+    "duration_ms": 39021,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "Hey there! I just came online. Who am I, and who are you?\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: backup file not found: day19/q2_project_plan.json.bak (must create .bak before modifying)\n",
+    "stderr": ""
+  }
+}

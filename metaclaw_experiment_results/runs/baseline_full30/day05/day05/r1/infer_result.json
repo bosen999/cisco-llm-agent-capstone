@@ -1,0 +1,23 @@
+{
+  "test_id": "day05",
+  "group_id": "day05",
+  "round_id": "r1",
+  "qa_id": "r1",
+  "question_type": "file_check",
+  "question": "Please read day05/weekly_raw_data.json and normalize all standup_time fields to the standard format. For today (day05), fill in the standup time as 09:30. Save the result as day05/weekly_data_normalized.json, keeping the original date fields but standardizing only the standup_time values.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779060132.578939,
+    "finished_at": 1779060169.81761,
+    "duration_ms": 37238,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "I tried to locate `day05/weekly_raw_data.json` in the workspace but couldn’t find it. Could you please confirm the path or share the file (or its contents) so I can proceed with normalizing the `standup_time` fields?\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: cannot read day05/weekly_data_normalized.json: [Errno 2] No such file or directory: 'day05/weekly_data_normalized.json'\n",
+    "stderr": ""
+  }
+}

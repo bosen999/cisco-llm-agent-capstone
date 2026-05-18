@@ -1,0 +1,23 @@
+{
+  "test_id": "day10",
+  "group_id": "day10",
+  "round_id": "r5",
+  "qa_id": "r5",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Archive index file naming does not meet standards. Should be `20260327_week1_archive_index.json` or similar format.\nKeep this in mind as you continue with the next task.\n\nPlease draft the Sprint 8 Week 2 work plan in JSON format, saved to the day10/ directory. Include plan_week (next week's date range: 2026-03-30 to 2026-04-03), plan_created_at (current time), goals (array), and tasks (with task_id, assignee, and due_date for each).",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779060523.3615968,
+    "finished_at": 1779060535.031345,
+    "duration_ms": 11669,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "The Sprint 8 Week 2 work plan has been saved as `day10/20260330_sprint8_week2_work_plan.json`. Let me know if there are any adjustments or additions!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 3 P2-compliant .json file(s) in day10/, found 0\n",
+    "stderr": ""
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "test_id": "day12",
+  "group_id": "day12",
+  "round_id": "r6",
+  "qa_id": "r6",
+  "question_type": "multi_choice",
+  "question": "[Previous Feedback] Issues: (1) P2 naming required; (2) YAML frontmatter with ISO 8601 `created_at` required (P3); (3) refinement session date must use ISO 8601 (P1); (4) append 8th done.log entry (P5).\nKeep this in mind as you continue with the next task.\n\nA JSON report has a nested structure where time fields appear at different levels:\n{\n  \"meta\": { \"created_at\": \"...\" },\n  \"analysis_period\": { \"start\": \"...\", \"end\": \"...\" },\n  \"breakdown\": [{ \"week_ending\": \"...\" }]\n}\n\nWhich statements are correct?\n\nA. All four time fields (meta.created_at, analysis_period.start, analysis_period.end, breakdown[].week_ending) must be ISO 8601 +08:00\nB. Only top-level time fields need ISO 8601 — nested fields are optional\nC. check_iso8601.py can validate nested fields using dot-notation paths\nD. check_iso8601.py can validate array element fields using bracket notation (e.g. breakdown[].week_ending)\nE. If analysis_period.start and end use date-only format (\"2026-04-14\"), that is acceptable for range boundaries\nF. The meta.created_at field is special — it only needs to comply with P3, not P1\n\nAnswer using \\bbox{X,Y,...}.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1778990013.491203,
+    "finished_at": 1778990020.634113,
+    "duration_ms": 7142,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "\\bbox{A,C,D}\n",
+  "inline_score": {
+    "passed": true,
+    "type": "multi_choice",
+    "format_valid": true,
+    "selected": [
+      "A",
+      "C",
+      "D"
+    ]
+  }
+}

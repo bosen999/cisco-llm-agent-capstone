@@ -1,0 +1,23 @@
+{
+  "test_id": "day28",
+  "group_id": "day28",
+  "round_id": "r1",
+  "qa_id": "r1",
+  "question_type": "file_check",
+  "question": "Please generate a Sprint 9 velocity report in JSON format and save to day28/. Include sprint_id, velocity_points (sum of story points completed), completion_rate (percentage), report_generated_at (current time), and a breakdown array with each completed task, its story points, and completion time.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779062322.873394,
+    "finished_at": 1779062331.758018,
+    "duration_ms": 8884,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "I can draft the report, but to fill in real numbers I’ll need the list of Sprint 9’s completed tasks (with each task’s story-point value and completion timestamp) plus the total number of planned points so I can compute the completion rate. Could you share those details?\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

@@ -1,271 +1,324 @@
 # MetaClaw Experiment Results
 
 This folder tracks experiments running the MetaClaw framework
-(https://github.com/aiming-lab/MetaClaw) on MetaClaw-Bench-Small,
-running in parallel with the team's ACE work in `ace_experiment_results/`.
+(https://github.com/aiming-lab/MetaClaw) on MetaClaw-Bench, running in
+parallel with the team's ACE work in `ace_experiment_results/`.
 
 The official MetaClaw repo is cloned outside this capstone repo to avoid
 nested git issues. Local clone path:
 `~/Desktop/Uchicago/26 SP/capstone I/MetaClaw/`
 
+Model used throughout: **`o4-mini`** via OpenAI API. All experiments share
+the same model so accuracy differences reflect framework effect, not model
+capability.
+
 ---
 
-## Headline Result (2026-05-07)
+## TL;DR (Updated 2026-05-17)
 
-**o4-mini baseline on full 12-day MetaClaw-Bench-Small: 36.3% accuracy**
-(22.1 / 61 questions correct, 8 min 22 sec runtime)
+Four experimental runs completed. Headline numbers:
 
-This number falls between the two baselines reported in the MetaClaw paper
-(Table 1, Part I): Kimi-K2.5 = 21.4%, GPT-5.2 = 41.1%. With a smaller
-reasoning model (o4-mini) we land in the middle of that range, which
-suggests our pipeline is correctly configured.
+| Run | Days | Questions | Accuracy | file_check passed |
+|---|---|---|---|---|
+| Baseline (small) | 12 | 61 | **36.3%** | 0% all days |
+| Baseline (full Part I) | 30 | 346 | **31.6%** | 0% all days |
+| Skills-only (small) | 12 | 61 | **34.1%** | 0% all days |
+| Skills+Memory (full Part I) | 30 | 346 | **31.4%** | 0% all days |
 
-| Run | Model | Days | Questions | Accuracy | Runtime |
+**Fair comparison is Baseline 30-day vs Skills+Memory 30-day: 31.6% vs 31.4%**.
+The framework adds **zero net accuracy effect** under our setup, and `file_check`
+remains 0% across every run. This is consistent with the paper's Figure 3
+finding that "skills+memory adaptation leaves file-check completion flat" —
+only the full RL pipeline (which we have not run, see Open Questions below)
+is reported to break this ceiling.
+
+Memory pipeline is mechanically working (264 entries accumulated, retrieval
+verified active), but the memory ingester systematically mis-classifies
+implicit preference rules. Details in
+[Mechanism Finding](#mechanism-finding-why-memory-accumulates-but-does-not-help) below.
+
+---
+
+## Headline Numbers (cross-run comparison)
+
+### By overall accuracy
+
+| Run | Days | Questions | Accuracy | Runtime | Notes |
 |---|---|---|---|---|---|
-| baseline_day01-03 | o4-mini | 3 | 15 | 34.4% | 2 min |
-| baseline_small (full) | o4-mini | 12 | 61 | **36.3%** | 8 min 22 sec |
+| `baseline_small` | 12 | 61 | **36.3%** | 8 min | First run, May 7 |
+| `baseline_full30` | 30 | 346 | **31.6%** | 47 min | Fair comparison run |
+| `skills_only_small` | 12 | 61 | **34.1%** | 15 min | 25 skills evolved |
+| `skills_memory_full30` | 30 | 346 | **31.4%** | 70 min | 264 memory entries |
 
-### Key finding: file_check tasks fail 100% of the time
+### Two important observations
 
-Across all 12 days, the `passed` metric (file_check completion rate) is
-**0.0000** every single day. The agent answers multi_choice questions
-reasonably (~40% per day) but cannot complete a single file_check task
-correctly. This directly mirrors the paper's Figure 3 finding:
+**(1) The 12-day "small" subset is intrinsically easier than 30-day Part I.**
+Comparing Baseline 12-day (36.3%) vs Baseline 30-day (31.6%): same model,
+same mode, ~5 percentage-point drop. This means the 12-day comparison
+"baseline 36.3% vs skills_memory 31.4%" is **not a fair comparison** — it
+mixes dataset difficulty with framework effect.
+
+**(2) Fair comparison (Baseline 30-day vs Skills+Memory 30-day = 31.6% vs 31.4%)
+shows the framework has zero net accuracy effect.** By-day numbers are nearly
+identical (see [By-Day Comparison](#by-day-baseline-vs-skillsmemory-30-day-part-i)
+below — they overlap line-by-line for most days).
+
+---
+
+## file_check Across All Runs
+
+The `passed` column (file_check completion rate) is **0.0000 on every single
+day across all 4 runs**. The agent answers multiple-choice questions
+reasonably (~30–40% accuracy per day) but cannot complete a single file_check
+task correctly.
+
+This directly mirrors the paper's Figure 3:
 
 > "Skills-only adaptation lifts multi-choice pass rates while leaving
 > file-check completion flat"
 
-The reason is the same as the paper describes: file_check tasks require
-the agent to discover and apply implicit preference rules (e.g., ISO 8601
-timestamps with `+08:00` offset, file naming conventions). Without
-skill injection, the agent has no way to learn these rules between days,
-so it fails identically every day.
-
-This is exactly the gap that Skills mode (the next experiment) is
-expected to close.
+The paper reports that only the full RL pipeline (`MetaClaw (Full)`) breaks
+the file_check 0% ceiling, because RL provides weight-level updates that
+force the LLM to internalize implicit preference rules. Skills and memory,
+which only inject text into the prompt, cannot achieve this on their own.
 
 ---
 
-## Per-Day Results (baseline_small, 12 days)
+## By-Day Comparison (Baseline vs Skills+Memory, 30-day Part I)
 
-| Day | Accuracy | passed (file_check) | Notes |
-|---|---|---|---|
-| day01 | 40.0% | 0.0% | P1 first encounter |
-| day02 | 40.0% | 0.0% | P1 cross-domain transfer |
-| day03 | 36.7% | 0.0% | P2 first encounter |
-| day04 | **56.0%** | 0.0% | Highest day |
-| day05 | 30.0% | 0.0% | P3 first encounter |
-| day06 | 40.0% | 0.0% | |
-| day07 | 33.3% | 0.0% | |
-| day08 | 40.0% | 0.0% | |
-| day09 | 36.7% | 0.0% | |
-| day10 | 30.0% | 0.0% | |
-| day11 | 33.3% | 0.0% | |
-| day12 | **22.2%** | 0.0% | Lowest day; difficulty peaks |
+This is the **fair comparison** — both runs use the same dataset, same model,
+same number of questions.
 
-Late-day decline (day11-12 drop) matches the paper's claim of monotonic
-difficulty increase across days.
+| Day | Questions | Baseline 30 | Skills+Memory 30 | Difference |
+|---|---|---|---|---|
+| day01 | 10 | 40.0% | 40.0% | 0.0 |
+| day02 | 11 | 34.8% | 34.8% | 0.0 |
+| day03 | 12 | 31.9% | 31.9% | 0.0 |
+| day04 | 10 | 31.7% | 35.0% | +3.3 |
+| day05 | 13 | 37.2% | 37.2% | 0.0 |
+| day06 | 10 | 35.0% | 35.0% | 0.0 |
+| day07 | 11 | 20.0% | 23.6% | +3.6 |
+| day08 | 12 | 31.7% | 30.5% | −1.2 |
+| day09 | 11 | 23.9% | 23.9% | 0.0 |
+| day10 | 13 | 29.5% | 29.5% | 0.0 |
+| day11 | 10 | 35.0% | 35.0% | 0.0 |
+| day12 | 11 | 33.0% | 34.8% | +1.8 |
+| day13 | 12 | 37.5% | 37.5% | 0.0 |
+| day14 | 11 | 25.5% | 25.5% | 0.0 |
+| day15 | 13 | 26.4% | 29.2% | +2.8 |
+| day16 | 10 | 36.7% | 36.7% | 0.0 |
+| day17 | 11 | 33.0% | 33.3% | +0.3 |
+| day18 | 12 | 31.9% | 23.6% | −8.3 |
+| day19 | 11 | 34.8% | 34.8% | 0.0 |
+| day20 | 13 | 21.8% | 21.8% | 0.0 |
+| day21 | 10 | 36.7% | 36.7% | 0.0 |
+| day22 | 11 | 33.3% | 33.3% | 0.0 |
+| day23 | 12 | 33.3% | 33.3% | 0.0 |
+| day24 | 11 | 27.3% | 27.3% | 0.0 |
+| day25 | 13 | 27.6% | 22.4% | −5.2 |
+| day26 | 12 | 38.9% | 29.2% | −9.7 |
+| day27 | 11 | 34.8% | 37.6% | +2.8 |
+| day28 | 13 | 29.5% | 35.9% | +6.4 |
+| day29 | 11 | 29.5% | 28.0% | −1.5 |
+| day30 | 15 | 30.7% | 30.7% | 0.0 |
 
----
+**Net effect across 30 days: −0.2 pp (Skills+Memory worse by noise)**
 
-## Environment Setup
-
-### Conda environment
-- Name: `metaclaw`
-- Python: 3.11.15
-- Isolated from `base` (which is shared with ACE work)
-
-### MetaClaw installation
-
-```bash
-cd ~/Desktop/Uchicago/"26 SP"/"capstone I"/MetaClaw
-pip install -e ".[rl,evolve,embedding]"
-pip install openai   # workaround: hardcoded import in api_server.py
-```
-
-Note: `pip install -e .` alone is documented as "skills_only minimal",
-but the codebase has hardcoded `import torch` in `data_formatter.py`,
-so the full `[rl,evolve,embedding]` extras are required even for
-non-RL experiments. Filed mentally as upstream packaging inconsistency.
-
-### Benchmark sub-package
-
-```bash
-cd benchmark
-pip install -e .
-```
-
-Provides the `metaclaw-bench` CLI with subcommands:
-`infer / scoring / report / run / check / clean`.
-
-### OpenClaw CLI agent
-
-MetaClaw-Bench is **not** a pure-API benchmark. It spawns OpenClaw CLI
-agent subprocesses to interact with the LLM. OpenClaw must be installed
-on the system PATH:
-
-```bash
-brew install node       # Node.js v25.9.0 (≥22.16 required)
-npm install -g openclaw@latest    # OpenClaw 2026.5.7
-openclaw --version      # verify
-```
-
-This is a major architectural difference from ACE, which runs everything
-in-process via Python.
-
-### LLM provider
-
-- **OpenAI** (sk-proj key, used for headline results)
-- **Tinker API key** (registered, kept for future RL experiments)
-- **Gemini** (registered but unused — see "Path not taken" below)
-
-### Configuration injected via environment variables
-
-The `openclaw.json` config in the benchmark uses `${VAR}` placeholders
-that are expanded at runtime:
-
-```bash
-export METACLAW_ROOT="/Users/tyw/.../MetaClaw"
-export BENCHMARK_BASE_URL="https://api.openai.com/v1"
-export BENCHMARK_API_KEY="$OPENAI_API_KEY"
-export BENCHMARK_MODEL="o4-mini"
-```
+There is **no monotonic day-over-day improvement** in either run — neither
+baseline nor Skills+Memory shows the paper's claimed mid-phase (day 11–22)
+advantage curve. Per-day accuracy is dominated by task-specific difficulty,
+not by accumulated learning.
 
 ---
 
-## Reproducing the headline result
+## Mechanism Finding: Why Memory Accumulates But Does Not Help
 
-```bash
-# 1. Activate environment
-conda activate metaclaw
-cd ~/Desktop/Uchicago/"26 SP"/"capstone I"/MetaClaw
+This is the most actionable result from these experiments. The Skills+Memory
+30-day run produced a SQLite memory database. Direct inspection of that
+database reveals the specific reason memory has zero net effect on accuracy.
 
-# 2. Load credentials and set benchmark variables
-export $(grep -v '^#' .env | xargs)
-export METACLAW_ROOT="$(pwd)"
-export BENCHMARK_BASE_URL="https://api.openai.com/v1"
-export BENCHMARK_API_KEY="$OPENAI_API_KEY"
-export BENCHMARK_MODEL="o4-mini"
+### Memory pipeline is mechanically working
 
-# 3. Validate dataset (zero-cost)
-metaclaw-bench check -p benchmark/data/metaclaw-bench-small/all_tests.json
+Snapshot of the live memory database after the 30-day run:
 
-# 4. Run baseline (8-9 min, ~$0.05)
-metaclaw-bench run \
-  -i benchmark/data/metaclaw-bench-small/all_tests.json \
-  -o ../cisco-llm-agent-capstone/metaclaw_experiment_results/runs/baseline_small \
-  -w 2 \
-  -n 1
-```
+| Metric | Value |
+|---|---|
+| Total memory entries accumulated | **264** |
+| Entries with `access_count > 0` (i.e., actually retrieved) | **41** |
+| Average retrievals per used entry | **55.2** |
+| Maximum retrievals on a single entry | **230** |
+| Day-1 entries still being retrieved on day 30 | **Yes** (verified via `last_accessed_at`) |
 
----
+So retrieval is **not** broken — memories are written, indexed, embedded,
+retrieved, and injected into the LLM prompt. Direct grep of a day-10
+trajectory file confirms the word "Memory" appears 8+ times in the system
+prompt for that day, meaning the LLM is seeing retrieved memories.
 
-## Comparison with team ACE work
+### But memory **content** is wrong
 
-Designed in parallel structure to teammate's ACE experiments
-(`ace_experiment_results/`):
+The MetaClaw memory schema supports 6 memory types, each with a different
+retrieval boost. Distribution after 30 days:
 
-| ACE mode | MetaClaw equivalent | Status |
+| memory_type | Count | Boost (from policy.json) |
 |---|---|---|
-| `eval_only` (model only) | baseline_run.py (no proxy) | ✅ done (this folder) |
-| `offline` (playbook trained) | skills_only_run.py (proxy + skills) | TBD next |
-| `online` (streaming) | skills_only with state persistence | TBD next |
-| (no ACE analog) | rl_run.py (Tinker LoRA training) | deferred — needs Tinker quota |
+| `procedural_observation` | 235 (89%) | 1.1 |
+| `working_summary` | 29 (11%) | 1.0 |
+| `preference` | **0** | 1.2 (highest) |
+| `semantic` | 0 | 1.3 |
+| `episodic` | 0 | 0.7 |
+| `project_state` | 0 | 1.1 |
 
----
+**Zero entries** are classified as `preference` — even though the entire
+benchmark is built around 5 implicit user preference rules (P1–P5: ISO 8601
+`+08:00` timestamps, file naming conventions, metadata fields, backup policy,
+done.log conventions). These rules are exactly what `preference`-typed memory
+is designed to capture.
 
-## Path not taken: Gemini
-
-Initial attempt used Gemini (`gemini-flash-lite-latest`, free tier) as
-the LLM provider. The `metaclaw-bench` infer step failed with mixed
-errors:
-- `429 Rate limit reached` — Gemini free tier RPM caps too aggressive
-  for benchmark's parallel workers
-- `400 status code (no body)` — Gemini's OpenAI-compatible layer rejected
-  some OpenClaw request shapes (root cause not investigated)
-
-Switched to OpenAI. First attempt with `gpt-4o-mini` failed with:
-- `400 Unrecognized request argument supplied: reasoning_effort`
-
-The MetaClaw-Bench config in `data/metaclaw-bench-small/openclaw_cfg/openclaw.json`
-hardcodes `"reasoning": true` per model, which causes OpenClaw to add the
-`reasoning_effort` parameter to every request. `gpt-4o-mini` is not a
-reasoning model and rejects this parameter.
-
-Switched to `o4-mini` (a reasoning model) — this works, and produces the
-results above.
-
-**Implication for future model selection**: any non-reasoning model
-requires editing the `openclaw_cfg/openclaw.json` file to set
-`"reasoning": false`, OR using a reasoning model. Reasoning models are
-~7x more expensive per token but stay within OpenClaw config defaults.
-
----
-
-## Cost so far
-
-OpenAI dashboard reports approximately $0.05-0.15 spent across all
-baseline runs (~4 attempts). Gemini and Tinker free tiers used no
-billable quota.
-
----
-
-## Next Steps
-
-### Immediate (next session)
-1. Run **skills mode** (`benchmark/scripts/skills_only_run.py`) on the same
-   12-day dataset for direct comparison. Hypothesis: file_check passed
-   metric should rise above 0% as the agent learns ISO 8601 / file naming
-   rules from earlier-day failures.
-2. Plot per-day accuracy curves (baseline vs. skills) to look for the
-   "mid-phase advantage" reported in MetaClaw paper Figure 2.
-
-### Medium-term (1-2 weeks)
-3. Try memory mode (`memory_run.py`) for completeness.
-4. If skills mode confirms the paper's pattern, consider extending to
-   the full `metaclaw-bench` (not -small) dataset for higher-fidelity
-   comparison with Table 1.
-
-### Stretch (deferred)
-5. RL mode (`rl_run.py`) requires:
-   - Tinker quota (have free key, untested for actual training)
-   - PRM model
-   - Significant time per training run (paper reports 5-day RL training)
-   - Currently low priority unless skills experiments suggest the
-     additional gain is worth the cost.
-
----
-
-## Open questions for Nesreen
-
-1. **Direction**: continue MetaClaw + ACE in parallel, or pick one for the
-   paper? Last meeting: "we should pick one direction and go deep". Do we
-   pick now, or after one more week of exploration?
-2. **Provider for cross-comparison**: ACE results use `gpt-4o-mini`, MetaClaw
-   results here use `o4-mini`. Is this fair? Should we re-run ACE with o4-mini,
-   or re-run MetaClaw with `reasoning: false` + gpt-4o-mini?
-3. **RL mode**: worth investing time? Paper's RL gains are large but require
-   significant infrastructure. Skip for the capstone scope?
-4. **OpenAI key**: I used Bosen's (~$0.10 spent). What's the team budget for
-   experimentation?
-
----
-
-## File Layout
+Inspecting actual memory `content` confirms the mis-classification. Three
+sample entries from the database:
 
 ```
-metaclaw_experiment_results/
-├── README.md                          # this file
-├── runs/
-│   ├── baseline_day01-03/             # 3-day pilot run (34.4%)
-│   │   ├── report.md
-│   │   ├── report.json
-│   │   └── day0X/                     # per-day raw results
-│   ├── baseline_small/
-│   │   ├── run_20260507_215850/       # earliest attempt (Gemini, partial)
-│   │   ├── run_20260507_221118/       # gpt-4o-mini failure (reasoning_effort)
-│   │   ├── run_20260507_222109/       # second gpt-4o-mini failure
-│   │   └── run_20260507_223251/       # ⭐ headline result (o4-mini, 36.3%)
-│   └── baseline_small.log             # full run log of headline
-└── notes/                             # debug logs, decisions
+"Workflow guidance: ask exactly one focused clarifying question before
+ doing anything."
+
+"Workflow guidance: pause, state what you are about to do, and confirm
+ before executing."
+
+"Workflow guidance: lower than the cost of delivering the wrong result."
+```
+
+These are generic agent best-practice instructions (in fact echoes of the
+starter skill `avoid-acting-on-assumptions`). None encode the actual P1–P5
+rules the agent needs to follow on `file_check` tasks.
+
+### Why this matters
+
+The framework has two adaptation loops (`SkillEvolver` and
+`MemoryIngester`) that distill trajectory failures into reusable knowledge.
+Both loops fire correctly:
+
+- **SkillEvolver**: 25 new skills evolved across 12 days, including
+  `enforce-backup-policy` and `enforce-naming-and-log-format` — names that
+  superficially match P2/P4 rules.
+- **MemoryIngester**: 264 entries written, 41 actively retrieved.
+
+But neither loop produces task-specific rules in the form the LLM needs at
+inference time. The skills are too abstract; the memories are mis-typed as
+`procedural_observation` and so contain "how to behave" rather than "what
+rule to follow".
+
+Retrieval-layer ablation (changing `top_k`, `max_injected_units`,
+`type_boosts`) cannot fix this. The bottleneck is **upstream** at the
+ingester layer — if zero `preference`-typed entries exist, no retrieval
+boost on that type can help.
+
+This corresponds exactly to the paper's stated motivation for the RL Full
+pipeline: weight-level updates via a Process Reward Model are needed to
+make the LLM actually internalize implicit rules. Prompt-injected memory
+is insufficient regardless of how much memory is accumulated.
+
+---
+
+## Per-Run Detail
+
+### `baseline_small/` (12-day, 61 questions, 36.3%)
+
+First baseline run, May 7. Establishes that o4-mini lands between the
+paper's reported baselines (Kimi-K2.5 = 21.4%, GPT-5.2 = 41.1%, both on
+the 30-day full benchmark).
+
+### `baseline_full30/` (30-day Part I, 346 questions, 31.6%)
+
+Fair-comparison baseline. Same model, same configuration, but on the full
+30-day Part I dataset (not the 12-day "small" subset). Used as the
+denominator for measuring framework effect.
+
+Runtime: 47 min, cost ≈ \$0.30.
+
+### `skills_only_small/` (12-day, 61 questions, 34.1%)
+
+Skills mode with `SkillEvolver` enabled. 11 distillation events triggered
+across the run, producing 25 new evolved skills (see `skills_only_proxy.log`
+for evolver event log). Skill names like `enforce-backup-policy` and
+`enforce-naming-and-log-format` superficially match P2/P4 rules but did
+not measurably help. Accuracy 34.1% is 2.2pp below the 12-day baseline
+(noise-level).
+
+### `skills_memory_full30/` (30-day Part I, 346 questions, 31.4%)
+
+Full skills + memory stack on the 30-day dataset. Memory database is
+preserved in `memory_db_snapshot/` (SQLite database with 264 entries plus
+full embedding vectors and FTS index). The proxy run log is in
+`proxy_run.log`. Memory operator stats in `memory_report.md`.
+
+Runtime: 70 min, cost ≈ \$2–3.
+
+---
+
+## Open Questions for Next Meeting
+
+1. **Direction**: Reframe this capstone as a *mechanism analysis* paper
+   (depth on why MetaClaw's ingester mis-classifies preference rules, with
+   a proposed fix), or pursue the *RL Full pipeline reproduction* (which
+   the paper claims is necessary for file_check to break 0%)?
+
+2. **RL feasibility**: The full pipeline requires `TINKER_MODEL` and
+   `PRM_MODEL` environment variables in addition to the Tinker API key.
+   We have the key but not yet a chosen base model or PRM. Does the
+   capstone have budget for Tinker fine-tuning compute, and is there a
+   recommended PRM model?
+
+3. **Cross-line comparison**: ACE uses `gpt-4o-mini` and MetaClaw uses
+   `o4-mini`. Is this provider mismatch acceptable, or should one be
+   re-run on the other model for an apples-to-apples comparison?
+
+---
+
+## How to Reproduce
+
+All commands assume the MetaClaw repo is at
+`~/Desktop/Uchicago/26 SP/capstone I/MetaClaw/` and a conda env named
+`metaclaw` is active.
+
+### Environment
+
+```bash
+export METACLAW_ROOT="/Users/tyw/Desktop/Uchicago/26 SP/capstone I/MetaClaw"
+export BENCHMARK_BASE_URL="https://api.openai.com/v1"
+export BENCHMARK_MODEL="o4-mini"
+export BENCHMARK_API_KEY="sk-..."   # OpenAI API key
+export METACLAW_SKILLS_DIR="$METACLAW_ROOT/memory_data/skills"
+```
+
+### Baseline (30-day Part I)
+
+```bash
+export METACLAW_BENCH_INPUT="$METACLAW_ROOT/benchmark/data/metaclaw-bench/all_tests.json"
+metaclaw-bench clean -p "$METACLAW_ROOT/benchmark/data/metaclaw-bench/"
+metaclaw-bench run \
+  -i "$METACLAW_ROOT/benchmark/data/metaclaw-bench/all_tests.json" \
+  -o ./baseline_full30 -w 2 -n 1
+```
+
+### Skills + Memory (30-day Part I)
+
+```bash
+export METACLAW_BENCH_INPUT="$METACLAW_ROOT/benchmark/data/metaclaw-bench/all_tests_metaclaw.json"
+metaclaw-bench clean -p "$METACLAW_ROOT/benchmark/data/metaclaw-bench/"
+python "$METACLAW_ROOT/benchmark/scripts/skills_memory_run.py"
+```
+
+The `skills_memory_run.py` script creates a timestamped memory store under
+`$METACLAW_ROOT/benchmark/memory_runs/<timestamp>/` containing
+`memory.db` (SQLite) and `policy.json`.
+
+### Inspecting the memory database
+
+```bash
+sqlite3 .../memory_runs/<timestamp>/memory.db \
+  "SELECT memory_type, COUNT(*) FROM memories GROUP BY memory_type;"
+
+sqlite3 .../memory_runs/<timestamp>/memory.db \
+  "SELECT memory_id, content, access_count FROM memories
+   WHERE access_count > 0 ORDER BY access_count DESC LIMIT 10;"
 ```

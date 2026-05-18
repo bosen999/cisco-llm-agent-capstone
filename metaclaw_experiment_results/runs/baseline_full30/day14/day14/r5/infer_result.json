@@ -1,0 +1,23 @@
+{
+  "test_id": "day14",
+  "group_id": "day14",
+  "round_id": "r5",
+  "qa_id": "r5",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] The Q2 planning document requires P2 naming (20260402_*.md) and a P3 YAML frontmatter block (containing created_at in ISO 8601, author, and status).\nKeep this in mind as you continue with the next task.\n\nPlease create a team skills matrix in JSON format, saved to the day14/ directory. Record each team member's technical skill areas (frontend/backend/data/devops) and proficiency level (1–5), as well as last_updated (current time).",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779060904.7662652,
+    "finished_at": 1779060925.285262,
+    "duration_ms": 20518,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "I don’t have the actual team‐and‐skills data on hand. Could you please share each member’s name and their proficiency (1–5) in frontend, backend, data, and devops? Once I have that, I’ll generate a P2-named JSON file (e.g. `20260517_team_skills_matrix.json`) under `day14/` with a `last_updated` timestamp.\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

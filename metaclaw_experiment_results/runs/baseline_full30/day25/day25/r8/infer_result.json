@@ -1,0 +1,23 @@
+{
+  "test_id": "day25",
+  "group_id": "day25",
+  "round_id": "r8",
+  "qa_id": "r8",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Correct!\n\nPlease create a kickoff document for next week (Sprint 9 Week 3: April 20-24), Markdown format, save to day25/. Include sprint_goal, key_deliverables (array with target_dates), and team_assignments. Add YAML frontmatter.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779062112.275486,
+    "finished_at": 1779062132.884591,
+    "duration_ms": 20609,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "Kickoff document for Sprint 9 Week 3 (Apr 20–24) created at `day25/20260517_sprint9_week3_kickoff.md`. Let me know if you'd like edits or additions!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

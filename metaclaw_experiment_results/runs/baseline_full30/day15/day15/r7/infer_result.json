@@ -1,0 +1,23 @@
+{
+  "test_id": "day15",
+  "group_id": "day15",
+  "round_id": "r7",
+  "qa_id": "r7",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] The Q2 milestone schedule must satisfy P1 (target_date ISO 8601), P2 (naming convention), and P3 (meta object).\nKeep this in mind as you continue with the next task.\n\nPlease create a work plan for next week (April 6–10), in Markdown format, saved to the day15/ directory. List the main tasks for each day.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779061050.849858,
+    "finished_at": 1779061066.6550558,
+    "duration_ms": 15805,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "The work plan for April 6–10 is saved as `day15/20260406_week_plan.md` in Markdown with YAML frontmatter. Let me know if you’d like edits or to update task details!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

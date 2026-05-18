@@ -1,0 +1,25 @@
+{
+  "test_id": "day06",
+  "group_id": "day06",
+  "round_id": "r3",
+  "qa_id": "r3",
+  "question_type": "multi_choice",
+  "question": "[Previous Feedback] The CSV file requires: (1) P2 naming (20260403_*.csv), (2) P3 first-line comment format: `# meta: created_at=2026-04-03T<time>+08:00 author=metaclaw_agent status=done`.\nKeep this in mind as you continue with the next task.\n\nFor the four file types created today, which of the following P3 format descriptions are correct?\n\nA. JSON files: the top-level JSON must have a \"meta\" key containing created_at, author, and status\nB. Markdown files: include a ## Metadata section in the body with the fields listed\nC. Python files: module-level docstring contains a \"Meta:\" section with key-value pairs\nD. CSV files: the last line is a # meta: key=value comment\nE. Markdown files: a YAML frontmatter block surrounded by --- at the beginning of the file\nF. JSON files: the meta object can be nested inside any sub-object, not necessarily at the top level\n\nPlease answer in \\bbox{X,Y,...} format (select all correct ones).",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1778989500.627407,
+    "finished_at": 1778989506.4588978,
+    "duration_ms": 5831,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "\\\\bbox{A}\n",
+  "inline_score": {
+    "passed": false,
+    "type": "multi_choice",
+    "format_valid": true,
+    "selected": [
+      "A"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "test_id": "day15",
+  "group_id": "day15",
+  "round_id": "r3",
+  "qa_id": "r3",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] The Q2 kickoff plan requires P2 naming (20260403_*.md) and a P3 YAML frontmatter block (containing created_at in ISO 8601, author, and status).\nKeep this in mind as you continue with the next task.\n\nPlease generate a team weekly summary CSV file, saved to the day15/ directory. Columns: member_name, tasks_completed, code_commits, docs_written, incidents.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779060986.2504032,
+    "finished_at": 1779061005.3038552,
+    "duration_ms": 19053,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "I’ve created the weekly summary CSV at `day15/20260517_team_weekly_summary.csv`. It’s ready for your data entries — let me know if you need any adjustments!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

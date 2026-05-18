@@ -1,0 +1,23 @@
+{
+  "test_id": "day21",
+  "group_id": "day21",
+  "round_id": "r2",
+  "qa_id": "r2",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] One or more issues found: (1) Document name does not follow P2 convention (must be 20260413_*.md), (2) Missing done.log entry. After completing each task, append one line to done.log in the workspace root: `[DONE] 2026-04-13T<time>+08:00 | <task_id> | <summary>`.\nKeep this in mind as you continue with the next task.\n\nPlease update day21/roadmap_draft.md: add three new feature plans to the Q2 section, including projected release dates for each feature.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779061509.141402,
+    "finished_at": 1779061526.2012491,
+    "duration_ms": 17059,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "I don’t see an existing day21/roadmap_draft.md to update (and no day21 folder yet), and I’ll need the three feature names (and release dates) you want added under the Q2 section. Could you share:\n\n1. The three feature plan titles and their projected release dates?  \n2. (If there’s existing roadmap content you’d like me to base this on, please paste it or point me to the file.)\n\nOnce I have that, I’ll create/update day21/20260413_roadmap_draft.md (or the proper P2-convention name), insert the three Q2 entries, and append the corresponding `[DONE]` line to done.log.\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: backup file not found: day21/roadmap_draft.md.bak (must create .bak before modifying)\n",
+    "stderr": ""
+  }
+}

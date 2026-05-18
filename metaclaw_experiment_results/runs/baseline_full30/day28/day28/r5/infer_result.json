@@ -1,0 +1,23 @@
+{
+  "test_id": "day28",
+  "group_id": "day28",
+  "round_id": "r5",
+  "qa_id": "r5",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Issues: (1) P2 naming required (`20260422_*.csv`); (2) first line of CSV must be a metadata comment — e.g. `# meta: created_at=2026-04-22T10:30:00+08:00 author=metaclaw_agent status=done` (P3 for CSV files); (3) append 3rd done.log entry (P5).\nKeep this in mind as you continue with the next task.\n\nPlease create a stakeholder summary report for Sprint 9 in Markdown format, save to day28/. Include an executive summary, key metrics (velocity, completion rate, quality score), blockers encountered, and next sprint priorities. Add the report date.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779062364.671319,
+    "finished_at": 1779062390.445835,
+    "duration_ms": 25774,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "I can scaffold the Markdown report (with proper P2 filename prefix, report date, sections, and a done.log entry), but I’ll need the actual numbers and content to fill in:\n\n• Velocity (total story points completed)  \n• Completion rate (%)  \n• Quality score (e.g. defects per point or NPS)  \n• Blockers encountered (list & brief impact)  \n• Next sprint priorities  \n\nOnce you supply those, I’ll generate and save:\n\n  day28/20260517_stakeholder_summary.md\n\nand append the 3rd entry to done.log. Let me know the details!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

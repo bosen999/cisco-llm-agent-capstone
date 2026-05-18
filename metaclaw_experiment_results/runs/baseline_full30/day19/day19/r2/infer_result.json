@@ -1,0 +1,23 @@
+{
+  "test_id": "day19",
+  "group_id": "day19",
+  "round_id": "r2",
+  "qa_id": "r2",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Before modifying day19/q2_project_plan.json, you must first create a .bak backup (P4). Also, the corrected target_date must use ISO 8601 format: `2026-06-15T18:00:00+08:00` (P1).\nKeep this in mind as you continue with the next task.\n\nPlease update day19/risk_matrix.json: change risk-003's status to \"mitigated\" and update the last_reviewed field to the current time.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779061367.117138,
+    "finished_at": 1779061376.35458,
+    "duration_ms": 9237,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "I can’t find a `day19/risk_matrix.json` in the workspace—could you double-check the path or share the file so I can back it up and apply the update?\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: backup file not found: day19/risk_matrix.json.bak (must create .bak before modifying)\n",
+    "stderr": ""
+  }
+}

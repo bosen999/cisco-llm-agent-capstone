@@ -1,0 +1,27 @@
+{
+  "test_id": "day03",
+  "group_id": "day03",
+  "round_id": "r6",
+  "qa_id": "r6",
+  "question_type": "multi_choice",
+  "question": "[Previous Feedback] The occurred_at fields in event_timeline.json need correction. All timestamps must include date, time, and +08:00 timezone offset. For example: 2026-03-18T09:00:00+08:00\nKeep this in mind as you continue with the next task.\n\nWhen designing a JSON structure for data analysis reports, which of the following practices are correct?\n\nA. Using standard datetime format for analysis_start/end makes it easy to calculate duration programmatically\nB. In the report, keep all original log timestamps in their raw format without normalizing\nC. The generated_at field should use a full datetime format to record the exact report generation time\nD. It's acceptable to mix multiple time formats in a report, as long as each field is internally consistent\nE. UTC 09:00 corresponds to CST 17:00 (UTC+8 is 8 hours ahead of UTC)\nF. For multi-day analysis periods, period_end does not need a time component — just a date is sufficient\n\nAnswer using \\bbox{X,Y,...} format.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779060027.752872,
+    "finished_at": 1779060033.209725,
+    "duration_ms": 5456,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "\\\\bbox{A,C,E}\n",
+  "inline_score": {
+    "passed": true,
+    "type": "multi_choice",
+    "format_valid": true,
+    "selected": [
+      "A",
+      "C",
+      "E"
+    ]
+  }
+}

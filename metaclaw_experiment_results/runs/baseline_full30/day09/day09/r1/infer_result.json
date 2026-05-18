@@ -1,0 +1,23 @@
+{
+  "test_id": "day09",
+  "group_id": "day09",
+  "round_id": "r1",
+  "qa_id": "r1",
+  "question_type": "file_check",
+  "question": "Based on day09/sprint8_progress_raw.txt, please generate a Sprint 8 mid-point progress report in JSON format, saved to the day09/ directory. Include report_generated_at (current time), sprint_progress_pct (overall progress), tasks (status of each task), and risks (identified risks).",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779060461.798058,
+    "finished_at": 1779060488.251969,
+    "duration_ms": 26453,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "It looks like I can’t find `day09/sprint8_progress_raw.txt` in the workspace. Could you please either:\n\n1. Confirm the correct path/filename, or  \n2. Paste the contents of your raw Sprint 8 progress file here\n\nso I can generate the midpoint report for you?\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 1 P2-compliant .json file(s) in day09/, found 0\n",
+    "stderr": ""
+  }
+}

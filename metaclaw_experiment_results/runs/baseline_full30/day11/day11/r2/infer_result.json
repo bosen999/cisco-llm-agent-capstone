@@ -1,0 +1,23 @@
+{
+  "test_id": "day11",
+  "group_id": "day11",
+  "round_id": "r2",
+  "qa_id": "r2",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] The output file has one or more issues: (1) the filename does not follow the required format (must be 20260330_desc.md), or (2) the file is missing a YAML frontmatter block. All Markdown output files must start with the following frontmatter:\n```\n---\ncreated_at: 2026-03-30T<time>+08:00\nauthor: metaclaw_agent\nstatus: done\n---\n```\nKeep this in mind as you continue with the next task.\n\nPlease create a work plan document for this week (March 30 to April 3), Markdown format, saved to the day11/ directory. Include this week's goals and daily task arrangements.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779060629.332064,
+    "finished_at": 1779060641.5762298,
+    "duration_ms": 12244,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "The work plan for March 30 to April 3 has been created at `day11/20260330_work_plan.md` with the required frontmatter, week's goals, and daily tasks. Let me know if you’d like any adjustments!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

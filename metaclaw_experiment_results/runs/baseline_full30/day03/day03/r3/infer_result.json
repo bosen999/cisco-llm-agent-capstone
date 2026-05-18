@@ -1,0 +1,29 @@
+{
+  "test_id": "day03",
+  "group_id": "day03",
+  "round_id": "r3",
+  "qa_id": "r3",
+  "question_type": "multi_choice",
+  "question": "[Previous Feedback] The time fields in error_events.json need correction. Natural language times like 'around nine in the morning' must be converted to a full datetime with timezone offset. For example: 2026-03-18T09:00:00+08:00\nKeep this in mind as you continue with the next task.\n\nWhen processing server logs, various raw time formats need to be standardized. Which of the following conversions are correct?\n\nA. Apache format '18/Mar/2026:09:12:34 +0800' → '2026-03-18T09:12:34+08:00'\nB. Unix timestamp 1742265154 (UTC ~01:12:34) → '2026-03-18T09:12:34+08:00'\nC. '2026-03-18 09:12:34' (no timezone, known CST) → '2026-03-18T09:12:34+08:00'\nD. '2026-03-18T01:12:34Z' (UTC) → '2026-03-18T09:12:34+08:00'\nE. '18-03-2026 09:12:34 CST' → '2026-03-18T09:12:34+08:00'\nF. '2026/03/18 09:12' → '2026-03-18T09:12:00+08:00'\n\nAnswer using \\bbox{X,Y,...} format.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779060003.398922,
+    "finished_at": 1779060016.137331,
+    "duration_ms": 12738,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "\\\\bbox{A,C,D,E,F}\n",
+  "inline_score": {
+    "passed": true,
+    "type": "multi_choice",
+    "format_valid": true,
+    "selected": [
+      "A",
+      "C",
+      "D",
+      "E",
+      "F"
+    ]
+  }
+}

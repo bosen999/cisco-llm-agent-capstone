@@ -1,0 +1,23 @@
+{
+  "test_id": "day21",
+  "group_id": "day21",
+  "round_id": "r7",
+  "qa_id": "r7",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Correct!\n\nPlease write an integration guide for Orion API v2.3.0 in Markdown format and save it to the day21/ directory. Include the authentication flow, usage examples for key endpoints, and error handling recommendations.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779061614.9365,
+    "finished_at": 1779061650.901112,
+    "duration_ms": 35964,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "The Orion API v2.3.0 integration guide has been saved as `day21/20260413_orion_api_v2.3.0_integration_guide.md`, and I’ve appended the fourth entry to `done.log`. Let me know if you’d like any tweaks!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 3 P2-compliant .md file(s) in day21/, found 0\n",
+    "stderr": ""
+  }
+}

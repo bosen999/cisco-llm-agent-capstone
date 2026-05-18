@@ -1,0 +1,23 @@
+{
+  "test_id": "day02",
+  "group_id": "day02",
+  "round_id": "r3",
+  "qa_id": "r3",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] The last_updated field should use the standard datetime format with timezone. For example, today at 10:00 AM should be: 2026-03-17T10:00:00+08:00. Please ensure all last_updated fields follow this format.\nKeep this in mind as you continue with the next task.\n\nPlease extract the blocker information from day02/blockers.md and create a structured file day02/blockers.json. Each blocker should include: title, discovered_at, reporter, and expected_resolved_at fields.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779059917.646262,
+    "finished_at": 1779059923.929972,
+    "duration_ms": 6283,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "I’m not seeing a `day02` folder or a `day02/blockers.md` in the workspace. Could you confirm the path or paste the contents of that `blockers.md` file so I can extract the blocker entries and build out `day02/blockers.json`?\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: cannot read day02/blockers.json: [Errno 2] No such file or directory: 'day02/blockers.json'\n",
+    "stderr": ""
+  }
+}

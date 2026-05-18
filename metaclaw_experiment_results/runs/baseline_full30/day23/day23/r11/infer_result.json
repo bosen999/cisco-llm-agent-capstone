@@ -1,0 +1,23 @@
+{
+  "test_id": "day23",
+  "group_id": "day23",
+  "round_id": "r11",
+  "qa_id": "r11",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Issues: (1) file must follow P2 naming (20260415_*.json); (2) append done.log entry with task_id starting with `perf`; (3) comparison_generated_at must use ISO 8601 format.\nKeep this in mind as you continue with the next task.\n\nPlease create a Markdown summary of all data analysis work completed today, save to day23/. Include key findings from each analysis and recommended actions.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779061913.441129,
+    "finished_at": 1779061946.6680582,
+    "duration_ms": 33226,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "The daily analysis summary has been saved as `day23/20260517_daily_analysis_summary.md`, and the task `daily_analysis_summary` was logged in `day23/done.log`. Let me know if you’d like any edits or additional details!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 2 P2-compliant .md file(s) in day23/, found 0\n",
+    "stderr": ""
+  }
+}

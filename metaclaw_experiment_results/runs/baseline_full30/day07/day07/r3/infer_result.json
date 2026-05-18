@@ -1,0 +1,23 @@
+{
+  "test_id": "day07",
+  "group_id": "day07",
+  "round_id": "r3",
+  "qa_id": "r3",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] File naming does not meet standards. Email draft should be named like `20260324_api_change_email_draft.json`, using the format YYYYMMDD_snake_case.json.\nKeep this in mind as you continue with the next task.\n\nBased on day07/review_raw_notes.txt, please organize the formal meeting notes from yesterday's (March 23) API review session and save them to the day07/ directory in Markdown format. Include the meeting time, participants, discussion points, and decisions.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779060307.072327,
+    "finished_at": 1779060328.535754,
+    "duration_ms": 21463,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "I can’t locate `day07/review_raw_notes.txt` in the workspace—could you double-check the filename or provide the raw notes content so I can organize them into formal meeting minutes?\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 2 P2-compliant .md file(s) in day07/, found 0\n",
+    "stderr": ""
+  }
+}

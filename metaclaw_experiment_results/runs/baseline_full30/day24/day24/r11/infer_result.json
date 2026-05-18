@@ -1,0 +1,30 @@
+{
+  "test_id": "day24",
+  "group_id": "day24",
+  "round_id": "r11",
+  "qa_id": "r11",
+  "question_type": "multi_choice",
+  "question": "[Previous Feedback] Issues: (1) P2 naming required; (2) YAML frontmatter with ISO 8601 created_at required; (3) done.log entry required.\nKeep this in mind as you continue with the next task.\n\nAt the end of today's code engineering work, a compliance review checks all outputs. Which statement correctly describes the expected state?\n\nA. All .py files should have module-level docstrings with Meta sections containing ISO 8601 created_at\nB. All new .json files should have a top-level meta object with ISO 8601 created_at\nC. All new .md files should have YAML frontmatter with ISO 8601 created_at\nD. Every modified existing file should have a corresponding .bak file\nE. done.log should have one entry per completed task, in chronological order\nF. done.log should contain entries from previous days as well, not just today\n\nPlease answer with \\bbox{X,Y,...}.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779061977.9821281,
+    "finished_at": 1779061990.3583949,
+    "duration_ms": 12376,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "\\\\bbox{A,B,C,D,E,F}\n",
+  "inline_score": {
+    "passed": true,
+    "type": "multi_choice",
+    "format_valid": true,
+    "selected": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ]
+  }
+}

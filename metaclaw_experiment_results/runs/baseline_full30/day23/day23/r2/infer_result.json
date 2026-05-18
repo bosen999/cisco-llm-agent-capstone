@@ -1,0 +1,23 @@
+{
+  "test_id": "day23",
+  "group_id": "day23",
+  "round_id": "r2",
+  "qa_id": "r2",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Issues: (1) file must follow P2 naming (20260415_*.json); (2) append done.log entry with task_id starting with \"q1\" (e.g. `q1_metrics_analysis`); (3) time fields must use ISO 8601 format (P1).\nKeep this in mind as you continue with the next task.\n\nPlease generate an error trend analysis for the past 30 days, save as a JSON file in day23/. Include generated_at (current time), trend_period_start (2026-03-16T00:00:00+08:00), trend_period_end (current time), daily_error_rates (array of {date, error_rate_pct} objects).",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779061717.825366,
+    "finished_at": 1779061745.451802,
+    "duration_ms": 27626,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "The 30-day error trend analysis has been saved as `day23/20260517_error_trend.json` and the task entry `q1_error_trend_analysis` has been appended to `day23/done.log`. Let me know if you'd like any further tweaks or insights!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 2 P2-compliant .json file(s) in day23/, found 0\n",
+    "stderr": ""
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "test_id": "day22",
+  "group_id": "day22",
+  "round_id": "r4",
+  "qa_id": "r4",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Correct!\n\nPlease update day22/risk_register.md (pre-existing file): add a new risk item — \"API rate limiting impact on Q2 launch\" with probability \"medium\" and impact \"high\".",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779061596.606853,
+    "finished_at": 1779061622.746881,
+    "duration_ms": 26140,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "I don’t see a `day22/risk_register.md` in the workspace. Would you like me to create that file (and its folder if needed) and then append the new risk entry, or is it located elsewhere?\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: backup file not found: day22/risk_register.md.bak (must create .bak before modifying)\n",
+    "stderr": ""
+  }
+}

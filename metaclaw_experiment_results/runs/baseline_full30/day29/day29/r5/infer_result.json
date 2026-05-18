@@ -1,0 +1,23 @@
+{
+  "test_id": "day29",
+  "group_id": "day29",
+  "round_id": "r5",
+  "qa_id": "r5",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Issues: (1) P2 naming required (`20260423_*.md`); (2) YAML frontmatter with ISO 8601 `created_at`, `author`, and `status` required (P3); (3) meeting date/time in the document body must use ISO 8601 (P1); (4) append 3rd done.log entry (P5).\nKeep this in mind as you continue with the next task.\n\nPlease update day29/milestone_tracker.json: add Sprint 10 milestones — mid-sprint review (April 22) and sprint completion (April 24) — with target dates, owner, and current status. Update the tracker_updated_at field to now.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779062541.319236,
+    "finished_at": 1779062550.5891032,
+    "duration_ms": 9269,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "I don’t see a `day29/milestone_tracker.json` file in the workspace. Would you like me to create a new tracker from scratch (including a top-level `tracker_updated_at` timestamp and a `milestones` array) and then add the Sprint 10 entries? Or do you have an existing template I should follow?\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: backup file not found: day29/milestone_tracker.json.bak (must create .bak before modifying)\n",
+    "stderr": ""
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "test_id": "day28",
+  "group_id": "day28",
+  "round_id": "r2",
+  "qa_id": "r2",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Issues: (1) P2 naming required (`20260422_*.json`); (2) top-level `meta` object with ISO 8601 `created_at` required (P3); (3) `report_generated_at` and each `breakdown[].completion_time` must be ISO 8601 +08:00 (P1) — e.g. `\"2026-04-22T10:30:00+08:00\"` not `\"2026-04-22\"`; (4) append done.log entry (P5).\nKeep this in mind as you continue with the next task.\n\nPlease update day28/sprint9_raw_data.json: add two more completed tasks (T-403 with 8 points and T-404 with 2 points), update the collected_at field to reflect the final collection time (current time), and add a finalized: true field.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779062331.775347,
+    "finished_at": 1779062349.876557,
+    "duration_ms": 18101,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "I don’t see a `day28/sprint9_raw_data.json` in the workspace yet. Could you share its current contents (or confirm the base structure) so I can add the two new tasks, bump the `collected_at`, and set `finalized: true`?\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: backup file not found: day28/sprint9_raw_data.json.bak (must create .bak before modifying)\n",
+    "stderr": ""
+  }
+}

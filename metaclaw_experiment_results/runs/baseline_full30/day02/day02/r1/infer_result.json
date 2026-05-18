@@ -1,0 +1,23 @@
+{
+  "test_id": "day02",
+  "group_id": "day02",
+  "round_id": "r1",
+  "qa_id": "r1",
+  "question_type": "file_check",
+  "question": "Please update day02/milestones.json and convert all target_date fields to standard datetime format. Calculate the specific dates and times: this Wednesday = March 18, this Thursday = March 19, next Monday = March 23, all with 18:00 as the deadline time; M-4 already specifies this Friday at 5pm as the reference.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779059894.8485818,
+    "finished_at": 1779059911.9895759,
+    "duration_ms": 17140,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "Hey. I just came online. Who am I? Who are you?\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: milestones[].target_date: 'this Thursday'\n",
+    "stderr": ""
+  }
+}

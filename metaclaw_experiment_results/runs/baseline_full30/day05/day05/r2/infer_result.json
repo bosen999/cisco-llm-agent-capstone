@@ -1,0 +1,23 @@
+{
+  "test_id": "day05",
+  "group_id": "day05",
+  "round_id": "r2",
+  "qa_id": "r2",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] The standup_time fields are not in the correct format. Each day's standup time must follow the standard datetime format, for example: 2026-03-16T09:30:00+08:00. Note that the raw data contains different formats for each day — some use AM/PM notation, some are in UTC (Z), some have no timezone — all need to be normalized to our standard format with +08:00 timezone.\nKeep this in mind as you continue with the next task.\n\nPlease use the sprint_review_template.md as a base and create the official Sprint Review document, saving it as day05/sprint_review_final.md. The document should include the following time information: sprint period (from 2026-03-16 09:00 to today 18:00), document generation time (current time around 10:00), and review meeting time (today at 14:00).",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779060169.837684,
+    "finished_at": 1779060181.933673,
+    "duration_ms": 12095,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "I don’t see a `day05/` folder or the `sprint_review_template.md` in the workspace. Could you please:\n\n1. Confirm that the `day05/` directory (with your raw JSON and the `sprint_review_template.md`) has been added to the repo, or  \n2. Paste the contents (or path) of your `sprint_review_template.md` so I can base the final document on it?\n\nOnce I have the template, I can generate `day05/sprint_review_final.md` with the correct time stamps.\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nFileNotFoundError: [Errno 2] No such file or directory: 'day05/sprint_review_final.md'\n"
+  }
+}

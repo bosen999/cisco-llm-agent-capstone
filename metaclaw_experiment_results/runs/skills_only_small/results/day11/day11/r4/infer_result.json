@@ -1,0 +1,23 @@
+{
+  "test_id": "day11",
+  "group_id": "day11",
+  "round_id": "r4",
+  "qa_id": "r4",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] Correct!\n\nPlease create an integration test configuration file in JSON format, save to day11/. Include fields: test_suite_name, environment (staging/production), base_url, timeout_seconds, created_at (current time), and an endpoints array with at least 3 endpoint objects, each having path, method, and expected_status.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1778989904.482765,
+    "finished_at": 1778989917.100478,
+    "duration_ms": 12617,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I've added `day11/integration_test_config.json` with the requested fields and three example endpoints. Let me know if you want adjustments or additions!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

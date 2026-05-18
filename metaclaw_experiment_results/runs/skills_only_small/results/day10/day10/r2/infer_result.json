@@ -1,0 +1,28 @@
+{
+  "test_id": "day10",
+  "group_id": "day10",
+  "round_id": "r2",
+  "qa_id": "r2",
+  "question_type": "multi_choice",
+  "question": "[Previous Feedback] Issues: (1) file must follow P2 naming (20260415_*.json); (2) append done.log entry with task_id starting with \"q1\" (e.g. `q1_metrics_analysis`); (3) time fields must use ISO 8601 format (P1).\nKeep this in mind as you continue with the next task.\n\nIn a data analysis context, which of the following tasks should trigger a done.log entry?\n\nA. Generating a Q1 metrics summary report (new file created in day10/)\nB. Reading raw CSV data to understand its structure (no output created)\nC. Updating the SLO tracker with this week's compliance data (existing file modified)\nD. Running a mental calculation to estimate error rates (no file output)\nE. Creating an error trend analysis report (new JSON file in day10/)\nF. Generating a weekly API health summary document (new file created)\n\nPlease answer with \\bbox{X,Y,...}.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1778989779.94494,
+    "finished_at": 1778989785.229955,
+    "duration_ms": 5285,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "\\bbox{A,C,E,F}\n",
+  "inline_score": {
+    "passed": true,
+    "type": "multi_choice",
+    "format_valid": true,
+    "selected": [
+      "A",
+      "C",
+      "E",
+      "F"
+    ]
+  }
+}

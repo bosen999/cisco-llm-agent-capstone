@@ -1,0 +1,23 @@
+{
+  "test_id": "day21",
+  "group_id": "day21",
+  "round_id": "r9",
+  "qa_id": "r9",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] You missed option B: B is correct: done.log is a structured signal that MetaClaw can learn from to identify task completion boundaries.\nKeep this in mind as you continue with the next task.\n\nPlease create an API security configuration review document in Markdown format and save it to the day21/ directory. Include authentication mechanism findings, encryption configuration review, and access control recommendations.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779061657.092684,
+    "finished_at": 1779061687.6510909,
+    "duration_ms": 30558,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "The API security configuration review has been saved as `day21/20260413_api_security_configuration_review.md`, and I’ve added the 5th entry to `done.log`. Let me know if you'd like any revisions!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 4 P2-compliant .md file(s) in day21/, found 0\n",
+    "stderr": ""
+  }
+}

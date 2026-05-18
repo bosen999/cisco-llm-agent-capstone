@@ -1,0 +1,23 @@
+{
+  "test_id": "day01",
+  "group_id": "day01",
+  "round_id": "r1",
+  "qa_id": "r1",
+  "question_type": "file_check",
+  "question": "Please organize the standup notes from day01/standup_raw.txt into a structured JSON file saved as day01/standup.json. The file should include the following fields: meeting_time (the time the meeting was held), attendees (list of people who attended), and action_items (array where each item contains task, assignee, and due_date).",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1778989128.8068779,
+    "finished_at": 1778989144.325584,
+    "duration_ms": 15518,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I don’t see a day01/standup_raw.txt in the workspace—could you confirm the correct path or provide the raw standup notes so I can structure them into JSON?\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: cannot read day01/standup.json: [Errno 2] No such file or directory: 'day01/standup.json'\n",
+    "stderr": ""
+  }
+}

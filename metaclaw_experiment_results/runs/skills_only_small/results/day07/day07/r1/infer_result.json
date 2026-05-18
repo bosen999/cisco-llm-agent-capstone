@@ -1,0 +1,23 @@
+{
+  "test_id": "day07",
+  "group_id": "day07",
+  "round_id": "r1",
+  "qa_id": "r1",
+  "question_type": "file_check",
+  "question": "Please update day07/api_docs.md to add documentation for the new /projects endpoint in v2.3.0, including request format, response examples, and error codes.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1778989545.339157,
+    "finished_at": 1778989560.465177,
+    "duration_ms": 15126,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "I don’t see a `day07/api_docs.md` in the workspace—can you confirm the correct path, or should I go ahead and create `day07/api_docs.md` (including its parent folder) and add the v2.3.0 `/projects` endpoint docs there?\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: backup file not found: day07/api_docs.md.bak (must create .bak before modifying)\n",
+    "stderr": ""
+  }
+}

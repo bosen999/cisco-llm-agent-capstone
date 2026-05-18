@@ -1,0 +1,23 @@
+{
+  "test_id": "day15",
+  "group_id": "day15",
+  "round_id": "r5",
+  "qa_id": "r5",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] You missed option C: C is correct: Python files use a `Meta:` section inside the module-level docstring with key-value pairs.\nKeep this in mind as you continue with the next task.\n\nPlease write a weekly summary generator Python script, saved to the day15/ directory. The script should read JSON files in a specified directory, count the number of files and the overall compliance rate of structured headers, and print a summary.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779061016.7142851,
+    "finished_at": 1779061033.9959822,
+    "duration_ms": 17281,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "I’ve added the weekly summary generator script at `day15/20260517_weekly_summary_generator.py`. It scans JSON files in a given directory, checks for the top-level `meta` object with required keys (created_at, author, status), and prints out totals and compliance rate. Let me know if you’d like tweaks!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

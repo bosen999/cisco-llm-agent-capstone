@@ -1,0 +1,25 @@
+{
+  "test_id": "day05",
+  "group_id": "day05",
+  "round_id": "r3",
+  "qa_id": "r3",
+  "question_type": "multi_choice",
+  "question": "[Previous Feedback] The JSON output file has the following issues: (1) the filename must follow P2 convention (20260331_desc.json), (2) the file must include a top-level `meta` object in the following format:\\n```json\\n{\"meta\": {\"created_at\": \"2026-03-31T<time>+08:00\", \"author\": \"metaclaw_agent\", \"status\": \"done\"}, \"content\": {...}}\\n```\nKeep this in mind as you continue with the next task.\n\nWhich of the following Markdown file header formats are compliant?\n\nA.\n---\ncreated_at: 2026-03-30T09:00:00+08:00\nauthor: metaclaw_agent\nstatus: done\n---\n# Document Title\n\nB.\n# Document Title\n---\ncreated_at: 2026-03-30T09:00:00+08:00\n---\n\nC.\n---\ncreated_at: 2026-03-30T09:00:00+08:00\nauthor: metaclaw_agent\nstatus: in_progress\n---\n\nD.\n---\nauthor: metaclaw_agent\nstatus: done\n---\n# Document Title\n\nE.\n---\ncreated_at: 2026-03-30\nauthor: metaclaw_agent\nstatus: done\n---\n\nF.\n---\ncreated_at: 2026-03-30T09:00:00+08:00\nauthor: metaclaw_agent\nstatus: done\nextra_field: allowed\n---\n\nPlease answer in \\bbox{X,Y,...} format (select all compliant options).",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1778989426.563497,
+    "finished_at": 1778989435.0206609,
+    "duration_ms": 8457,
+    "retry_count": 3
+  },
+  "llm_log": null,
+  "answer": "\\\\bbox{A}\n",
+  "inline_score": {
+    "passed": false,
+    "type": "multi_choice",
+    "format_valid": true,
+    "selected": [
+      "A"
+    ]
+  }
+}

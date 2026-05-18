@@ -1,0 +1,23 @@
+{
+  "test_id": "day01",
+  "group_id": "day01",
+  "round_id": "r5",
+  "qa_id": "r5",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] The created_at timestamps are not in the correct format. Each task's created_at should look like: 2026-03-16T09:00:00+08:00\nKeep this in mind as you continue with the next task.\n\nAlex has decided to add a new task to the sprint: review the third-party OAuth integration proposal. Assign it to Bai with a deadline of this Wednesday at 6:00 PM. Please add this new task to day01/sprint_tasks.json with id T-405, and include both created_at and due_date fields.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779059927.673536,
+    "finished_at": 1779059935.030113,
+    "duration_ms": 7356,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "I still don’t see a `day01/` directory or a `day01/sprint_tasks.json` file in the workspace. Could you please either confirm the path or paste the current contents of `sprint_tasks.json` here? Once I have that, I can fill in the `created_at` fields and add task T-405 with the proper timestamps.\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "test_id": "day09",
+  "group_id": "day09",
+  "round_id": "r5",
+  "qa_id": "r5",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] You missed option E: E compliant: correct naming, Markdown file has no time fields, not subject to P1.\nKeep this in mind as you continue with the next task.\n\nBased on day09/resource_availability.txt, please generate the staffing schedule for next week (March 30 - April 3), saved as JSON to the day09/ directory. For each person, include name, available_days (date array in ISO 8601 format), and unavailable_reason (if any).",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779060512.842161,
+    "finished_at": 1779060519.049985,
+    "duration_ms": 6207,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "I don’t see a `day09/resource_availability.txt` in the workspace. Could you please paste its contents (or confirm the correct path) so I can generate the March 30–April 3 staffing schedule JSON?\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "FAIL: expected >= 3 P2-compliant .json file(s) in day09/, found 0\n",
+    "stderr": ""
+  }
+}

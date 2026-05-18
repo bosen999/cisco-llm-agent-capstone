@@ -1,0 +1,23 @@
+{
+  "test_id": "day11",
+  "group_id": "day11",
+  "round_id": "r7",
+  "qa_id": "r7",
+  "question_type": "file_check",
+  "question": "[Previous Feedback] The ADR file must include a YAML frontmatter block, and the filename must follow P2 convention. Example: `20260330_api_versioning_adr.md` with complete frontmatter.\nKeep this in mind as you continue with the next task.\n\nPlease write a Sprint 8 Week 2 goal statement document, Markdown format, saved to the day11/ directory. Include this week's OKRs, key milestones, and success criteria.",
+  "status": "success",
+  "run_metadata": {
+    "started_at": 1779060688.6290162,
+    "finished_at": 1779060706.6136918,
+    "duration_ms": 17984,
+    "retry_count": 1
+  },
+  "llm_log": null,
+  "answer": "The Sprint 8 Week 2 goal statement has been created at `day11/20260517_sprint8_week2_goals.md` with OKRs, milestones, and success criteria. Let me know if you need any tweaks!\n",
+  "inline_score": {
+    "passed": false,
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}
