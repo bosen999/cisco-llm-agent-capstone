@@ -1,25 +1,28 @@
 # ACE Experiment Results
 
-## Baseline
+## Reflection Round Ablation: Offline vs Online
 
-| Directory | Description |
-|---|---|
-| `full_data_eval_only` | Eval-only baseline, full dataset, no playbook |
-| `medium_batch_baseline` | Eval-only baseline, medium subset |
-| `mini_batch_offline` | Offline ACE, mini subset, max_num_rounds=3 |
+| Mode    | Round | Final Test Accuracy |
+| ------- | ----: | ------------------: |
+| Offline |     0 |              0.4475 |
+| Offline |     1 |              0.5100 |
+| Offline |     3 |              0.5600 |
+| Online  |     0 |              0.4650 |
+| Online  |     1 |              0.5770 |
+| Online  |     3 |              0.5325 |
 
-## Offline Mode — Reflection Round Ablation
+Key finding: Offline mode benefits from more reflection rounds (round=3 optimal). Online mode peaks at round=1, suggesting over-reflection hurts in streaming settings.
 
-Located in `../round_ablation_results/`. Offline mode, max_num_rounds = 0, 1, 2, 3, 5.
+## Directory Index
 
-Also see `medium_batch_offline` for the original offline run (max_num_rounds=3).
+| Directory | Mode | max_num_rounds | Notes |
+|---|---|---|---|
+| `full_data_eval_only` | eval_only | — | Full dataset, no playbook |
+| `medium_batch_baseline` | eval_only | — | Medium subset |
+| `mini_batch_offline` | offline | 3 | Mini subset |
+| `medium_batch_offline` | offline | 3 | Medium subset |
+| `medium_batch_online` | online | 3 | Medium subset |
+| `online_rounds0` | online | 0 | Round ablation |
+| `online_rounds1` | online | 1 | Round ablation |
 
-## Online Mode — Reflection Round Ablation
-
-| Directory | max_num_rounds | Final Test Acc |
-|---|---|---|
-| `online_rounds0` | 0 | 0.465 |
-| `online_rounds1` | 1 | 0.577 |
-| `medium_batch_online` | 3 | 0.5325 |
-
-Key finding: Online mode optimal reflection depth (round=1) differs from offline (round=3).
+Offline round ablation (rounds 0/1/2/3/5) located in `../round_ablation_results/` (Ginger).
