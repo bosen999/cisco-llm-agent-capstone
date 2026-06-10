@@ -1,0 +1,68 @@
+## STRATEGIES & INSIGHTS
+
+[sai-00001] helpful=0 harmful=0 :: Evaluate the reliability of sources by checking for credibility, bias, and corroboration with multiple sources before incorporating data into predictions.
+[sai-00004] helpful=0 harmful=0 :: Consider the context in which information is presented; understanding the circumstances surrounding data can provide deeper insights into its relevance and reliability.
+[sai-00006] helpful=0 harmful=0 :: Stay informed about emerging trends and technologies that may impact your area of focus; regularly review industry reports, news articles, and expert opinions to adapt predictions accordingly.
+[sai-00007] helpful=0 harmful=0 :: Engage with a diverse group of stakeholders or experts to gather varied perspectives; this collaborative approach can uncover blind spots and enhance the robustness of predictions.
+[sai-00008] helpful=0 harmful=0 :: Analyze potential external factors that could influence predictions, such as economic conditions, regulatory changes, and technological advancements; this will help in understanding the broader context of the predictions.
+[sai-00009] helpful=0 harmful=0 :: Incorporate scenario planning into the prediction process; develop multiple scenarios based on varying assumptions to prepare for different potential outcomes.
+[sai-00010] helpful=0 harmful=0 :: Prioritize understanding the context of each entity before selecting tags; a clear grasp of context leads to more accurate predictions.
+[sai-00011] helpful=0 harmful=0 :: Integrate qualitative assessments by gathering insights from interviews, focus groups, or case studies; this can provide context and depth to quantitative data, leading to more nuanced predictions.
+[sai-00013] helpful=0 harmful=0 :: Always analyze the context of financial terms and their implications in accounting standards to ensure accurate tagging; understanding the nature of financial instruments involved is crucial.
+[sai-00014] helpful=0 harmful=0 :: Recognize the role of emotional intelligence and interpersonal skills in engaging with stakeholders; these skills can enhance communication and understanding, leading to more accurate predictions.
+[sai-00015] helpful=0 harmful=0 :: Emphasize the importance of continuous learning and adaptation; regularly update your knowledge and skills to stay relevant in a rapidly changing environment, which will improve the accuracy of predictions.
+[sai-00016] helpful=0 harmful=0 :: Emphasize the importance of adaptability in predictions; be prepared to pivot your approach based on new information or changing circumstances to maintain accuracy.
+[sai-00017] helpful=0 harmful=0 :: Leverage technology and data analytics tools to enhance the accuracy of predictions; utilizing advanced software can help in processing large datasets and identifying trends more effectively.
+[sai-00018] helpful=0 harmful=0 :: Cultivate emotional intelligence to better understand and engage with stakeholders; this can lead to more effective communication and collaboration, ultimately improving the quality of predictions.
+[sai-00019] helpful=0 harmful=0 :: Incorporate structured scenario planning into the prediction process; develop detailed scenarios with specific triggers and outcomes to better prepare for various potential futures.
+[sai-00020] helpful=0 harmful=0 :: Document the rationale behind each prediction; maintaining a clear record of reasoning can enhance understanding and improve future decision-making.
+[sai-00021] helpful=0 harmful=0 :: Incorporate structured scenario planning with specific triggers and outcomes to better prepare for various potential futures.
+[sai-00022] helpful=0 harmful=0 :: Emphasize the iterative nature of predictions; regularly review and adjust predictions based on new data and stakeholder feedback to enhance accuracy.
+[sai-00023] helpful=0 harmful=0 :: Highlight the importance of documenting the rationale behind each prediction to improve understanding and future decision-making.
+[sai-00024] helpful=0 harmful=0 :: Integrate diverse data sources to enrich the prediction process; utilizing a variety of data types can provide a more comprehensive view and enhance the accuracy of predictions.
+[sai-00025] helpful=0 harmful=0 :: Highlight the significance of emotional intelligence in understanding stakeholder needs and concerns; this can lead to more effective communication and improved prediction outcomes.
+[sai-00026] helpful=0 harmful=0 :: Highlight the importance of emotional intelligence in stakeholder engagement; understanding emotions can lead to better communication and more accurate predictions.
+[sai-00027] helpful=0 harmful=0 :: Emphasize the iterative nature of predictions; regularly review and adjust predictions based on stakeholder feedback to enhance accuracy.
+[sai-00028] helpful=0 harmful=0 :: Incorporate structured scenario planning with specific triggers and outcomes to better prepare for various potential futures.
+[sai-00029] helpful=0 harmful=0 :: Highlight the critical role of emotional intelligence in stakeholder engagement; understanding emotions can lead to better communication and more accurate predictions.
+[sai-00030] helpful=0 harmful=0 :: Emphasize the importance of structured scenario planning with specific triggers and outcomes to better prepare for various potential futures.
+[sai-00031] helpful=0 harmful=0 :: Highlight the necessity of emotional intelligence in understanding and addressing stakeholder concerns; this can lead to more effective communication and improved prediction outcomes.
+[sai-00032] helpful=0 harmful=0 :: Clarify the importance of structured scenario planning by detailing the need for specific triggers and outcomes to enhance preparedness for various potential futures.
+[sai-00033] helpful=0 harmful=0 :: Always ensure to analyze the context of financial figures carefully and match them with the most relevant accounting standards or tags; this practice will help in accurately identifying the correct tags in future scenarios.
+[sai-00034] helpful=0 harmful=0 :: Highlight the importance of emotional intelligence in stakeholder engagement; understanding emotions can lead to better communication and more accurate predictions.
+[sai-00035] helpful=0 harmful=0 :: Emphasize the necessity of continuous learning and adaptation; regularly update your knowledge and skills to stay relevant in a rapidly changing environment, which will improve the accuracy of predictions.
+[sai-00036] helpful=0 harmful=0 :: Reinforce the iterative nature of predictions; regularly review and adjust predictions based on new data and stakeholder feedback to enhance accuracy.
+[sai-00037] helpful=0 harmful=0 :: Integrate qualitative data with quantitative data to provide a more holistic view of the prediction landscape; this combination can lead to more informed and nuanced predictions.
+[sai-00038] helpful=0 harmful=0 :: Maintain flexibility in the prediction process; be willing to adjust predictions based on new insights or changing circumstances to ensure relevance and accuracy.
+[sai-00039] helpful=0 harmful=0 :: Enhance stakeholder engagement by actively seeking their input and feedback throughout the prediction process; this can lead to more accurate and accepted predictions.
+[sai-00040] helpful=0 harmful=0 :: Consolidate the importance of emotional intelligence in stakeholder engagement; understanding emotions can lead to better communication and more accurate predictions.
+[sai-00041] helpful=0 harmful=0 :: Emphasize the need for specific triggers and outcomes in scenario planning to enhance preparedness for various potential futures.
+[sai-00043] helpful=0 harmful=0 :: Highlight the importance of emotional intelligence in stakeholder engagement; understanding emotions can lead to better communication and more accurate predictions.
+[sai-00044] helpful=0 harmful=0 :: Maintain flexibility in the prediction process; be willing to adjust predictions based on new insights or changing circumstances to ensure relevance and accuracy.
+[sai-00046] helpful=0 harmful=0 :: Reinforce the necessity of understanding the context of financial terms and their corresponding tags in accounting standards; this understanding is essential for accurate tagging and compliance with reporting requirements.
+[sai-00047] helpful=0 harmful=0 :: Highlight the importance of emotional intelligence in the iterative process of refining predictions; understanding stakeholder emotions can lead to more effective adjustments and improved outcomes.
+[sai-00048] helpful=0 harmful=0 :: Emphasize the need for a structured approach to integrating qualitative and quantitative data; this combination can provide a more nuanced understanding and enhance the accuracy of predictions.
+[sai-00049] helpful=0 harmful=0 :: Highlight the importance of integrating diverse perspectives in the prediction process; this can lead to more comprehensive insights and improve the accuracy of predictions.
+[sai-00050] helpful=0 harmful=0 :: Reinforce the importance of documenting changes in predictions and the rationale behind them; this practice facilitates learning and adaptation over time.
+[sai-00051] helpful=0 harmful=0 :: Integrate feedback loops into the prediction process; regularly seek input from stakeholders to refine predictions and enhance their accuracy.
+[sai-00052] helpful=0 harmful=0 :: Maintain a balance between qualitative and quantitative data; ensure that both types of data are considered to provide a more comprehensive view of the prediction landscape.
+[sai-00053] helpful=0 harmful=0 :: Highlight the significance of emotional intelligence in stakeholder engagement; understanding and addressing emotions can lead to better communication and improved prediction outcomes.
+[sai-00054] helpful=0 harmful=0 :: Always align identified entities with the most relevant tags based on their context within the sentences; this practice ensures accuracy in tagging and reduces the likelihood of errors.
+[sai-00055] helpful=0 harmful=0 :: Always ensure that the context of each entity is fully understood before selecting a tag; familiarity with the definitions of US GAAP tags is crucial for accurate tagging.
+## FORMULAS & CALCULATIONS
+
+## CODE SNIPPETS & TEMPLATES
+
+## COMMON MISTAKES TO AVOID
+
+[err-00002] helpful=0 harmful=0 :: Avoid relying solely on a single source of information; always cross-check facts to ensure accuracy.
+## PROBLEM-SOLVING HEURISTICS
+
+[ph-00003] helpful=0 harmful=0 :: Implement an iterative approach to predictions: regularly review and adjust predictions based on new data and feedback to improve accuracy.
+[ph-00005] helpful=0 harmful=0 :: Document the rationale behind each prediction; keeping a record of the reasoning can help in understanding the evolution of predictions and improve future decision-making.
+[ph-00012] helpful=0 harmful=0 :: Regularly solicit feedback from stakeholders on predictions and adjust them accordingly; this iterative feedback loop can enhance the accuracy and relevance of predictions.
+[ph-00042] helpful=0 harmful=0 :: Reinforce the importance of documenting changes in predictions and the rationale behind them to facilitate learning and adaptation.
+[ph-00045] helpful=0 harmful=0 :: Reinforce the iterative nature of predictions; regularly review and adjust predictions based on new data and stakeholder feedback to enhance accuracy.
+## CONTEXT CLUES & INDICATORS
+
+## OTHERS
