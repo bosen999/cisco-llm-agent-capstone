@@ -1,0 +1,26 @@
+## STRATEGIES & INSIGHTS
+
+[sai-00001] helpful=0 harmful=0 :: Incorporate iterative testing and feedback loops into your approach to refine predictions and strategies based on real-world outcomes.
+[sai-00003] helpful=0 harmful=0 :: Emphasize the importance of data analysis in identifying patterns and informing predictions, as well as the value of collaborative efforts in gathering diverse perspectives to enhance the accuracy of forecasts.
+[sai-00004] helpful=0 harmful=0 :: Incorporate scenario planning techniques to explore various potential futures and their implications, allowing for more robust predictions.
+[sai-00005] helpful=0 harmful=0 :: Integrate qualitative data analysis with quantitative metrics to provide a more comprehensive view of the factors influencing predictions.
+[sai-00006] helpful=0 harmful=0 :: Always analyze the context surrounding financial amounts to ensure accurate tagging and application of relevant US GAAP standards, particularly for cash and cash equivalents.
+[sai-00007] helpful=0 harmful=0 :: Always analyze the context of all financial terms and their corresponding tags, ensuring that definitions align with the specific financial scenarios presented.
+[sai-00008] helpful=0 harmful=0 :: Maintain clarity in distinguishing between different financial terms and their respective tags, ensuring accurate reflection of the context of the information provided.
+[sai-00009] helpful=0 harmful=0 :: Engage stakeholders throughout the prediction process to gather insights and validate assumptions, ensuring that predictions are grounded in practical realities.
+[sai-00010] helpful=0 harmful=0 :: Implement a system for tracking the accuracy of past predictions to identify patterns in forecasting success and areas for improvement.
+[sai-00011] helpful=0 harmful=0 :: Ensure a comprehensive understanding of relevant accounting principles when analyzing financial figures to accurately classify and tag them according to US GAAP.
+[sai-00012] helpful=0 harmful=0 :: Encourage continuous learning and adaptation in prediction methodologies to stay aligned with evolving trends and improve forecasting accuracy.
+[sai-00013] helpful=0 harmful=0 :: Utilize advanced technology and analytical tools to enhance data analysis capabilities, enabling more precise and informed predictions.
+## FORMULAS & CALCULATIONS
+
+## CODE SNIPPETS & TEMPLATES
+
+## COMMON MISTAKES TO AVOID
+
+## PROBLEM-SOLVING HEURISTICS
+
+## CONTEXT CLUES & INDICATORS
+
+[ctx-00002] helpful=0 harmful=0 :: Pay attention to context clues that may indicate underlying trends or shifts in the environment, as these can significantly influence predictions.
+## OTHERS
