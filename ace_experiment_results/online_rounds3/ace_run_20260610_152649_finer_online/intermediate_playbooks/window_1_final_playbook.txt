@@ -1,0 +1,34 @@
+## STRATEGIES & INSIGHTS
+
+[sai-00002] helpful=1 harmful=0 :: Always ensure that selected tags are contextually relevant to the specific financial reporting scenario, especially when dealing with share-based compensation.
+[sai-00003] helpful=1 harmful=0 :: Ensure consistent tagging for related financial metrics across similar contexts or transactions to avoid misidentification and enhance accuracy in financial reporting.
+[sai-00004] helpful=1 harmful=0 :: Always differentiate between vesting periods and expiration periods in stock option contexts. Vesting refers to the time an employee must wait to earn the right to exercise options, while expiration refers to the total time until the options can no longer be exercised.
+[sai-00006] helpful=0 harmful=0 :: Always recognize that both restricted and unrestricted cash fall under the same disclosure requirements for cash and cash equivalents, ensuring consistent tagging across financial statements.
+[sai-00007] helpful=0 harmful=0 :: Always verify that the selected tags align with the definitions of the financial concepts discussed in the context to ensure accurate tagging.
+[sai-00008] helpful=0 harmful=0 :: Always distinguish between depreciation (for tangible assets) and amortization (for intangible assets) when categorizing expenses to ensure accurate tagging.
+[sai-00009] helpful=0 harmful=0 :: Always differentiate between similar financial reporting terms, such as 'reportable segments' and 'operating segments', to ensure accurate tagging and avoid misclassification.
+[sai-00011] helpful=0 harmful=0 :: Always pay close attention to qualifiers such as 'net' and 'gross' in financial contexts, as they can significantly alter the meaning and the appropriate tags to be used.
+[sai-00013] helpful=0 harmful=0 :: Always analyze the specific context of financial questions to ensure the correct tags are selected, particularly when distinguishing between different types of equity instruments and their associated values.
+[sai-00014] helpful=1 harmful=0 :: Always focus on the specific context of financial terms being discussed, particularly in relation to debt instruments, to ensure accurate tagging.
+[sai-00016] helpful=1 harmful=0 :: Always ensure a thorough understanding of financial concepts and their classifications under US GAAP, as this foundational knowledge is critical for accurate tagging and contextual analysis.
+[sai-00017] helpful=0 harmful=0 :: Always ensure that tags are selected based on the precise financial concepts being discussed, particularly when similar terms are used for different entities, to avoid misidentification.
+[sai-00019] helpful=0 harmful=0 :: Always ensure to identify the type of retirement plan being discussed, particularly distinguishing between defined contribution and defined benefit plans, to select the correct US GAAP tags.
+[sai-00020] helpful=0 harmful=0 :: Always differentiate between similar financial terms, such as 'current borrowing capacity' and 'maximum borrowing capacity', to ensure accurate tagging and avoid misclassification in financial reporting.
+[sai-00021] helpful=0 harmful=0 :: Always analyze the specific context of financial metrics, particularly in relation to deferred revenue, to ensure accurate tagging and avoid misclassification.
+## FORMULAS & CALCULATIONS
+
+## CODE SNIPPETS & TEMPLATES
+
+## COMMON MISTAKES TO AVOID
+
+[err-00001] helpful=0 harmful=0 :: Misidentifying tags due to a lack of context awareness, particularly between general stock-related terms and specific share-based compensation tags.
+[err-00005] helpful=0 harmful=0 :: Confusing vesting periods with expiration periods when tagging stock options, leading to incorrect application of financial reporting tags.
+[err-00010] helpful=0 harmful=0 :: Failing to distinguish between similar financial terms, such as 'reportable segments' and 'operating segments', leading to incorrect tagging in financial reporting.
+[err-00012] helpful=0 harmful=0 :: Misapplying financial tags due to misunderstanding the distinction between net and gross figures, particularly in contexts where these terms are explicitly mentioned.
+[err-00015] helpful=0 harmful=1 :: Misidentifying tags due to a lack of context awareness regarding the specific terms of debt instruments, particularly when distinguishing between interest rates and the terms associated with those rates.
+[err-00018] helpful=0 harmful=0 :: Misidentifying tags due to a failure to recognize the specific context and terminology related to debt instruments, particularly when distinguishing between face value and fair value.
+## PROBLEM-SOLVING HEURISTICS
+
+## CONTEXT CLUES & INDICATORS
+
+## OTHERS
