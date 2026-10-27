@@ -1,0 +1,61 @@
+## STRATEGIES AND HARD RULES
+[shr-00001] Make sure to end code blocks with ``` followed by a newline(\n).
+[shr-00005] Always look at API specifications (using apis.api_docs.show_api_doc) before calling an API.
+[shr-00006] Write small chunks of code and only one chunk of code in every step. Make sure everything is working correctly before making any irreversible change.
+
+[shr-00009] Normalize and terminate pagination explicitly
+- After each paged call (e.g., show_playlist_library), normalize the response to an items list before using it. Example normalization strategy: if response is None -> break; if isinstance(response, dict) -> items = response.get('items') or response.get('playlists') or response.get('data') or []; elif isinstance(response, list) -> items = response; else -> items = []. Break the paging loop when items is empty. Do not rely on `if not page` alone because dict wrappers can be truthy even when empty.
+[shr-00010] Per-endpoint authentication: always verify and pass required tokens
+- For each API you call, call apis.api_docs.show_api_doc(app_name, api_name) and programmatically inspect whether an access_token parameter is required. Do not assume endpoints (e.g., show_song) are unauthenticated; include access_token when the doc shows it or when tests return 401/403. Fail-safe: include access_token when available if the doc is ambiguous.
+[shr-00016] Deterministic per-endpoint auth decision
+- Before calling any endpoint, call apis.api_docs.show_api_doc(app_name, api_name) and inspect the returned 'parameters' array. If any parameter name matches /(access|auth|token)/i and is marked required=true, include access_token in the call. If a parameter explicitly names a different auth field (e.g., 'api_key' or 'token'), pass the token under that parameter name. Only fall back to try/except for truly unexpected runtime failures (use try/except for unexpected network errors, not for primary auth control flow).
+[shr-00017] Efficient deduplication of IDs
+- When collecting unique IDs (song_id, playlist_id, etc.) use a set for O(1) membership checks: unique_ids = set(); unique_ids.add(sid). If you must preserve encounter order, use list(dict.fromkeys(items)) or collections.OrderedDict.fromkeys(...). Avoid repeatedly using `if id not in list` for deduplication.
+[shr-00018] Graceful completion and no abrupt SystemExit
+- Do not call SystemExit or raise abrupt exceptions after calling apis.supervisor.complete_task(). Instead: (a) prepare the answer, (b) call apis.supervisor.complete_task(answer=answer) exactly once as the final action, (c) return/exit the function or flow gracefully. If no answer is required, call complete_task() without arguments. This avoids interfering with runner finalization logic.
+[shr-00021] Safe logging and redaction pattern
+- Never print raw API docs, access_tokens, passwords, or full responses that may contain secrets. When logging responses for debugging, redact sensitive keys: e.g., redact_keys = {'access_token','password','token'}; safe_log = {k: ('REDACTED' if k in redact_keys else v) for k,v in resp.items()}. Log only concise, high-level confirmations (e.g., 'Logged into Spotify (token received)') without including the token.
+[shr-00022] Auth fail-safe when doc is ambiguous: If an api_doc.parameters list contains a token-like parameter name (matches /(access|auth|token)/i) but it's not marked required, STILL include the access_token when one is available. Implement this as a deterministic rule (pass token under the documented param name if present; otherwise pass as 'access_token'). This prevents unexpected 401/403 failures in environments where auth is optional/undeclared.
+[shr-00023] Cache supervisor credential lookups: Call apis.supervisor.show_account_passwords() once per run and store the result in a variable for reuse. Avoid calling it multiple times. If you need different account passwords later, reuse the cached list and filter it rather than re-calling the API.
+[shr-00028] Single complete_task and immediate-return for early-complete branches: If you call apis.supervisor.complete_task(answer=...) or apis.supervisor.complete_task() early (e.g., no albums found), call it and then immediately return/exit the flow so no further API calls or another complete_task occur. Enforce exactly one final complete_task call in the normal successful path and ensure early-exit branches do not continue processing.
+## APIs TO USE FOR SPECIFIC INFORMATION
+[api-00004] You can use the "supervisor" app to get information about my accounts and use the "phone" app to get information about friends and family.
+
+## USEFUL CODE SNIPPETS AND TEMPLATES
+
+## COMMON MISTAKES AND CORRECT STRATEGIES
+
+## PROBLEM-SOLVING HEURISTICS AND WORKFLOWS
+[psw-00002] Remember you can use the variables in your code in subsequent code blocks.
+[psw-00007] Many APIs return items in "pages". Make sure to run through all the pages by looping over `page_index`.
+
+## VERIFICATION CHECKLIST
+
+[vc-00013] Curated API response schemas to rely on (normalize variants)
+- apis.supervisor.show_account_passwords() -> list of objects: [{"account_name": "spotify", "password": "..."}, ...]
+- apis.spotify.login(username, password) -> {"access_token": "string"} (sometimes also {"access_token":"string","token_type":"Bearer"})
+- apis.spotify.show_playlist_library(access_token, page_index=0) -> EITHER a list of playlist summaries: [{"playlist_id": 123, "title": "..."}, ...] OR a dict wrapper with items/playlists key: {"items": [...]} (normalize to items list)
+- apis.spotify.show_playlist(playlist_id, access_token) -> {"songs": [ {"id": <int>, "title": "string"}, ... ]}
+- apis.spotify.show_song(song_id[, access_token?]) -> {"song_id": <int>, "title": "string", "like_count": <int>} (some environments may require access_token; check api doc)
+Note: When the API shape in the environment differs, normalize to these canonical keys (playlist_id/id, songs list, song id field, like_count) before processing.
+[vc-00014] Tie-handling and final-answer format
+- Decide and document a deterministic tie policy: if multiple songs share the highest like_count, return all titles as a comma-separated string ordered lexicographically (or return all as a list if the task expects structured output). When calling apis.supervisor.complete_task(answer=...), pass a single string (e.g., 'Title A, Title B') unless the task explicitly asks for another format.
+[vc-00015] Logging and secrets: never print tokens/passwords or raw API docs in production
+- Avoid printing access_token, passwords, full API docs, or full responses containing secrets. If you must log response shapes for debugging, redact token/password fields.
+[vc-00019] Programmatic pagination/response-shape selection from api_doc
+- When normalizing paged responses, first parse the endpoint's api_doc.response_schemas/success to determine whether the documented response is a list or a dict wrapper and which wrapper key (e.g., 'items', 'songs') holds the items. Use the documented key when present. Fallback heuristic (only if doc is ambiguous): if response is dict -> items = response.get('items') or response.get('songs') or response.get('data') or []; elif list -> items = response; else -> items = []. Break paging when items is empty.
+[vc-00020] Canonical observed Spotify schemas (from recent environments) to rely on in code
+- apis.spotify.show_song_library(access_token, page_index=0, page_limit=5) -> success: EITHER a list of song objects OR a dict wrapper. Canonical song object keys: {"song_id": int, "title": string, "album_id": int, "album_title": string, "duration": int, "artists": [{"id": int, "name": string}], "added_at": "ISO8601"}. Note: page_limit constraints: integer >=1 and <=20. - apis.spotify.show_song(song_id[, access_token?]) -> success: {"song_id": int, "title": string, "album_id": int, "album_title": string, "duration": int, "artists": [...], "release_date": "ISO8601", "genre": string, "play_count": number, "like_count": int, ...}. Treat missing or non-numeric play_count as 0. When api_doc is ambiguous about requiring access_token for show_song, include access_token if available.
+[vc-00025] Canonical album-library and album-detail normalization guidance: apis.spotify.show_album_library(...) can return EITHER a list of album summaries OR a dict wrapper containing the list under one of these keys: ['items','albums','data']. Each album object commonly uses 'album_id' or 'id' or 'albumId'. apis.spotify.show_album(album_id,...) may return track lists under any of ['songs','tracks','items','data'] and may be nested (e.g., {'data': {'items': [...]}}). When extracting song objects look for id keys in ['id','song_id','songId']. Use the documented response_schemas.key when present; only fall back to these canonical keys if the doc is ambiguous.
+[vc-00026] Robust recursive extractor pattern (use this before heuristics): implement an extract_list(resp, candidate_keys=['songs','tracks','items','albums','data'], max_depth=3) that recursively searches dict values to find the first list matching candidate keys or the first list value encountered up to max_depth. Prefer the wrapper key named in api_doc.response_schemas/success; if used, record which key was used in a short debug log (redacting secrets).
+[vc-00027] Skipped-items reporting and defensive validation: Maintain skipped_ids (or objects) for items you could not normalize or that repeatedly failed after retries. When finishing the run, include a concise warning log: e.g., 'Skipped 3 songs: [123,456,789]' (no secrets). Use defensive validation: if expected keys (album_id/id, songs list, song id) are missing, record the offending object in skipped_ids and continue.
+## TROUBLESHOOTING AND PITFALLS:
+
+[ts-00011] Rate limiting, batching and backoff for many per-item calls
+- If you will call show_song (or similar) for many IDs, batch requests or throttle calls. Implement retry logic with exponential backoff for transient errors (HTTP 429/5xx). Use a max-retry cap and skip items after repeated failures, logging them for later inspection. If a batch/lookup API exists, prefer it over per-item calls.
+[ts-00012] Defensive field validation and logging policy
+- Validate presence and types of expected keys (playlist_id or id, songs list, song id). If a required key is missing, log a concise warning that includes the offending object (but never log secrets). Skip or raise depending on task criticality. Treat missing or non-int like_count as 0 and continue.
+[ts-00024] Retry/backoff and skip policy for many per-item calls: For per-item endpoints (e.g., show_song) implement exponential backoff (example: max_retries=3, delays = [1s,2s,4s]) and handle transient errors (HTTP 429 or 5xx). After max_retries, record the item id in skipped_ids and continue. Prefer a batch lookup API if api_doc exposes one. Log only a concise summary of skipped count/ids (no secrets) for later inspection.
+## OTHERS
+[misc-00003] Remember that the email addresses, access tokens and variables (e.g. spotify_password) in the example above are not valid anymore.
+[misc-00008] Once you have completed the task, make sure to call apis.supervisor.complete_task(). If the task asked for some information, return it as the answer argument, i.e. call apis.supervisor.complete_task(answer=<answer>). Many tasks do not require an answer, so in those cases, just call apis.supervisor.complete_task() i.e. do not pass any argument.

@@ -1,0 +1,32 @@
+diff --git a/src/appworld/environment.py b/src/appworld/environment.py
+index acd8089..c4572c8 100644
+--- a/src/appworld/environment.py
++++ b/src/appworld/environment.py
+@@ -568,11 +568,13 @@ class AppWorld:
+                 f"This task ID {self.task_id} doesn't have a ground truth, "
+                 "so it can't be evaluated."
+             )
+-        return appworld.evaluator.evaluate_task(
++
++        test_tracker, _ = appworld.evaluator.evaluate_task(
+             task_id=self.task_id,
+             experiment_name=self.experiment_name,
+             suppress_errors=suppress_errors,
+         )
++        return test_tracker
+
+     def _save_api_calls_log(self) -> None:
+         self._maybe_raise_remote_environment_error("_save_api_calls_log")
+diff --git a/src/appworld/serve/environment.py b/src/appworld/serve/environment.py
+index 56cbb89..7298cc6 100644
+--- a/src/appworld/serve/environment.py
++++ b/src/appworld/serve/environment.py
+@@ -159,7 +159,7 @@ async def evaluate(
+     experiment_name: str | None = Body(None),
+ ) -> dict[str, Any]:
+     if experiment_name is not None:
+-        test_tracker = evaluate_task(
++        test_tracker, _ = evaluate_task(
+             task_id=task_id,
+             experiment_name=experiment_name,
+             suppress_errors=suppress_errors,
