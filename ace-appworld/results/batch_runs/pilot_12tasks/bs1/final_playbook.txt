@@ -1,0 +1,225 @@
+## STRATEGIES AND HARD RULES
+[shr-00001] Make sure to end code blocks with ``` followed by a newline(\n).
+[shr-00005] Always look at API specifications (using apis.api_docs.show_api_doc) before calling an API.
+[shr-00006] Write small chunks of code and only one chunk of code in every step. Make sure everything is working correctly before making any irreversible change.
+
+[shr-00011] Irreversible-action rules (must be followed every time):
+- Never perform irreversible actions (follow_artist, unfollow_artist, delete, etc.) in the same code block that performs discovery or credential handling. Split into at least two verified steps: (A) discover + validate + summarize, (B) act in small batches.
+- Batch size & idempotency: perform follow/unfollow in small batches (recommend default batch_size = 5). Before following an artist, call show_artist_following(artist_id, access_token); if following==True skip. After follow_artist, re-check show_artist_following or inspect follow_artist response.message for success. Record results per artist (newly_followed, already_following, failed).
+- Retries & transient errors: on transient errors (network, 5xx, timeout), retry with exponential backoff up to a small limit (e.g., 3 attempts). Record failures that persist for reporting and possible manual retry.
+[shr-00012] Environment-awareness for blocking/forbidden calls
+- Before using commonly-blocking or environment-sensitive functions (e.g., time.sleep, threading.sleep, os.system, subprocess), probe or assume they may be disallowed. Design retry/backoff logic that does NOT rely on blocking sleep by default. Preferred patterns:
+  - Immediate retries: attempt the operation up to N times (default N=3) immediately and record attempts; do not block between attempts.
+  - If the environment provides scheduling or async primitives, use those instead of time.sleep.
+  - Always log each retry attempt and final failure for manual review. If blocking waits are required, add an explicit environment-compatibility check earlier and abort with a clear message if not allowed.
+[shr-00018] Secrets & logging hygiene:
+- Never print or log raw secrets (passwords, access_tokens) in any logs or prints. Do not print masked secrets either. If you must record that credentials exist, log only minimal metadata (e.g., 'spotify_access_token: present, length=123') or a boolean flag. Treat logs as potentially visible to operators and avoid including any secret substrings.
+[shr-00019] Avoid globals for irreversible steps & require explicit preconditions:
+- Do not rely on globals() to find discovery results or access tokens in irreversible-action blocks. Wrap irreversible operations in functions that accept explicit parameters (e.g., follow_artists(artist_candidates, spotify_access_token, batch_size=5)).
+- At the start of any irreversible block assert preconditions explicitly and abort with a clear message if missing.
+[shr-00022] Explicit auth-token handling (no globals):
+- Do NOT read auth tokens from globals() in discovery or fetch code. Implement a single explicit auth flow that returns a token object and pass that token as an explicit parameter to all downstream functions (e.g., fetch_song_library(access_token), expand_album(album_id, access_token)).
+- If a token is missing, run a single scoped login step that returns the token; assign it to a local variable and pass it along. Avoid implicit side-effects across code blocks or modules.
+[shr-00027] Always pass access_token explicitly when available:
+- If an endpoint's API doc lists access_token as required or optional, always pass the token explicitly when you have it. Do not rely on unauthenticated calls even if they appear to work in one environment. Before calling any endpoint, consult its API doc and pass required parameters explicitly.
+[shr-00028] Guard third‑party imports and provide stdlib fallbacks
+- Never assume third‑party modules are available in the runtime. Do not place unguarded imports (e.g., `from dateutil import parser`) at module top-level. Instead wrap imports in try/except and implement robust standard-library fallbacks. Example pattern:
+  try:
+    from dateutil import parser as _dateutil_parser
+  except Exception:
+    _dateutil_parser = None
+- Design critical parsing functions (e.g., parse_release_date()) so they work correctly when _dateutil_parser is None. Import failures must not abort the run; they should be recorded as capability metadata and the code should continue using fallback logic.
+[shr-00032] Always invoke apis.* methods with keyword arguments only
+- When calling any apis.* function, pass parameters as explicit keyword arguments that exactly match the API doc parameter names (e.g., access_token=..., page_index=0, song_id=123). Never pass the access_token or other parameters positionally to apis.* calls. This prevents wrapper mismatches like TypeError('_api_request() takes 0 positional arguments but 2 were given').
+- Implement call_with_retries so it invokes app callables using kwargs-only for apis calls (e.g., `result = callable_fn(**kwargs)`); if your helper accepts *args, do NOT forward those positional args to apis.* functions—either ensure args==() or map them into kwargs using documented parameter names first.
+[shr-00040] Caller responsibilities for retryable API calls with mixed response shapes
+- Callers MUST supply expected_success_keys or success_predicate when calling call_with_retries for endpoints known to return both 'message' and success indicators (e.g., phone.send_text_message). If the caller cannot, they MUST at minimum pass expected_success_keys deduced from the API docs for that endpoint.
+- Maintain a small in-code allowlist for common endpoints as a safety-net (examples):
+  - phone.send_text_message -> expected_success_keys=['text_message_id']
+  - spotify.login -> expected_success_keys=['access_token']
+  - supervisor.show_account_passwords -> expected_success_keys=None (list response)  
+- Do not rely solely on the heuristic "dicts with 'message' == failure"—use the caller-provided expected_success_keys/success_predicate or consult the API doc first.
+[shr-00042] Do NOT attempt to import disallowed third‑party modules at runtime. Some environments enforce hard bans that cause execution failure even inside try/except. Default to the conservative assumption that non‑stdlib parsing libraries (e.g., dateutil) are unavailable. Implement robust stdlib-only fallbacks (datetime.fromisoformat, strptime heuristics) and set capability metadata like 'dateutil_available': False without performing the import. If a true capability probe is required, perform it in a designated, isolated capability-check step that will be skipped in banned environments — but do not place import attempts in normal task code paths.
+[shr-00048] When probing for third-party capability availability, do not attempt imports that may be blocked in ordinary task code. Instead: (a) conservatively assume unavailable and implement stdlib fallbacks; (b) record capability metadata (e.g., 'dateutil_available': False) without performing a risky import; (c) if an environment permits a safe probe facility, do these probes in an isolated, explicitly opt-in capability-check step that will be skipped in restricted environments.
+[shr-00051] Deterministic persistence fallback for diagnostics when optional helper APIs are unavailable
+- Before attempting to persist diagnostics to an optional helper API (e.g., file_system.write_file), probe availability (see verification_checklist item). If unavailable, follow this ordered fallback (do not abort irreversible actions simply because persistence isn't present):
+  1) If file_system.write_file exists: persist full diagnostics there (keyword-arg call, call_with_retries). Record path in capability_metadata.
+  2) Else, consult apis.api_docs.show_api_doc(app_name='supervisor', api_name='complete_task') and only pass a diagnostics dict to supervisor.complete_task(answer=diagnostics) if the API doc explicitly allows a dict/object for 'answer'. Use call_with_retries and verify success.
+  3) Else, call apis.supervisor.complete_task(answer=<concise scalar summary string>) where the scalar complies with the documented type. Include in that scalar a short pointer (e.g., 'Diagnostics not saved; contact logs') and record capability_metadata that full diagnostics were not persisted.
+  4) Always keep the full diagnostics in-memory and return it from the irreversible function (or persist to any other authorized logging API if present). Add explicit capability_metadata fields documenting which persistence options were attempted and their outcomes.
+- Never allow a missing optional persistence API (file_system.write_file absence or show_api_doc 422) to raise an uncaught exception that aborts irreversible actions; instead record the capability gap and proceed with the fallback order above.
+[shr-00052] Treat supervisor.show_account_passwords() output as highly sensitive. Never print or log the returned list or any raw 'password' strings. When you need a credential: (a) call passwords = apis.supervisor.show_account_passwords(); (b) extract only the single entry you require (e.g., pw = next(item['password'] for item in passwords if item['account_name']=='venmo')); (c) do NOT print `passwords` or `pw`. Instead log only minimal metadata such as: 'venmo_password: present, length=8' or a boolean. Example safe pattern: passwords = apis.supervisor.show_account_passwords(); if not isinstance(passwords, list): raise; pw = next(...); log('venmo_password_present', present=bool(pw), length=(len(pw) if pw else 0)).
+[shr-00055] Irreversible-step strict signature & precondition enforcement: irreversible functions MUST accept the discovery artifact and tokens as explicit parameters (e.g., like_candidate_transactions(candidate_transactions, venmo_access_token, batch_size=5)). At the start of the irreversible block assert types and non-empty preconditions and abort if missing. Do NOT fall back to reading globals(); if globals() are present in the environment, immediately raise a clear RuntimeError instructing to re-run discovery with explicit parameters. Example assertion: if not isinstance(venmo_access_token,str) or not venmo_access_token: raise RuntimeError('Precondition failed: venmo_access_token must be provided explicitly').
+[shr-00057] Sanitize diagnostics before persisting or sending to supervisor.complete_task: implement and call a sanitize_and_redact(obj) helper that: (a) recursively redacts any dict keys matching case-insensitive regex '\b(access_token|password|token|auth)\b' by replacing the value with '<redacted>'; (b) truncates very long strings to a safe length (e.g., 1000 chars) and notes truncation; (c) preserves non-sensitive structural fields for auditing (ids, counts, timestamps). Always run sanitize_and_redact() before writing to file_system, logging, or passing diagnostics to apis.supervisor.complete_task.
+## APIs TO USE FOR SPECIFIC INFORMATION
+[api-00004] You can use the "supervisor" app to get information about my accounts and use the "phone" app to get information about friends and family.
+
+[api-00009] Curated API response schemas to treat as authoritative when implementing Spotify workflows (validate these shapes at runtime):
+- supervisor.show_account_passwords() -> list of objects: [{ "account_name": "string", "password": "string" }, ...]. Validate the return is a list and each entry has both keys.
+- spotify.login(username, password) -> success: { "access_token": "string", "token_type": "string" } ; failure: { "message": "string" }. Always check for access_token and handle failure.message.
+- spotify.show_genres() -> success: [ "string", ... ] ; failure: { "message": "string" }.
+- spotify.search_artists(query?, genre?, min_follower_count?, page_index?, page_limit?, sort_by?) -> success: [ { "artist_id": int, "name": "string", "genre": "string", "follower_count": int, "created_at": "ISO timestamp" }, ... ] ; failure: { "message": "string" }.
+- spotify.show_artist(artist_id) -> success: { "artist_id": int, "name": "string", "genre": "string", "follower_count": int, ... } ; failure: { "message": "string" }.
+- spotify.show_artist_following(artist_id, access_token) -> success: { "following": bool } ; failure: { "message": "string" }.
+- spotify.follow_artist(artist_id, access_token) -> success/failure: { "message": "string" }. Treat presence of a non-success message as failure and verify with show_artist_following after calling follow_artist.
+[api-00025] Authoritative Spotify response shapes observed (validate these at runtime):
+- spotify.show_song(song_id) -> success dict: { "song_id": int, "title": string, "album_id": int, "album_title": string, "duration": int, "artists": [ {"id": int, "name": string}, ... ], "release_date": string (ISO or date-like), "genre": string, ... } ; failure: { "message": string }
+- spotify.show_song_library(access_token, page_index?, page_limit?) -> success: [ { "song_id": int, "title": string, "album_id": int, "album_title": string, "duration": int, "artists": [...], "added_at": string }, ... ] ; failure: { "message": string }
+- spotify.show_album_library(access_token, page_index?, page_limit?) -> success: [ { "album_id": int, "title": string, ... }, ... ] ; failure: { "message": string }
+- spotify.show_album(album_id, access_token?) -> success dict: may include 'songs' or 'tracks' key whose value is either a list of song objects (with song_id/title) or a list of song_ids. Validate both shapes at runtime.
+- spotify.show_playlist_library(access_token, page_index?, page_limit?) -> success: [ { "playlist_id": int, "title": string, ... }, ... ] ; failure: { "message": string }
+- spotify.show_playlist(playlist_id, access_token) -> success dict: expected key 'songs' which is either a list of song objects (with song_id/title) or a list of song_ids. Validate and normalize to song_id list.
+- Implementation guidance: always validate these shapes per vc-00010 before trusting fields and handle both object-and-id list variants.
+[api-00030] Authoritative shapes to validate at runtime for messaging and notes
+- simple_note.show_note(access_token, note_id) -> success: { "note_id": int, "title": string, "content": string, "tags": ["string", ...], ... }
+  - Important: 'content' is the raw note text; leading spaces and markdown-like formatting are preserved. Parsers should operate on the raw content and avoid trimming that removes indentation before extracting metadata.
+- phone.search_text_messages(access_token, phone_number?, query?) -> success: [ { "text_message_id": int, "sender": {"name": "string","phone_number": "string"}, "message": "string", "sent_at": "ISO timestamp" }, ... ]
+  - Validate the list shape before using fields and handle empty list/ pagination / error-dict shapes per vc-00020.
+[api-00034] phone.send_text_message(access_token, phone_number, message) -> success: { "message": "string", "text_message_id": int } ; failure: { "message": "string" }. Treat the presence of 'text_message_id' as the strongest success signal; treat presence of only 'message' as a success indicator but VERIFY delivery using search_text_messages. Always validate the returned shape at runtime and treat unexpected shapes as retryable api_message errors per vc-00016/vc-00026.
+[api-00043] Authoritative Venmo & phone contact shapes (use these to validate responses & choose expected_success_keys):
+- venmo.show_social_feed(access_token, page_index?, page_limit?) -> success: [ { "transaction_id": int, "amount": float, "description": string, "created_at": "ISO timestamp", "updated_at": "ISO timestamp", "private": bool, "like_count": int, "comment_count": int, "sender": { "name": string, "email": string, "phone_number"?: string }, "receiver": { "name": string, "email": string, "phone_number"?: string } , ... }, ... ] ; failure: { "message": string }
+- venmo.show_transaction(transaction_id, access_token) -> success: { "transaction_id": int, "like_count": int, ... , optional flags: any of ['liked','liked_by_user','liked_by_me','is_liked'] (bool) } ; failure: { "message": string }
+- venmo.like_transaction(transaction_id, access_token) -> success-like: { "message": string } ; failure: { "message": string } (treat presence of only 'message' as ambiguous until verified via show_transaction)
+- phone.search_contacts(access_token, query?, relationship?, page_index?, page_limit?) -> success: [ { "contact_id": int, "first_name": string, "last_name": string, "email": string, "phone_number": string, "relationships": [string,...], ... }, ... ] ; failure: { "message": string }
+Always validate the runtime shape against these templates before trusting fields. Use these shapes to pick expected_success_keys for call_with_retries and to implement verification logic.
+[api-00050] Authoritative runtime shapes and failure modes for api_docs & file_system probes
+- apis.api_docs.show_api_descriptions(app_name) -> success: a list whose elements are either strings (e.g., 'write_file : ...') or dicts (e.g., { 'name': 'write_file', 'description': '...' }). Validate the list shape at runtime before using it.
+- apis.api_docs.show_api_doc(app_name, api_name) -> success: dict (API doc). Failure modes: may return or raise an api_message dict / HTTP 4xx (commonly 422) with {'message': 'No APIs with name X ...'} when the named API does not exist for that app. Implement callers to detect this shape and treat it as 'api_missing' (capability_metadata) rather than a fatal uncaught exception.
+- apis.file_system.write_file(path, contents) -> expected call signature: write_file(path=<string>, contents=<string>). Success-like responses are typically dicts (e.g., {'message': '...'}). Always call using keyword args and wrap with call_with_retries; be prepared to handle exceptions if the API is missing or rejects the payload.
+- Implementation note: callers should defensively inspect return shapes and populate capability_metadata: { 'file_system_available': bool, 'file_system_write_file_present': bool, 'file_system_write_resp': <raw_or_error> }.
+## USEFUL CODE SNIPPETS AND TEMPLATES
+
+## COMMON MISTAKES AND CORRECT STRATEGIES
+
+[cms-00013] Avoid f-string quoting and nested-quote syntax errors when building summaries or debug strings
+- Do not construct complex nested f-strings inline. Build components safely in steps and then join/format. Recommended safe templates:
+  - Build a list of string parts then join: failed_parts = ["{}: {}".format(r['name'], r['detail']) for r in failed]; failed_summary = "; ".join(failed_parts)
+  - Or use double quotes for the outer literal and f-strings for clarity: "; ".join([f"{r['name']}: {r['detail']}" for r in failed])
+  - Alternatively use repr() or json.dumps() for details that may contain quotes.
+- As a rule: avoid placing nested single quotes inside single-quoted f-strings and prefer .format() or building lists+join for multi-item summaries.
+[cms-00029] Preserve structural whitespace when parsing freeform notes; avoid destructive strip()
+- When extracting indentation-based metadata from note content, do NOT call line.strip() before checking for leading markers (this removes structural cues like leading ' - '). Instead use targeted trimming or regex that tolerates leading whitespace/dashes. Example robust extraction: `m = re.search(r'^[\s\-]*director:\s*(.+)$', line, flags=re.I)`; if m: director = m.group(1). This finds 'director:' regardless of leading spaces or '-' markers. Use line.rstrip() only when you need to remove trailing whitespace; preserve leading whitespace where it signals metadata.
+[cms-00045] Do NOT digitize emails and add them to phone-number sets. Emails and phone numbers are distinct canonical identifiers. If you need to match by email, store and compare canonical email strings exactly (case-insensitive normalization). Never convert an email string into digits and treat it as a phone number — this produces noisy false matches.
+[cms-00046] Conservative name-matching rules for participant vs contact matching:
+- Normalize by lowercasing and removing punctuation. Tokenize full names into tokens of length >= 3.
+- Prefer canonical identifiers first (exact phone number matches and exact email matches). Use name matching only as a conservative fallback.
+- Require stronger match criteria for name fallback: either (a) full-name exact match (first+last), or (b) all non-trivial name tokens of the roommate appear among the participant name tokens. Do NOT use single short-token substring matches (e.g., 2-letter tokens) as they create false positives.
+[cms-00053] Canonical call_with_retries contract enforcement: maintain one shared implementation of call_with_retries and require all code to import/use it. The helper MUST return exactly (result, attempts, error_kind) where error_kind is None or one of 'exception'|'api_message'|'exhausted'. Do NOT return extra fields (e.g., decision_reason) in the return tuple. If you need decision metadata, attach it to the diagnostics/capability_metadata objects (not the function return). Add an early unit-probe that asserts the helper returns a 3-tuple and that callers unpack exactly three values to avoid mismatches.
+[cms-00056] Robust Simple Note parsing pattern for title + indented metadata (actionable snippet): parse the note by iterating lines without stripping leading whitespace. Treat a line that does NOT begin with optional whitespace+'-' as a new title; collect subsequent lines that begin with optional whitespace+'-' as metadata for the last title. Use targeted regex for keys, e.g. director_m = re.search(r'^[\s\-]*director:\s*(.+)$', line, flags=re.I). After parsing, unit-test the parser on representative content (including lines like ' - director: David Fincher' and titles on their own lines) and assert expected matches (e.g., fincher_movies contains 'Fight Club'). If parsing returns empty but note content contains the target string, log a parsing-warning and fall back to a conservative substring search limited to titles only (not metadata) before proceeding.
+## PROBLEM-SOLVING HEURISTICS AND WORKFLOWS
+[psw-00002] Remember you can use the variables in your code in subsequent code blocks.
+[psw-00007] Many APIs return items in "pages". Make sure to run through all the pages by looping over `page_index`.
+
+## VERIFICATION CHECKLIST
+
+[vc-00010] Mandatory runtime checks before proceeding at each step (fail safe and log clearly):
+- Supervisor credentials: verify supervisor.show_account_passwords() returns a list; each entry is a dict with 'account_name' and 'password'. Locate the 'spotify' entry; if missing or ambiguous, abort with a clear message instead of proceeding.
+- Login: verify spotify.login() returned an object containing 'access_token' (and optionally 'token_type'). If absent, log failure.message (if present) and abort.
+- Genre resolution: call show_genres(); resolve the exact string for the target genre using case-insensitive match. If no match, abort with a clear message.
+- Paginated results: iterate pages until an empty page (or no items) is returned. Do not use a fixed page count.
+- Per-item schema validation: for each artist object from search_artists, verify presence and types of 'artist_id', 'name', 'genre', and 'follower_count'. Skip and log malformed entries.
+- Explicit content checks: even if you passed min_follower_count to the API, explicitly check artist['follower_count'] >= threshold and that artist['genre'] matches the desired genre (case-insensitive) before acting.
+- Deduplication: deduplicate candidates across pages using artist_id (e.g., dict keyed by artist_id) before any irreversible actions.
+- Confirmation step: after collecting and validating candidates, produce a summary (total candidates, sample names) and log it. Only then proceed to irreversible actions in a separate step or code block.
+[vc-00014] Runtime-safety checks before irreversible actions
+- Syntax/format probe: before running irreversible blocks, run small validation snippets of any complex string-building or code-generation expressions (e.g., attempt compile() on dynamically-built code or run the string-assembly steps separately). This surfaces f-string/quoting syntax errors early.
+- Forbidden-function probe: early in the session, check usage allowances or conservatively avoid suspect functions (e.g., time.sleep). If unsure, do a tiny test call in a non-critical path or simply assume the environment forbids blocking sleeps and use immediate retries instead. If you detect a prohibition, record it in logs and proceed with non-blocking alternatives.
+- Retry pattern enforcement: ensure retry helpers are implemented without time.sleep by default; if backoff/delays are required, require an explicit environment capability check before using them.
+[vc-00015] Harden genre matching during discovery
+- In addition to case-insensitive equality, accept matches where the target token appears within the returned genre string. Example check: if artist['genre'] is a string, treat it as a match when (artist['genre'].lower() == target_genre.lower()) OR (target_genre.lower() in artist['genre'].lower()). This reduces false negatives from API variants like 'Electronic - EDM' or 'EDM/House'.
+[vc-00016] Retry helper rules for API-returned failures:
+- Treat API responses that are dicts containing a 'message' key as failure indicators, not successes. The retry helper MUST inspect returned objects as well as exceptions.
+- Default conservative behavior: retry up to max_attempts (recommended 3) on any {'message': ...} response unless the message clearly indicates a permanent error (e.g., contains tokens like 'not found', 'forbidden', 'invalid', 'unauthorized', 'already exists', 'bad request'). Retry heuristics may be tuned, but do not assume all 'message' values are permanent failures.
+- For paginated endpoints, if a page response is a dict with 'message' treat it as an error page and apply the same retry policy before aborting discovery; do not treat such responses as an empty page.
+[vc-00017] call_with_retries API and return schema (authoritative for implementers):
+- call_with_retries(callable_fn, *args, max_attempts=3, retry_on_api_message=True, **kwargs) SHOULD return a tuple: (result, attempts, error_kind)
+  - result: the raw API return value on success, or the last error object/exception on failure
+  - attempts: integer count of attempts made
+  - error_kind: None on success; on failure a short token (e.g., 'exception', 'api_message', 'exhausted') useful for logging/metrics
+- call_with_retries must: use a safe human-readable identifier for the callable: name = getattr(callable_fn, '__name__', repr(callable_fn)); never assume __name__ exists.
+[vc-00020] Pagination and empty-page handling (explicit):
+- Terminate pagination only when the API returns an explicit empty list (== []) for that page. Do not rely on falsy checks like 'if not resp: break' because other shapes (None / {} / {'message':...}) can be falsy but indicate error.
+- For each page: if response is a dict with 'message' apply call_with_retries; after exhausting retries, fail the discovery step and record the error for manual review.
+[vc-00021] Follow-operation verification & result schema:
+- For each follow attempt record a structured per-artist result: { 'artist_id': int, 'name': string, 'outcome': one of ['newly_followed','already_following','failed'], 'attempts': { 'check_before': n, 'follow': n, 'verify_after': n }, 'message': string }
+- Implementation guidance: always run show_artist_following before attempting follow; if following==True mark 'already_following' and skip follow_artist. If not, call follow_artist (with retries that inspect api-message dicts), then re-run show_artist_following to verify. Only mark 'newly_followed' when verify returns following==True. Persist or return the summary object for apis.supervisor.complete_task(answer=summary).
+[vc-00023] Per-item fetch & discovery result schema (MANDATORY):
+- For every discovered item (song/album/playlist) and for every detailed fetch, record a structured result entry with this shape:
+  { "id": <int|string>, "type": "song"|"album"|"playlist", "source": "song_library"|"album"|"playlist", "title": <string|null>, "raw": <raw_api_response>, "attempts": { "fetch": <int> }, "error_kind": <null|'exception'|'api_message'|'exhausted'>, "message": <string|null>, "release_date_raw": <string|null>, "release_date_parsed": <ISO8601 string|null>, "release_date_confidence": <'high'|'medium'|'low'|'none'> }
+- Populate attempts and error_kind using call_with_retries return values. Persist or return this list so callers can audit which items were skipped and why.
+[vc-00024] Robust release_date parsing and confidence rules:
+- Prefer dateutil.parser.parse() if available. If not available, implement layered fallbacks in this order:
+  1) Try datetime.fromisoformat(raw) (handles YYYY-MM-DD and full ISO). Mark confidence='high' on success.
+  2) Strip timezones (split on '+' or 'Z') and retry fromisoformat; confidence='high' if succeeds.
+  3) Try strptime '%Y-%m-%d'; confidence='high' on success.
+  4) If format is 'YYYY-MM', assume day=1 and set confidence='medium'.
+  5) If format is 'YYYY', assume Jan 1 and set confidence='low'.
+  6) Otherwise, set parsed=None and confidence='none'.
+- Always record the original raw string, the parsed ISO8601 result (if any), the confidence, and the heuristic used. Use parsed date (with timezone normalized to UTC if present) when comparing ages; when confidence is 'low' treat result as estimated and surface that in logs/summary.
+[vc-00026] call_with_retries diagnostics and caller expectations:
+- call_with_retries MUST return (result, attempts, error_kind) exactly as specified by vc-00017. When error_kind == 'exception', the "result" should include a stringified exception (repr or str) for diagnostics. When error_kind == 'api_message', result should be the API-returned dict containing 'message'.
+- Caller code MUST inspect 'attempts' and 'error_kind' and populate per-item result records (see schema above). Do not ignore returned attempts/error_kind — these are required for auditability and retries reporting.
+[vc-00031] Proactively probe and record availability of third‑party parsing libraries before use
+- Before relying on a third‑party library for critical parsing, attempt a non‑fatal probe (try import inside try/except). If unavailable, log capability metadata (e.g., 'dateutil_available': False) and switch to the standard-library fallback immediately. Do not attempt further top-level imports of disallowed modules. Ensure parse_release_date() is implemented to never raise ImportError and to return parsed=None with confidence='none' only after all stdlib fallbacks fail.
+[vc-00033] Probe API-wrapper calling convention early (keyword-arg probe)
+- Before running any large discovery or pagination loops, run a tiny probe call to each target apis.* endpoint using keyword args (e.g., call show_song_library(access_token=token, page_index=0)). If the probe raises a TypeError about positional arguments (or any unexpected invocation error), abort and fix the call pattern (ensure keyword-only invocation) before proceeding. Log the probe result (success/exception) and include it in the session diagnostics. This catches wrapper calling-convention issues early and prevents large-scale failures mid-run.
+[vc-00035] Message-send verification procedure (MANDATORY for irreversible sends):
+- Use call_with_retries(callable_fn, **kwargs) to call apis.phone.send_text_message (keyword-args only). Respect call_with_retries contract (result, attempts, error_kind).
+- After a send attempt that returned a success-like shape, verify delivery by calling apis.phone.search_text_messages(access_token=..., phone_number=recipient, page_index=0, only_latest_per_contact=True) and confirm either (a) a returned item has text_message_id==send_result['text_message_id'], or (b) a returned item's message equals (or contains) the sent message text among the most recent messages.
+- Record a structured per-message result object (persist/return for auditing) with exactly these fields:
+  { "recipient_name": <string|null>, "phone_number": <string>, "message_text": <string>, "text_message_id": <int|null>, "outcome": "sent"|"failed"|"unverified", "attempts": { "send": <int>, "verify_after": <int> }, "error_kind": <null|"exception"|"api_message"|"exhausted">, "send_result_raw": <raw_api_response>, "verification_snippet": <matched_message_object|null>, "message": <string|null> }
+- Only mark outcome='sent' when verification_snippet confirms presence; mark 'unverified' if send returned success-like but verification failed after retries; mark 'failed' if send failed. Include this object in the task diagnostics.
+[vc-00036] Pre-send phone number normalization & validation (MANDATORY):
+- Normalize candidate recipient numbers: strip spaces, parentheses, dashes; allow optional leading '+'. Compute digits_only = re.sub(r'\D', '', number).
+- Require digits_only length between 7 and 15 (E.164-like bounds). If normalized number lacks a plausible length or contains letters, ABORT the irreversible send with a clear error.
+- Do NOT attempt to guess or prepend country codes automatically. If the app provides canonical contact.phone_number, prefer that stored canonical value. Log only presence/length of token(s) (shr-00018).
+[vc-00037] Task-completion diagnostics schema for irreversible messaging actions: when a task performed irreversible actions (e.g., sent texts), include a structured diagnostics object to apis.supervisor.complete_task(answer=diagnostics). Required schema (minimal):
+{ "task": "string", "timestamp": "ISO8601 string", "performed_actions": [ <per-message result objects as defined above> ], "capability_metadata": { <probe results: e.g., 'dateutil_available':bool, 'keyword_arg_probe': 'ok'|'failed'> }, "notes": <string|null> }
+- This must be used instead of unstructured prints so operators can audit which messages were sent, attempts made, verification status, and any persistent failures.
+[vc-00038] Probe supervisor.complete_task signature and implement a validation+fallback pattern before calling it
+- Always call apis.api_docs.show_api_doc(app_name='supervisor', api_name='complete_task') and inspect whether an 'answer' parameter exists and its allowed type(s) before preparing to pass diagnostics. Treat the API doc as the source-of-truth for allowed payload shapes.
+- If the doc indicates 'answer' expects a scalar (string/integer) or does not list 'answer', DO NOT pass a dict. Preferred safe-call sequence:
+  1) If API doc allows dict: call apis.supervisor.complete_task(answer=diagnostics) using call_with_retries and record attempts/error_kind.
+  2) If API doc allows only scalar or omits 'answer': persist structured diagnostics elsewhere (see next bullet), then call apis.supervisor.complete_task() with no args OR pass a short scalar summary string that matches the documented type (e.g., "Sent 1 message, 0 failures").
+- Always wrap the final complete_task call in try/except. If you receive a 422 or validation-related api_message indicating 'answer' type mismatch (message tokens like 'Input should be a valid number','Input should be a valid string','Input should be a valid integer'), immediately fallback to the no-argument variant (apis.supervisor.complete_task()) or pass a scalar summary if the doc allows a string/integer. Log the error_kind and validation message for audit.
+- Persist structured diagnostics (the full dict) to a reliable local/audit store (e.g., file_system write, or another authorized supervisor/logging API) before calling complete_task so the information is not lost if the endpoint refuses complex answers. If no file_system is available, include a concise scalar summary as the 'answer' that fits the API's accepted type and reference the saved diagnostics location in logs (never include secrets in logs).
+[vc-00039] call_with_retries: require per-call success specification and API-doc consult
+- call_with_retries MUST accept optional parameters: expected_success_keys: List[str]=None and success_predicate: Callable[[Any], bool]=None. These allow caller-provided success logic for heterogeneous API shapes.
+- After receiving a result (non-exception):
+  1) If success_predicate provided: call it with the result; if it returns True -> treat as success.
+  2) Else if expected_success_keys provided: if any of those keys are present in the returned dict -> treat as success.
+  3) Else: attempt to consult the API's documented response schema via apis.api_docs.show_api_doc(app_name=<app>, api_name=<api>) to infer documented success keys; if any documented success key appears in the result, treat as success.
+  4) Only treat a dict that contains 'message' as an api_message failure when no success key/predicate indicates success.
+- Maintain the call_with_retries return contract (result, attempts, error_kind). When a response would otherwise be classified as api_message but is considered success under the rules above, return (result, attempts, None).
+- Always record an explicit decision_reason in logs/diagnostics for the call (e.g., 'success_predicate_true','expected_key_present','doc_inferred_key_present','message_only_error') to aid auditing and troubleshooting.
+[vc-00041] Unit/runtime probes for call_with_retries (mandatory before large runs)
+- Implement quick unit or runtime probes for call_with_retries using representative response shapes to validate behavior before running large flows:
+  1) success-only shape (e.g., {'access_token':'...'}) -> must be success
+  2) message-only error (e.g., {'message':'forbidden'}) -> must be classified per retry rules (api_message or permanent)
+  3) mixed success+message (e.g., {'message':'Text message sent.', 'text_message_id':16803}) -> must be treated as success when expected_success_keys includes 'text_message_id' or when API doc indicates that key
+- Record probe results in capability_metadata (e.g., 'call_with_retries_probe': 'ok'|'failed') and fail fast if probes do not behave as expected.
+[vc-00044] Discovery-artifact schema and persistence requirement for irreversible steps:
+- Always produce and persist (or explicitly return/pass) a structured discovery artifact before any irreversible block. Do NOT rely on globals(). Use one of these two patterns:
+  1) Return the artifact from the discovery step and pass it as an explicit parameter to the irreversible function (preferred). Example signature: like_candidate_transactions(candidate_transactions, venmo_access_token, batch_size=5).
+  2) Persist the artifact to an auditable store (e.g., apis.file_system.write_file(path, contents) or other authorized supervisor/logging API) and read it back explicitly in the irreversible step.
+- Candidate transactions schema (MANDATORY):
+  { "transaction_id": <int>, "created_at": "<ISO timestamp>", "participant_phones": [<digits-only strings>], "participant_names": [<lowercased name strings>], "raw": <raw_api_response dict> }
+- Assert preconditions at start of irreversible step: venmo_access_token is a non-empty string, candidate_transactions is a non-empty list of objects matching the schema (or explicitly empty meaning nothing to do). Abort with clear message if missing or malformed.
+[vc-00047] Venmo-like verification & call_with_retries guidance (explicit allowlist & verification requirement):
+- Treat venmo.like_transaction's {'message': ...} response as success-like but ambiguous. When using call_with_retries to call venmo.like_transaction, supply expected_success_keys=['message'] BUT require immediate post-action verification by calling venmo.show_transaction and confirming either:
+  1) A per-user liked flag is present and True (keys: 'liked','liked_by_user','liked_by_me','is_liked'), OR
+  2) like_count increased by at least 1 compared to the pre-like fetch (if both counts are numeric).
+- Per-transaction diagnostics schema (MANDATORY for irreversible like actions):
+  { "transaction_id": int, "outcome": "newly_liked"|"already_liked"|"failed"|"unverified", "attempts": { "pre_fetch": int, "like": int, "verify_after": int }, "pre_like_count": <int|null>, "post_like_count": <int|null>, "message": <string|null>, "pre_raw": <raw_pre_fetch_dict|null>, "post_raw": <raw_post_fetch_dict|null> }
+- Include this per-transaction object in the final diagnostics passed to supervisor.complete_task (or persisted if complete_task can't accept dicts).
+[vc-00049] Probe app-level APIs before requesting a specific API doc
+- Always call apis.api_docs.show_api_descriptions(app_name=<app>) and inspect the returned list before calling apis.api_docs.show_api_doc(app_name=<app>, api_name=<api>). Do not call show_api_doc blind. Handle both possible item shapes returned by show_api_descriptions (strings and dicts) when searching for api_name: accept either a string that contains the api_name token or a dict with a 'name' field equal to api_name.
+- Wrap both show_api_descriptions and show_api_doc in call_with_retries (use keyword args only). Treat transient failures per call_with_retries rules.
+- If show_api_doc raises/returns a 4xx/422 containing a message like 'No APIs with name X' or similar, treat that as a definitive "API not present" capability signal (do NOT let the exception propagate and abort irreversible actions). Log the discovery (capability_metadata) and select a documented fallback path for persistence or diagnostics instead.
+[vc-00054] Pagination safe-check pattern (mandatory): always require explicit-list termination. Use this template: page_index = 0; while True: page, attempts, err = call_with_retries(apis.foo.list_items, expected_success_keys=[], page_index=page_index, access_token=token); if err is not None: handle/retry/abort; if not isinstance(page, list): treat as error and abort/retry per call_with_retries rules; if page == []: break; process page; page_index += 1. Do NOT use 'if not page: break' because dicts/None indicate errors, not empty pages.
+[vc-00058] Supervisor.complete_task probe + persist fallback (compact checklist): 1) call_with_retries(apis.api_docs.show_api_descriptions, app_name='supervisor') to confirm available APIs; 2) call_with_retries(apis.api_docs.show_api_doc, app_name='supervisor', api_name='complete_task') and inspect parameters for 'answer' and its allowed types; 3) If 'answer' allows dict/object -> call apis.supervisor.complete_task(answer=diagnostics) after sanitize_and_redact; 4) Else: attempt to persist sanitized diagnostics via file_system.write_file (probe show_api_descriptions('file_system') first); if success -> call complete_task(answer=f"Diagnostics saved to {path}; summary..."); 5) If persistence unavailable -> call apis.supervisor.complete_task(answer=<concise scalar summary string>) or call with no args if even a scalar is disallowed. Implement these checks before attempting to send diagnostics, not after a 422 error.
+## TROUBLESHOOTING AND PITFALLS:
+
+## OTHERS
+[misc-00003] Remember that the email addresses, access tokens and variables (e.g. spotify_password) in the example above are not valid anymore.
+[misc-00008] Once you have completed the task, make sure to call apis.supervisor.complete_task(). If the task asked for some information, return it as the answer argument, i.e. call apis.supervisor.complete_task(answer=<answer>). Many tasks do not require an answer, so in those cases, just call apis.supervisor.complete_task() i.e. do not pass any argument.

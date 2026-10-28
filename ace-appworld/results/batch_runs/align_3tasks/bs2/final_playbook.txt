@@ -1,0 +1,70 @@
+## STRATEGIES AND HARD RULES
+[shr-00001] Make sure to end code blocks with ``` followed by a newline(\n).
+[shr-00005] Always look at API specifications (using apis.api_docs.show_api_doc) before calling an API.
+[shr-00006] Write small chunks of code and only one chunk of code in every step. Make sure everything is working correctly before making any irreversible change.
+
+[shr-00009] Always run one small, explicit test call against each endpoint immediately after inspecting its api doc. Do not bulk-fetch until you inspect the returned object shape at runtime (e.g., call show_playlist_library(access_token, page_index=0) or show_song(sample_id) and print/inspect the result). Treat example outputs as examples, not guarantees, and adapt parsing to the observed shape.
+[shr-00018] Avoid blocking/sleep calls in sandboxed environment and prefer no-sleep retry strategies
+- Do not use time.sleep or other blocking/sleep functions in retry/backoff helpers unless you have explicit confirmation they are allowed. Many sandboxes prohibit blocking calls. Instead: (a) use immediate retry loops (attempt up to N times with no sleep); or (b) if the environment provides a scheduling API, use it for non-blocking waits. Add a small helper pattern: call_with_retries_no_sleep(func, max_attempts=3, **kwargs) that retries immediately and surfaces the last exception after max_attempts.
+[shr-00023] Ensure a single, centralized completion call for tasks
+- Call apis.supervisor.complete_task(...) exactly once in the main finalization path. If you must early-exit and call complete_task in an error/abort branch, immediately return/exit the flow so no subsequent complete_task is invoked. Prefer to centralize finalization in one place and have early failure branches raise/return to that finalizer.
+## APIs TO USE FOR SPECIFIC INFORMATION
+[api-00004] You can use the "supervisor" app to get information about my accounts and use the "phone" app to get information about friends and family.
+
+[api-00015] Curated response schemas (use these shapes to validate API results before consuming fields):
+- apis.supervisor.show_account_passwords() -> returns a list of dicts: [{"account_name": string, "password": string}]. If no data or failure it may return an empty list or a failure dict {"message": string}.
+- apis.spotify.login(username, password) -> success: {"access_token": string} (may include other keys like token_type). On failure may return {"message": string}.
+- apis.spotify.show_song_library(access_token, page_index=0, page_limit=5) -> success: list of song objects. Each song object: {"song_id": int, "title": string, "album_id": int, "album_title": string, "duration": int, "artists": [{"id": int, "name": string}], "added_at": timestamp}. When there are no more pages it returns an empty list. Failure: {"message": string}.
+- apis.spotify.show_song(song_id) -> success: dict with keys including {"song_id": int, "title": string, "play_count": number (float), "like_count": int, ...}. Failure: {"message": string}.
+Note: treat the documented 'failure' shape ({"message":...}) as a possible return for any of these calls and validate for it explicitly.
+## USEFUL CODE SNIPPETS AND TEMPLATES
+
+## COMMON MISTAKES AND CORRECT STRATEGIES
+
+[cms-00010] Normalize field extraction with helper functions: always extract IDs/fields defensively (e.g., playlist_id = pl.get('playlist_id') or pl.get('id') or pl.get('playlistId') or pl.get('data',{}).get('id')). For songs: accept song id keys 'id','song_id','songId' and like counts named 'like_count','likes','likes_count' (or nested). For title accept 'title' or 'name'. If required fields are missing, log a warning and skip rather than crash.
+[cms-00017] Common pitfalls for aggregation/comparison tasks and how to avoid them:
+- Avoid treating missing numeric fields as 0 silently. Decide policy up-front: either skip missing/invalid values (recommended) or explicitly treat them as 0 and document that choice in code comments.
+- Do not rely solely on documented success schemas; always check for the documented failure shape (e.g., {"message":...}) and for unexpected types (list vs dict).
+- Keep variable names consistent and explicit. Avoid clever one-liners that use the walrus operator to both check and assign unless clearly readable and tested. Example bug to avoid: 'if least_play_song := (least_played_song is None):' introduces an unintended variable and boolean assignment—prefer clearer initialization patterns.
+[cms-00019] Do not force numeric coercion of resource IDs; preserve original ID format
+- When extracting IDs from API responses, do not unconditionally int() them. Some services use numeric IDs, others use strings or UUIDs. Implement a normalize_id helper that: if the ID is an integer/float returns the numeric form, else returns the original string. Only coerce to int when the API doc explicitly requires an integer and you have validated the ID is digit-only. Use the ID as-returned when calling detail endpoints if unsure.
+[cms-00024] Robust free-text (note) parsing: block-based, nearest-title heuristics, and comment handling
+- For extracting structured data from note content, prefer block-based parsing instead of fragile per-line heuristics. Steps: (1) split content into blocks using blank-line separators; (2) within each block, ignore header lines (starting with '#') and comment markers (lines starting with '//' or similar); (3) treat the first non-header, non-comment line in the block as the candidate title; (4) scan remaining lines in the same block for metadata patterns (e.g., regex r"director:\s*(.+)" with case-insensitive flag) and associate them with that title; (5) if a metadata line is found (e.g., director: David Fincher), include the title; (6) when that fails, fall back to searching for metadata lines (director: ...) and selecting the nearest preceding non-empty non-comment line as the title. Log when the parser had to fall back.
+## PROBLEM-SOLVING HEURISTICS AND WORKFLOWS
+[psw-00002] Remember you can use the variables in your code in subsequent code blocks.
+[psw-00007] Many APIs return items in "pages". Make sure to run through all the pages by looping over `page_index`.
+
+## VERIFICATION CHECKLIST
+
+[vc-00012] Curated API response shapes to verify at runtime (use these exact formats when present):
+- supervisor.show_account_passwords() -> success: [ {"account_name": string, "password": string}, ... ]
+- spotify.login(username,password) -> success: {"access_token": string, "token_type"?: string}
+- spotify.show_playlist_library(access_token,page_index) -> MAY RETURN either a list of playlist objects per page OR a wrapper object containing items under keys like 'items','playlists','data','results' — always inspect runtime shape.
+- spotify.show_playlist(playlist_id, access_token) -> success: {"songs": [ {"id": int, "title": string}, ... ]}
+- spotify.show_song(song_id) -> success: {"song_id": int, "title": string, "like_count": int}
+Always test-call and verify these shapes before ingesting all pages/ids.
+[vc-00013] Tie-breaking and deterministic result rule: define and implement a deterministic tie-break policy. Default rule: if multiple songs share the same max like_count, return the lexicographically smallest title (or, if the task requests all candidates, return all tied titles). Document whichever rule you used in logs or in the returned message.
+[vc-00014] Pre-completion validation: before calling apis.supervisor.complete_task(answer=...), validate the answer (non-empty string, matches the title(s) found), and include short diagnostics if applicable (number of playlists inspected, number of unique songs checked, number of failures/skips due to missing like_count). If a definitive answer cannot be produced (e.g., missing like_count fields), call complete_task with a clear explanatory message rather than silently returning an uncertain title.
+[vc-00016] Defensive checks to run every time before using API data (copy/paste checklist):
+- Paginated endpoints: verify the page result is a list. If result is a dict with a 'message' key treat it as failure (log and retry/abort). Stop pagination only when the page is an empty list.
+- Detail endpoints: verify the result is a dict and does not contain a 'message' key. Verify required fields (e.g., song response has 'song_id' and 'title') before accessing them.
+- Numeric metric handling (play_count, like_count): do not assume the field exists or is numeric. Use:
+    raw = song_info.get('play_count')
+    try: play_count = float(raw)
+    except (TypeError, ValueError): skip this song and log (do not implicitly coerce to 0 unless explicitly required by task).
+  Log number of skipped items and reason.
+- Minimum/maximum initialization: prefer numeric sentinel values (least_play_count = float('inf') for minima) or initialize from the first valid item to avoid None-integer comparisons.
+- Small-step verification: before looping full dataset, fetch one page and one item's detail and assert the fields and types match expectations. Only then run the full pagination/aggregation loop.
+- Finalization: if the task requires returning a found value, call apis.supervisor.complete_task(answer=<string>) with the exact title string. If no valid items were found (after skipping invalid items), call apis.supervisor.complete_task(answer=None) and log / print a short diagnostic message locally (do not pass diagnostics as the answer).
+[vc-00020] Sample-test each paginated endpoint explicitly before bulk-fetching
+- For every paginated API you plan to loop over (e.g., show_album_library), do a one-off test call with page_index=0 and inspect the runtime shape (list vs wrapper). Record whether the endpoint returns a plain list or a wrapper (items/albums/data/results) and adapt the pagination loop accordingly. Do this for every paginated endpoint used in the task.
+[vc-00021] Validate your utility helpers in-sandbox before using them
+- After writing critical helper utilities (retry wrappers, normalization helpers, parsers), run one very small test of each in the environment to ensure they don't call forbidden functions or raise unexpected errors. E.g., call call_with_retries_no_sleep(apis.spotify.show_song, song_id=<sample>) to confirm it works without using disallowed primitives.
+[vc-00022] Collect itemized diagnostics for skipped/failed items (include small sample)
+- When skipping or failing items (songs/albums/notes), record an explanatory tuple for each: (id, reason). In the final diagnostics include counts plus up to the first N (e.g., 10) sample tuples for debugging. Do NOT pass these diagnostics as the answer to apis.supervisor.complete_task; they should be logged/printed and optionally stored in a trace object returned alongside the final answer.
+## TROUBLESHOOTING AND PITFALLS:
+
+[ts-00011] Add robust error handling and retries: wrap each external API call in try/except and retry transient failures with exponential backoff (e.g., up to 3 attempts). On persistent failure record the failed id (playlist/song) and continue processing remaining items; include a summary of skipped/failed items in logs and (if it affects the final answer) in the final response.
+## OTHERS
+[misc-00003] Remember that the email addresses, access tokens and variables (e.g. spotify_password) in the example above are not valid anymore.
+[misc-00008] Once you have completed the task, make sure to call apis.supervisor.complete_task(). If the task asked for some information, return it as the answer argument, i.e. call apis.supervisor.complete_task(answer=<answer>). Many tasks do not require an answer, so in those cases, just call apis.supervisor.complete_task() i.e. do not pass any argument.
