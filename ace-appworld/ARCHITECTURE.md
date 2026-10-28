@@ -2,7 +2,7 @@
 
 ## Scope
 
-This document describes the pinned upstream implementation plus the two archived local fixes, for the current sequential adaptation dry-run. The Capstone directory packages documentation and evidence; it is not a deployment service or a complete application checkout.
+This document describes the pinned upstream baseline and the two verified local fixes. The sequential adaptation flow below illustrates the historical smoke test; new experiments select their own mode and task set through [Experiment configuration](EXPERIMENT_CONFIGURATION.md). The Capstone directory packages documentation and evidence; it is not a deployment service or a complete application checkout.
 
 ## Main components
 
@@ -15,7 +15,7 @@ This document describes the pinned upstream implementation plus the two archived
 | Curator | Updates reusable playbook guidance from task experience and feedback. | `experiments/code/ace/adaptation_react.py` |
 | Evaluator | Checks task outcomes and produces evaluation reports. | `src/appworld/evaluator.py` |
 
-## Data flow
+## Historical sequential adaptation flow
 
 1. The runner resolves the dry-run Jsonnet configuration and its base configuration.
 2. It loads the three explicit training task IDs and selects sequential adaptation because batch size is one.
@@ -32,6 +32,6 @@ Apply the patches in order to the base revision in [provenance.json](provenance.
 
 ## Infrastructure and data boundaries
 
-Execution uses a local Python environment, a separate upstream checkout, downloaded AppWorld data, and external model API access. All three model roles use GPT-5-mini in this run. No dedicated GPU, hosted server, or CI deployment is part of this delivery. Although a server-side evaluation route is patched, the archived dry-run does not demonstrate a deployed server.
+Execution uses a local Python environment, a separate upstream checkout, downloaded AppWorld data, and external model API access. All three model roles used GPT-5-mini in the historical smoke test; future runs configure their models independently. No dedicated GPU, hosted server, or CI deployment is part of this delivery. Although a server-side evaluation route is patched, the archived dry-run does not demonstrate a deployed server.
 
 Raw transcripts may contain simulated account credentials and other full payloads. Shared logs retain only approved metadata. Secrets, raw databases, downloaded upstream data, and virtual environments stay outside the Capstone delivery directory.

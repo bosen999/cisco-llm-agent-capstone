@@ -1,49 +1,41 @@
 # ACE-AppWorld Capstone Project
 
-This directory is the independent ACE-AppWorld workstream within the Cisco Capstone repository. It contains project documentation, reproducible configuration, local compatibility patches, and experiment evidence. It is separate from the earlier experiments in `ace_experiment_results/`.
+This workstream provides the setup guidance, local compatibility fixes, experiment configuration guidance, and results for the team's ACE-AppWorld experiments. It is independent of the earlier work in `ace_experiment_results/`.
 
-The project explores how an agent can improve its reusable playbook while solving tasks in AppWorld's simulated applications. The current milestone is a three-task GPT-5-mini adaptation dry-run. All three task reports contain two passed checks and zero failed checks. This validates a small training workflow; it is not a held-out benchmark or evidence of general performance.
+## Start a new experiment
 
-## Start here
+1. Follow [Environment setup](ENVIRONMENT_SETUP.md) to prepare the pinned source baseline, apply the two verified fixes, and install and check dependencies.
+2. Follow [Experiment configuration](EXPERIMENT_CONFIGURATION.md) to choose adaptation or fixed-playbook evaluation, a model, task IDs, a playbook, and spending limits.
+3. Run in a separate execution checkout. Save the selected task IDs, configuration, code revision, environment record, and reviewed outputs under a new `results/<experiment-name>/` directory.
 
-- [Environment setup and reproduction](ENVIRONMENT_SETUP.md)
-- [Architecture and infrastructure](ARCHITECTURE.md)
-- [Dry-run results and limitations](results/gpt5mini_dryrun_3tasks/README.md)
-- [Security review and sharing policy](SECURITY_REVIEW.md)
+The historical three-task dry-run only checked that the pipeline could run. Reproducing it is optional and is not a prerequisite for new experiments. See its [results and optional reproduction instructions](results/gpt5mini_dryrun_3tasks/README.md).
 
-## Repository layout
+## Layout
 
 ```text
 ace-appworld/
   README.md
   ENVIRONMENT_SETUP.md
+  EXPERIMENT_CONFIGURATION.md
   ARCHITECTURE.md
   SECURITY_REVIEW.md
-  UPSTREAM_LICENSE
-  environment.json
-  provenance.json
-  manifest.sha256
-  configs/                     # Experiment configuration and its base config
-  patches/                     # Two local fixes against the pinned upstream
-  playbooks/                   # Initial playbook used as an input
+  configs/                  # Archived examples; choose/configure each new run
+  patches/                  # Verified fixes against the pinned source baseline
+  playbooks/                # Initial guidance; select inputs for each experiment
   results/
-    gpt5mini_dryrun_3tasks/
-      README.md
-      summary.json
-      final_playbook.txt       # Learned output, not the initial input
-      logs/                    # Sanitized metadata only
-      tasks/                   # Evaluation reports and version records
+    gpt5mini_dryrun_3tasks/  # Historical pipeline check, including environment snapshot
+  provenance.json
+  UPSTREAM_LICENSE
+  manifest.sha256
 ```
 
-This is a reproducibility and evidence package, not a full vendored copy of the upstream application. Execution code, prompts, and benchmark data are obtained in a separate checkout using the setup instructions. No virtual environment, API key, raw task database, or full execution transcript is included here.
+This directory does not vendor the full upstream application. A separate execution checkout holds the executable code, downloaded data, virtual environment, and raw outputs. The setup steps do not force a three-task dataset or a particular experiment mode.
 
 ## Supporting records
 
-| File | Purpose |
-| --- | --- |
-| `UPSTREAM_LICENSE` | Preserves the upstream license accompanying reused upstream material. |
-| `environment.json` | Records the observed Python and installed package versions; it is an environment snapshot, not an installer or portable lockfile. |
-| `provenance.json` | Identifies the upstream repository, base revision, and two local fix commits used for this milestone. |
-| `manifest.sha256` | Records hashes of all project files except itself, using paths relative to this directory, to detect changed or incomplete files. It is not a signature or a malware scan. |
+- `provenance.json` identifies the source baseline and two local fix commits. Record a new revision with each experiment if you change that baseline.
+- `UPSTREAM_LICENSE` preserves the license supplied with reused upstream materials.
+- `manifest.sha256` supports file-integrity checks; it does not configure the environment.
+- `results/gpt5mini_dryrun_3tasks/environment.snapshot.json` records installed versions observed when the historical delivery was prepared. It is not read by pip, does not pin dependencies, and is not a certified conflict-free environment. See the dependency discussion in the setup guide.
 
-New experiments should receive their own directory under `results/`. Keep reusable documentation and inputs at project level, and retain run-specific outputs with the corresponding experiment. The current environment and provenance records describe the delivered dry-run baseline; preserve a per-run snapshot when future experiments use a different baseline.
+See [Architecture](ARCHITECTURE.md) for component responsibilities and [Security review](SECURITY_REVIEW.md) for sharing rules.

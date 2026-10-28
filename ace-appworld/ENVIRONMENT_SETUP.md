@@ -1,62 +1,89 @@
-# Environment Setup and Reproduction
+# Environment Setup for New Experiments
 
-## Execution environment
+This guide prepares a local machine to run the team's ACE-AppWorld experiments. Dataset selection, task count, model settings, and experiment mode are configured separately in [Experiment configuration](EXPERIMENT_CONFIGURATION.md). The archived dry-run is not the default experiment.
 
-Use a separate checkout of the pinned ACE-AppWorld upstream repository. This Capstone directory contains the inputs and evidence, while that checkout contains the executable application, downloaded data, and local outputs. The upstream README specifies Python 3.11, Git LFS, and a source installation. The recorded local environment uses Python 3.11.15; see [environment.json](environment.json) for installed package versions. No GPU is required for this API-based workflow.
+## Prerequisites and directory roles
 
-These commands follow the pinned upstream installation instructions. The packaging work verified patch application and configuration parsing, but did not perform a fresh installation or rerun paid API calls. Package installation is not locked by these commands: compare the resulting environment against the snapshot when reproducing the run.
+Install Git, Git LFS, and Python 3.11 first. `git lfs install` configures an already installed Git LFS tool; `python3.11 -m venv` requires Python 3.11 to exist. These commands target a macOS/Linux-style shell. Obtain the Capstone branch containing this directory before starting.
 
-## Prepare a fresh checkout
+Use two separate directories:
 
-Run the following steps in order and stop if a command fails. Set `PROJECT` to the absolute path of this directory in your Capstone checkout.
+- Capstone `ace-appworld/`: shared instructions, patches, configurations, and reviewed results.
+- A fresh `ace-appworld-work/` checkout: executable upstream source, local virtual environment, data, and raw outputs.
+
+Replace the placeholder below with the absolute path to the Capstone project directory. Run commands in order and stop on failure. Choose a new checkout location to avoid overwriting existing work.
+
+## Pin the source and apply verified fixes
 
 ```bash
-PROJECT=/absolute/path/to/cisco-llm-agent-capstone/ace-appworld
+PROJECT="/absolute/path/to/cisco-llm-agent-capstone/ace-appworld"
 git lfs install
-git clone https://github.com/ace-agent/ace-appworld.git ace-appworld-repro
-cd ace-appworld-repro
-git checkout -b reproduce/ace-dryrun 928e86877d34cd10eaba159606386f93a1765090
+git clone https://github.com/ace-agent/ace-appworld.git ace-appworld-work
+cd ace-appworld-work
+git checkout -b capstone/experiments 928e86877d34cd10eaba159606386f93a1765090
 
 git apply --check "$PROJECT/patches/01-evaluation-return.patch"
 git apply "$PROJECT/patches/01-evaluation-return.patch"
 git apply --check "$PROJECT/patches/02-sequential-batch-size.patch"
 git apply "$PROJECT/patches/02-sequential-batch-size.patch"
+```
 
-cp "$PROJECT/configs/ACE_offline_no_GT_adaptation.jsonnet" experiments/configs/
-cp "$PROJECT/configs/ACE_dryrun_gpt5mini_3tasks.jsonnet" experiments/configs/
-cp "$PROJECT/playbooks/appworld_initial_playbook.txt" experiments/playbooks/
+The pinned revision is the source baseline on which the local fixes were verified. Pinning source code does not pin Python dependencies. When upgrading upstream, check whether the fixes are already present before applying them again.
 
+| Observed compatibility issue | Verified correction |
+| --- | --- |
+| Evaluation callers treated the evaluator's tuple return as a single tracker. | Patch 01 unpacks the return and uses the tracker in local and server evaluation routes. |
+| The sequential `solve_tasks` method does not accept `batch_size`, but the runner passed it anyway. | Patch 02 passes that argument only for parallel adaptation. |
+
+These patches preserve concrete fixes from the local setup experience; they are not specific to the three task IDs in the historical run.
+
+## Install Python packages
+
+```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
-pip install -e .
-pip install -e 'experiments[simplified]'
+python -m pip install -e .
+python -m pip install -e 'experiments[simplified]'
+python -m pip check
+```
+
+These are the same two source installations as `pip install -e .` and `pip install -e 'experiments[simplified]'`. Using `python -m pip` explicitly ties the installer to the active Python interpreter. The first installs the main project and its declared dependencies. The second installs the experiment package and its `simplified` extra dependencies. Editable mode uses the local source, including the patches.
+
+If `python -m pip` reports that pip is missing, verify the active interpreter and provision pip in that environment before continuing. Do not silently use a global pip targeting another Python. Some externally managed environments do not include pip; the existing local execution environment was one such case when checked.
+
+### What the version snapshot does and does not do
+
+The historical [environment snapshot](results/gpt5mini_dryrun_3tasks/environment.snapshot.json) is a record for comparison and diagnosis. Neither installation command reads it. Actual dependency requirements come from the source package metadata, including `pyproject.toml` and `experiments/setup.py`. Since many requirements allow a range of versions, a fresh install can select different versions.
+
+The snapshot is not a lockfile or an installation recipe. Do not blindly install every recorded version or describe it as a fully compatible environment. A read-only check of the local installed package metadata on October 27, 2026 found this declared mismatch:
+
+- `huggingface_hub` 1.33.0 requires `click>=8.4.2,<9.0.0`, while the installed `click` is 8.1.8.
+
+This establishes a dependency mismatch, not the cause of a particular runtime failure. The historical task reports passed despite this environment; that does not validate every dependency or command. The exact earlier conflict-resolution commands have not been recovered, so this guide does not invent a recommended downgrade or upgrade.
+
+For a new environment, run `python -m pip check` after installation and after dependency adjustments. Resolve reported conflicts against the requirements of all affected packages, then verify the CLI and the intended experiment path. Record any validated version constraints and the reason for them. If a shared constraints file is introduced later, explicitly pass it to both installation commands with `-c`; merely storing a JSON snapshot cannot enforce versions.
+
+## Prepare AppWorld code and data
+
+After dependency issues are resolved:
+
+```bash
 appworld install --repo
 appworld download data
 export APPWORLD_PROJECT_PATH="$PWD"
 ```
 
-Provide `OPENAI_API_KEY` through your local secret-management method. Do not put the actual key in this repository or shell history. Keep downloaded data, `.env` files, and the virtual environment in the execution checkout and outside the shared package.
+`appworld install --repo` unpacks bundled application, test, and generation source into this checkout. Run it from the repository root. `appworld download data` downloads the task data; selecting a subset later does not require downloading a different package. In this version, the download command removes an existing target `data/` directory before replacing it, so use a fresh checkout or preserve any existing changes first.
 
-## Run the three-task adaptation
+Provide the model provider's API key through a local mechanism the program actually reads. Keep secrets, raw databases, downloaded data, and virtual environments out of the shared Capstone directory. Setting up this environment does not run a paid model experiment.
 
-Review API spending before running. The configuration uses GPT-5-mini for generator, reflector, and curator; one epoch; batch size one; a 12-step limit; and nominal cost parameters of 0.25 per task and 1.0 overall. These are program parameters, not provider-side spending guarantees. The run uses no ground-truth solution code, but still performs task evaluation.
-
-```bash
-mkdir -p experiments/dryrun_logs
-set -o pipefail
-appworld run ACE_dryrun_gpt5mini_3tasks 2>&1 | tee experiments/dryrun_logs/ace_gpt5mini_3tasks_terminal.log
-```
-
-The generated playbook is written to `experiments/playbooks/ace_gpt5mini_dryrun_3tasks.txt` in the execution checkout. Task outputs are under `experiments/outputs/ACE_dryrun_gpt5mini_3tasks/`. Do not substitute the archived final playbook for the initial playbook when reproducing this adaptation run.
-
-New raw logs need a new sanitization and security review before sharing. Model outputs may differ across reruns. Do not present these three training tasks as a `test_normal` or `test_challenge` benchmark.
-
-## Verify the archived package
-
-From this Capstone project's `ace-appworld/` directory, run:
+## Check readiness and configure a run
 
 ```bash
-shasum -a 256 -c manifest.sha256
+python -m pip check
+appworld --help
 ```
 
-Checksums detect differences relative to the manifest; they do not independently establish authenticity.
+These checks verify dependency metadata and CLI startup, not end-to-end experiment correctness. Continue to [Experiment configuration](EXPERIMENT_CONFIGURATION.md) to select the task set and run mode. An optional small smoke test can be useful after environment changes; repeating the archived three-task run is not required.
+
+For later terminal sessions, enter the execution checkout, activate `.venv`, and set `APPWORLD_PROJECT_PATH` again. Set `PROJECT` again when you need to copy shared files.

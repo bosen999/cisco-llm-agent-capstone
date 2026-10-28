@@ -17,6 +17,21 @@ The cost sources differ and are preserved separately in [summary.json](summary.j
 - `final_playbook.txt`: the playbook produced by adaptation; this is an output, not the initial input.
 - `summary.json`: machine-readable counts and both cost sources.
 
-## Reproduction
+## Optional reproduction of this historical smoke test
 
-Follow the project-level [setup instructions](../../ENVIRONMENT_SETUP.md). The [configuration](../../configs/ACE_dryrun_gpt5mini_3tasks.jsonnet), [initial playbook](../../playbooks/appworld_initial_playbook.txt), [environment snapshot](../../environment.json), and [provenance](../../provenance.json) define this baseline. These archived files were reorganized without rerunning the experiment.
+Reproduction is optional. For a new experiment, use the project-level [configuration guide](../../EXPERIMENT_CONFIGURATION.md).
+
+After completing the general [environment setup](../../ENVIRONMENT_SETUP.md), run these commands from the execution checkout. Set `PROJECT` to the absolute path of the Capstone `ace-appworld/` directory first:
+
+```bash
+cp "$PROJECT/configs/ACE_offline_no_GT_adaptation.jsonnet" experiments/configs/
+cp "$PROJECT/configs/ACE_dryrun_gpt5mini_3tasks.jsonnet" experiments/configs/
+cp "$PROJECT/playbooks/appworld_initial_playbook.txt" experiments/playbooks/
+mkdir -p experiments/dryrun_logs
+set -o pipefail
+appworld run ACE_dryrun_gpt5mini_3tasks 2>&1 | tee experiments/dryrun_logs/ace_gpt5mini_3tasks_terminal.log
+```
+
+The last command incurs model API costs. This config uses three training task IDs, one epoch, batch size one, a 12-step limit, and nominal limits of 0.25 per task and 1.0 overall. The generated playbook is written to `experiments/playbooks/ace_gpt5mini_dryrun_3tasks.txt`; task outputs go to `experiments/outputs/ACE_dryrun_gpt5mini_3tasks/`. Use the initial playbook, not the archived final output, as the starting input.
+
+The [environment snapshot](environment.snapshot.json) records observed installed versions, not a conflict-free lockfile. See [dependency notes](../../ENVIRONMENT_SETUP.md) for the identified mismatch. The [provenance record](../../provenance.json) identifies the source baseline and fixes. These results were archived without rerunning the experiment.
