@@ -1,21 +1,13 @@
 # Security Review and Sharing Policy
 
-Review date: October 27, 2026. Scope: the ACE-AppWorld delivery files, not the entire repository or its history.
+Scope: the current ACE-AppWorld delivery, not unrelated repository files or Git history.
 
-## Checks performed
+- The current results come from `ACE_dryrun_gpt5mini_3tasks_venv1`. Three reports each show two passed tests and zero failed tests. The isolated environment's 120 packages passed `uv pip check`.
+- The exported config was resolved and compared with the executed config; the results are identical. Two verified source patches are retained unchanged.
+- LLM exports retain only sequence, fixed model/provider, numeric token usage, and cost. All prompts, responses, credentials, and request identifiers are omitted. Terminal exports retain only exact task-completion counters and source size/line count.
+- The final playbook, configuration, reports, version constraints, and documentation are scanned for available local secret values and common credential patterns before staging. No secrets are printed or saved as part of this check.
+- Environment metadata contains package names/versions and platform information, not environment variables or private package-index URLs.
+- No `.env`, virtual environment, downloaded upstream dataset, task database, or raw transcript is included. Raw local experiment files are preserved outside this delivery.
+- The manifest and staged content are checked before push. The existing tracked `.DS_Store` modification is excluded.
 
-- Exact matching against the locally available API key found no matches; the key was not printed or saved in the package.
-- Pattern checks for common provider, GitHub and AWS keys, JWTs, private keys, credential-bearing URLs, and long credential assignments found no matches.
-- LLM exports use an allowlist: call sequence, fixed model/provider, numeric token usage, and cost. Prompts, responses, credentials, and request identifiers are omitted.
-- The terminal export records source size and line count and allows only complete numeric test-count lines. No lines matched, so its event list is empty; it is not an execution transcript.
-- Playbooks, configuration, patches, and evaluation reports were reviewed. Password/token references in playbooks are field names or placeholders, not actual credentials.
-- No `.env`, virtual environment, upstream dataset, task database, or raw transcript is included.
-- Configuration parsing and model/task selections were checked. Both patches apply sequentially to the pinned base; patched Python files passed syntax checks. No paid experiment was rerun.
-
-The directory reorganization preserves configuration, patch, playbook, and result bytes; documentation and the checksum manifest are updated for the new layout. Before the update is pushed, the staged file list, file contents, hashes, and whitespace are checked again.
-
-## Future deliveries
-
-Use explicit paths when staging changes, then review the staged diff before pushing a feature branch. Never stage unrelated local changes such as the existing tracked `.DS_Store` modification. Ignore rules do not untrack files already in Git.
-
-Re-sanitize new logs before adding them to `results/`. Pattern matching cannot guarantee detection of every unknown secret, and the checksum manifest is an integrity aid, not a security scanner.
+The new run replaces the previous delivery at the same result location; Git history preserves the prior version. This packaging update does not rerun model calls or modify either local environment. New raw logs must be sanitized before sharing. Pattern scans cannot detect every possible unknown secret; the manifest is an integrity aid, not a security scanner.

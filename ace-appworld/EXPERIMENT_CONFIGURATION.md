@@ -10,7 +10,7 @@ Complete [Environment setup](ENVIRONMENT_SETUP.md) first. The following choices 
 | Measure performance with a fixed playbook | `run_type: "ace-evaluation"`; select the evaluation set and a fixed playbook input. |
 | Study learning during test-time interaction | Use an explicitly documented adaptation protocol; do not label it fixed-playbook evaluation. |
 
-The historical dry-run config is adaptation. Replacing its task IDs with test IDs would still update the playbook. For fixed-playbook evaluation, start with the pinned upstream `experiments/configs/ACE_offline_no_GT_evaluation.jsonnet` instead. Its model, playbook path, and spending defaults must be reviewed and changed for the new experiment.
+The validated dry-run config is adaptation. Replacing its task IDs with test IDs would still update the playbook. For fixed-playbook evaluation, start with the pinned upstream `experiments/configs/ACE_offline_no_GT_evaluation.jsonnet` instead. Its model, playbook path, and spending defaults must be reviewed and changed for the new experiment.
 
 ## Example: select the first 24 test-normal tasks
 
@@ -25,8 +25,7 @@ from appworld.task import load_task_ids
 task_ids = load_task_ids("test_normal")[:24]
 assert len(task_ids) == 24
 path = Path("experiments/configs/test_normal_first24.task_ids.json")
-path.write_text(json.dumps(task_ids, indent=2) + "
-")
+path.write_text(json.dumps(task_ids, indent=2) + "\n")
 print(f"Saved {len(task_ids)} task IDs to {path}")
 PYCODE
 ```
@@ -53,7 +52,7 @@ The pinned runner gives explicit `task_ids` priority over dataset-based selectio
 - **Mode:** choose the correct `run_type` and matching agent type, using the corresponding upstream configuration as a starting point.
 - **Models:** choose provider and model deliberately. Evaluation uses the generator; adaptation also involves reflection and curation. Model-specific arguments must be compatible with the selected model.
 - **Playbook:** evaluation requires an existing `trained_playbook_file_path`. Record whether it is an initial baseline or a playbook trained on other tasks. Do not assume the three-task dry-run output is the intended evaluation input. Adaptation needs a selected initial input and a distinct output path.
-- **Limits:** review `max_steps`, `max_cost_per_task`, `max_cost_overall`, retry settings, and concurrency. Do not assume a three-task budget is appropriate for 24 tasks. Program limits are not provider-side spending guarantees.
+- **Limits:** review `max_steps`, `max_cost_per_task`, `max_cost_overall`, retry settings, and concurrency. Do not assume a three-task budget is appropriate for 24 tasks. The current sequential adaptation counter checks only cumulative generator costs; it does not enforce the per-task setting or include reflector/curator costs. These are not hard provider-side spending caps.
 - **Output identity:** use a new experiment/config name and avoid overwriting earlier runs.
 
 After editing and validating the configuration, the corresponding command is:

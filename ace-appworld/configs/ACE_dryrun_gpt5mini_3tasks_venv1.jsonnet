@@ -31,7 +31,7 @@ local mini = {
             log_lm_calls: true,
             trained_playbook_file_path:
                 std.extVar("APPWORLD_PROJECT_PATH") +
-                "/experiments/playbooks/ace_gpt5mini_dryrun_3tasks.txt",
+                "/experiments/playbooks/ace_gpt5mini_dryrun_3tasks_venv1.txt",
         },
     },
 }
