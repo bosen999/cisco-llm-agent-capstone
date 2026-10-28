@@ -5,8 +5,7 @@ subtitle: "Zimo Jiang · Oct 27, 2026"
 
 ## Result
 
-This is an early feasibility check for Part 3, done during the dry-run week so that we can swap models in time if needed. The full transfer ladder still runs Nov 16–29 as planned.
-
+This is an early feasibility check for Part 3, done during the dry-run week so that we can swap models in time if needed. 
 The open-source model **Qwen3-30B-A3B-Instruct-2507** reaches **45.8% TGC and 25.0% SGC** on 24 AppWorld test-normal tasks with **no playbook**. That is well above floor, so this model is usable for the Part 3 transfer ladder.
 
 | Run | Tasks | TGC | SGC | Wall-clock | API cost |
