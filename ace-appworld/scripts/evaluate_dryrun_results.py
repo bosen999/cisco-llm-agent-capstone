@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 TASK_IDS = ["82e2fac_1", "82e2fac_2", "82e2fac_3"]
-EXPERIMENTS = ["ACE_dryrun_gpt5mini_3tasks", "ACE_dryrun_gpt5mini_3tasks_venv1"]
+EXPERIMENTS = ["ACE_dryrun_gpt5mini_3tasks_venv1"]
 
 
 def main():
