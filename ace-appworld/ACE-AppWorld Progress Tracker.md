@@ -54,9 +54,10 @@ This week’s focus is the dry run and logging check. The three-task dry run pas
 
 ### Logging check
 
-- Saved the task evaluation results, model-call records, and final playbook. The shared model-call logs include token usage and estimated costs, but omit full prompts and responses.
-- **Helpful/harmful counts:** We have not yet confirmed whether the original logs record how often each playbook entry was judged helpful or harmful. These counts would help us understand which advice was useful and which advice caused problems. If they are not recorded, we should add them.
-- **Intermediate playbook snapshots:** The shared results include the final playbook. Saving a copy after each update would let us see how it changed during the run, rather than only seeing the end result. We still need to check whether the original outputs already contain these snapshots.
+- Checked the original experiment logs and code. The run saved evaluation results, model-call records, reflection outputs, and the final playbook.
+- **Helpful/harmful counts:** The logs contain helpful labels for individual playbook entries, but the code does not accumulate and save these counts. The label field names also vary between responses. We identified consistent tag recording and automatic counts as possible improvements to discuss with the client/advisor.
+- **Intermediate playbook snapshots:** The code keeps a separate snapshot every 30 tasks. For smaller experiments, saving the initial playbook and a copy after each task would make changes easier to track. We will discuss this option with the client/advisor.
+- The logging check is complete for this week. These findings are discussion items; no logging changes have been implemented yet.
 
 ### Next steps
 
