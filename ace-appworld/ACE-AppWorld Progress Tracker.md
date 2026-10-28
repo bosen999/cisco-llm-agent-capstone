@@ -21,6 +21,7 @@ Status options: Planned / In progress / Completed / Blocked.
 ### Current progress
 
 - ACE-AppWorld: The three-task dry run passed. Logging checks are ongoing.
+- Batch pipeline check (Yuwei): batch_size > 1 runs end to end after a third patch; results in `results/batch_runs/`.
 - The status above does not yet confirm completion across all team members.
 
 ### Milestones
@@ -58,6 +59,16 @@ This week’s focus is the dry run and logging check. The three-task dry run pas
 - **Helpful/harmful counts:** The logs contain helpful labels for individual playbook entries, but the code does not accumulate and save these counts. The label field names also vary between responses. We identified consistent tag recording and automatic counts as possible improvements to discuss with the client/advisor.
 - **Intermediate playbook snapshots:** The code keeps a separate snapshot every 30 tasks. For smaller experiments, saving the initial playbook and a copy after each task would make changes easier to track. We will discuss this option with the client/advisor.
 - The logging check is complete for this week. These findings are discussion items; no logging changes have been implemented yet.
+
+### Batch pipeline check (Yuwei)
+
+- Followed the setup instructions on a second machine; the environment installed without changes except one workaround: `uv` fails when the constraints path contains a space, so copy `constraints.txt` into the execution checkout first.
+- Reproduced the three-task dry run with the identical config (bs=1): 3/3 tasks passed, each 2/2 tests, about $0.13. The two environments match.
+- Found a second bug that only affects batch_size > 1. The parallel adaptation code passes a logging-only argument (`extra_log_fields`) to the OpenAI client, which rejects it. The reflector and curator calls fail, the code prints a warning and continues, and the playbook is never updated, so the run looks normal. Patch 02 does not cover this; it only fixes how `batch_size` is passed in `run.py`. Fixed in `patches/03-extra-log-fields.patch` (apply after 01 and 02).
+- With patch 03, reran the three dry-run tasks with batch_size 2, 3 and 4 (otherwise identical config): all 3/3, curator updates applied every batch.
+- 12-task pilot (4 training scenarios, max_steps 40): bs=1 passed 6/12 in 34 min ($0.71); bs=4 passed 7/12 in 17 min ($0.75). Batch is about 2x faster at the same cost and adds fewer playbook bullets (38 vs. 50). The accuracy difference is within noise at this size.
+- Measured cost: about $0.06 per task for adaptation (all three roles) and about $0.03 per task for generator only. Network drops with `max_retries: 1` end the task with an error; longer runs should use `max_retries: 3`.
+- Details, configs and per-task reports: `results/batch_runs/README.md`.
 
 ### Next steps
 
