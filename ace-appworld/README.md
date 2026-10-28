@@ -34,6 +34,8 @@ This directory does not vendor the full upstream application. A separate executi
 
 ## Supporting records
 
+- [Dry-run scoring](EVALUATION.md) explains the per-task reports, TGC/SGC, and how to score saved outputs without rerunning the agent. It distinguishes the original experiment from the current `_venv1` baseline and includes a reusable scoring script.
+
 - `provenance.json` identifies the source baseline and two local fix commits. Record a new revision with each experiment if you change that baseline.
 - `UPSTREAM_LICENSE` preserves the license supplied with reused upstream materials.
 - `manifest.sha256` supports file-integrity checks; it does not configure the environment.

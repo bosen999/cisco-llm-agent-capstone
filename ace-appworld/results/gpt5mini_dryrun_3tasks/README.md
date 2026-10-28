@@ -17,6 +17,7 @@ The 13 LLM records total approximately $0.09940225 in logged estimates, not a pr
 - `final_playbook.txt`: the new run's learned output; do not use it as the initial input to reproduce this run.
 - `environment.snapshot.json`: all 120 installed package versions; dependency compatibility check passed.
 - `summary.json`: machine-readable results and cost-source distinctions.
+- `evaluation_summary.json`: post-run scoring of this exact `_venv1` experiment's saved outputs, regenerated on 2026-10-28; TGC 100.0%, SGC 100.0%, three training tasks in one scenario. See the [scoring procedure](../../EVALUATION.md). This is not held-out fixed-playbook evaluation.
 
 This directory represents only the current validated baseline. Superseded delivery contents remain available in Git history.
 
