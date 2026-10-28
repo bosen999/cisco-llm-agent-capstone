@@ -1,0 +1,6 @@
+    type     | task_goal_completion | scenario_goal_completion
+-------------+----------------------+-------------------------
+ aggregate   |         45.8         |           25.0          
+difficulty_1 |         44.4         |           33.3          
+difficulty_2 |         50.0         |           25.0          
+difficulty_3 |         33.3         |           0.0           
