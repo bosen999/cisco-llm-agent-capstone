@@ -14,7 +14,8 @@ The open-source model `qwen/qwen3-30b-a3b-instruct-2507` reaches **TGC 45.8 / SG
 | `small_noplaybook_eval.jsonnet` | Experiment config (goes in `experiments/configs/`) |
 | `test_24_task_ids.txt` | The 24 task IDs (goes in `data/datasets/test_24.txt`) |
 | `test_24_scores.txt`, `test_24.json` | AppWorld evaluation report (text and JSON) |
-| `per_task_results.md` | Pass/fail and tests passed for each of the 24 tasks |
+| `per_task_results.md` | Pass/fail per task, Qwen vs GPT-5 mini |
+| `gpt5mini_noplaybook_eval.jsonnet`, `gpt5mini_test_24_scores.txt`, `gpt5mini_test_24.json` | GPT-5 mini no-playbook config and scores on the same 24 tasks (TGC 66.7, SGC 37.5) |
 | `run_py_fixed.py` | `experiments/code/ace/run.py` with the bug fix applied |
 | `task_logs.zip` | Per task: full model calls (`lm_calls.jsonl`), agent trajectory (`environment_io.md`), API calls, and evaluation report |
 

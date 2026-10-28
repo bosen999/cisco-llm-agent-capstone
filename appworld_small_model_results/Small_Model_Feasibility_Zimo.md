@@ -18,6 +18,15 @@ The open-source model **Qwen3-30B-A3B-Instruct-2507** reaches **45.8% TGC and 25
 
 Cost covers both the 3-task smoke test and the 24-task run (408 requests, 4.62M tokens, 70% provider cache hit, ≈ $0.10 per 1M tokens). TGC 45.8 = 11 of 24 tasks; SGC 25.0 = 2 of 8 scenarios.
 
+## Gap to GPT-5 mini (same 24 tasks, no playbook)
+
+| Model | TGC | SGC | Wall-clock | API cost |
+|---|---|---|---|---|
+| GPT-5 mini (`openai/gpt-5-mini`, default temperature) | **66.7** (16/24) | **37.5** (3/8) | 24.8 min | ≈ $0.48 |
+| Qwen3-30B-A3B-Instruct-2507 (temperature 0) | **45.8** (11/24) | **25.0** (2/8) | 22.3 min | ≈ $0.45 |
+
+Costs include each model's 3-task smoke test. GPT-5 mini is about **21 TGC points** ahead. Per task: both solve 6, only GPT-5 mini solves 10, only Qwen solves 5, neither solves 3. A 21-point gap leaves room for the playbook ladder to close part of it, so Qwen3-30B-A3B is suitable for Part 3. With one seed each and GPT-5 mini at its default temperature, the per-task results are noisy; more seeds will tighten this.
+
 ## Setup
 
 | Item | Value |
@@ -42,4 +51,5 @@ Cost covers both the 3-task smoke test and the 24-task run (408 requests, 4.62M 
 
 - Only 24 tasks and 1 seed; one task changes TGC by about 4 points.
 - The task list is the first 24 of test-normal. If the team fixes a different 24-task list, this run must be repeated on it.
-- 45.8% is high for a "small" model. That leaves room for a playbook to help or hurt, but the gap to GPT-5 mini may be small; the anchor GPT-5 mini eval on the same 24 tasks is needed to know.
+- GPT-5 mini only accepts its default temperature, so its run is not deterministic, unlike the Qwen run at temperature 0.
+- The GPT-5 mini run uses an empty playbook. Part 1 row 0 uses the starter playbook, so it is a separate run.
