@@ -20,7 +20,7 @@ Status options: Planned / In progress / Completed / Blocked.
 
 ### Current progress
 
-- ACE-AppWorld setup (Ginger): The three-task dry run passed. Logging checks are ongoing.
+- ACE-AppWorld setup (Ginger): The three-task adaptation dry run passed. Logging checks are recorded.
 - Batch pipeline check (Yuwei): batch_size > 1 runs end to end after a third patch; results in `results/batch_runs/`.
 - The status above does not yet confirm completion across all team members.
 
