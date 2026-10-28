@@ -51,6 +51,22 @@ These are the same two source installations as `pip install -e .` and `pip insta
 
 If `python -m pip` reports that pip is missing, verify the active interpreter and provision pip in that environment before continuing. Do not silently use a global pip targeting another Python. Some externally managed environments do not include pip; the existing local execution environment was one such case when checked.
 
+### Local setup experience: Click and Typer
+
+During the original setup, the AppWorld CLI failed around the `appworld install --repo` step. The setup conversation records that, after adjusting the Click/Typer versions, the user could open the CLI and download data successfully. This is a concrete compatibility workaround from the local setup, not a change to the ACE research method.
+
+The delivered environment snapshot records `click==8.1.8` and `typer==0.12.5`. On October 27, 2026, `appworld --help` was checked again in that local environment and exited successfully. The exact earlier traceback and installation command are not visible in the shared page, which shows the relevant screenshots only as attachment placeholders; the version numbers here are independently taken from the local environment record.
+
+For troubleshooting the same CLI path, the following is an equivalent pip command to request those recorded versions, not a recovered verbatim history command or a guarantee that the complete dependency set is compatible:
+
+```bash
+python -m pip install 'click==8.1.8' 'typer==0.12.5'
+python -m pip check
+appworld --help
+```
+
+Use this as a targeted compatibility reference when diagnosing a CLI failure, not as a blanket downgrade instruction. In particular, the recorded `huggingface_hub` version requires a newer Click, as detailed below. A fresh environment must reconcile both requirements before being described as conflict-free. Do not upgrade Click automatically to satisfy that package without rechecking the older AppWorld/Typer CLI path. No packages were changed and no data was downloaded during this documentation check.
+
 ### What the version snapshot does and does not do
 
 The historical [environment snapshot](results/gpt5mini_dryrun_3tasks/environment.snapshot.json) is a record for comparison and diagnosis. Neither installation command reads it. Actual dependency requirements come from the source package metadata, including `pyproject.toml` and `experiments/setup.py`. Since many requirements allow a range of versions, a fresh install can select different versions.
@@ -59,7 +75,7 @@ The snapshot is not a lockfile or an installation recipe. Do not blindly install
 
 - `huggingface_hub` 1.33.0 requires `click>=8.4.2,<9.0.0`, while the installed `click` is 8.1.8.
 
-This establishes a dependency mismatch, not the cause of a particular runtime failure. The historical task reports passed despite this environment; that does not validate every dependency or command. The exact earlier conflict-resolution commands have not been recovered, so this guide does not invent a recommended downgrade or upgrade.
+This establishes a dependency mismatch, not the cause of a particular runtime failure. The historical task reports passed despite this environment; that does not validate every dependency or command. The successful CLI workaround and its evidence limits are recorded above; the separate Hugging Face/Click mismatch remains unresolved.
 
 For a new environment, run `python -m pip check` after installation and after dependency adjustments. Resolve reported conflicts against the requirements of all affected packages, then verify the CLI and the intended experiment path. Record any validated version constraints and the reason for them. If a shared constraints file is introduced later, explicitly pass it to both installation commands with `-c`; merely storing a JSON snapshot cannot enforce versions.
 
