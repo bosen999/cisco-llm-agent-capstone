@@ -1,0 +1,26 @@
+diff --git a/experiments/code/ace/lite_llm_generator.py b/experiments/code/ace/lite_llm_generator.py
+index b758163..0df8ab3 100644
+--- a/experiments/code/ace/lite_llm_generator.py
++++ b/experiments/code/ace/lite_llm_generator.py
+@@ -309,6 +309,9 @@ class LiteLLMGenerator:
+             )
+             return {"content": "", "tool_calls": [], "cost": 0}
+ 
++        # Capstone fix: batch (parallel) path passes extra_log_fields for logging only;
++        # it must not be forwarded to the API client (TypeError -> curator/reflector skipped).
++        extra_log_fields = kwargs.pop("extra_log_fields", None)
+         success = False
+         for _ in range(self.max_retries):
+             try:
+@@ -320,7 +323,10 @@ class LiteLLMGenerator:
+                 }
+                 response = self.chat_completion(**arguments)
+                 response["cost"] = self.completion_cost(completion_response=response)
+-                self.may_log_call(arguments, response)
++                self.may_log_call(
++                    {**arguments, "extra_log_fields": extra_log_fields} if extra_log_fields else arguments,
++                    response,
++                )
+                 success = True
+                 break
+             except RETRY_ERROR as exception:

@@ -1,0 +1,722 @@
+[
+ {
+  "source": "phase2_batch_curation",
+  "role": "reflector",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 13754,
+  "completion_tokens": 4277,
+  "cost": 0.0099765
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "reflector",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 13859,
+  "completion_tokens": 5656,
+  "cost": 0.01437355
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "reflector",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 14226,
+  "completion_tokens": 4433,
+  "cost": 0.0120193
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "reflector",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 17686,
+  "completion_tokens": 4989,
+  "cost": 0.0139963
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "reflector",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 14226,
+  "completion_tokens": 3630,
+  "cost": 0.0076485
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "reflector",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 13859,
+  "completion_tokens": 5200,
+  "cost": 0.01078315
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "reflector",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 17686,
+  "completion_tokens": 6718,
+  "cost": 0.0139119
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "reflector",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 13754,
+  "completion_tokens": 5055,
+  "cost": 0.0104669
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "curator",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 63057,
+  "completion_tokens": 3538,
+  "cost": 0.02284025
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "curator",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 62833,
+  "completion_tokens": 3161,
+  "cost": 0.02203025
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "reflector",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 15280,
+  "completion_tokens": 3902,
+  "cost": 0.011624
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "reflector",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 16943,
+  "completion_tokens": 7071,
+  "cost": 0.01705295
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "reflector",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 20822,
+  "completion_tokens": 4384,
+  "cost": 0.0126487
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "reflector",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 15280,
+  "completion_tokens": 4032,
+  "cost": 0.0084568
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "reflector",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 16442,
+  "completion_tokens": 6653,
+  "cost": 0.0160917
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "reflector",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 16943,
+  "completion_tokens": 5058,
+  "cost": 0.01055015
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "reflector",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 16442,
+  "completion_tokens": 6865,
+  "cost": 0.0141541
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "curator",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 65709,
+  "completion_tokens": 4885,
+  "cost": 0.02619725
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "reflector",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 20822,
+  "completion_tokens": 5507,
+  "cost": 0.0115539
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "curator",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 72423,
+  "completion_tokens": 3723,
+  "cost": 0.02555175
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "reflector",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 23167,
+  "completion_tokens": 4209,
+  "cost": 0.01420975
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "reflector",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 24570,
+  "completion_tokens": 6364,
+  "cost": 0.0166241
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "reflector",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 30877,
+  "completion_tokens": 5296,
+  "cost": 0.01606485
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "reflector",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 29513,
+  "completion_tokens": 4664,
+  "cost": 0.01445985
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "reflector",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 30877,
+  "completion_tokens": 5017,
+  "cost": 0.01084125
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "reflector",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 24570,
+  "completion_tokens": 5090,
+  "cost": 0.0108217
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "reflector",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 29513,
+  "completion_tokens": 4254,
+  "cost": 0.00926225
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "reflector",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 23167,
+  "completion_tokens": 4670,
+  "cost": 0.00994775
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "curator",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 107187,
+  "completion_tokens": 3214,
+  "cost": 0.03322475
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "curator",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 95633,
+  "completion_tokens": 3769,
+  "cost": 0.03144625
+ },
+ {
+  "source": "07b42fd_1",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 7380,
+  "completion_tokens": 439,
+  "cost": 0.0011678
+ },
+ {
+  "source": "07b42fd_1",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 9728,
+  "completion_tokens": 3921,
+  "cost": 0.0086324
+ },
+ {
+  "source": "07b42fd_2",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 7384,
+  "completion_tokens": 475,
+  "cost": 0.0012408
+ },
+ {
+  "source": "07b42fd_2",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 9704,
+  "completion_tokens": 417,
+  "cost": 0.0016184
+ },
+ {
+  "source": "07b42fd_2",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 10331,
+  "completion_tokens": 1898,
+  "cost": 0.00421875
+ },
+ {
+  "source": "07b42fd_2",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 10558,
+  "completion_tokens": 627,
+  "cost": 0.0015895
+ },
+ {
+  "source": "07b42fd_2",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 10714,
+  "completion_tokens": 2177,
+  "cost": 0.0046709
+ },
+ {
+  "source": "07b42fd_2",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 10809,
+  "completion_tokens": 375,
+  "cost": 0.00106185
+ },
+ {
+  "source": "07b42fd_2",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 10996,
+  "completion_tokens": 608,
+  "cost": 0.0015458
+ },
+ {
+  "source": "07b42fd_2",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 11214,
+  "completion_tokens": 1952,
+  "cost": 0.0042595
+ },
+ {
+  "source": "07b42fd_3",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 7383,
+  "completion_tokens": 283,
+  "cost": 0.00085655
+ },
+ {
+  "source": "07b42fd_3",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 9703,
+  "completion_tokens": 498,
+  "cost": 0.00178015
+ },
+ {
+  "source": "07b42fd_3",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 9936,
+  "completion_tokens": 820,
+  "cost": 0.001964
+ },
+ {
+  "source": "07b42fd_3",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 10093,
+  "completion_tokens": 2370,
+  "cost": 0.00504565
+ },
+ {
+  "source": "07b42fd_3",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 10741,
+  "completion_tokens": 568,
+  "cost": 0.00157485
+ },
+ {
+  "source": "07b42fd_3",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 10902,
+  "completion_tokens": 2060,
+  "cost": 0.0068455
+ },
+ {
+  "source": "07b42fd_3",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 11139,
+  "completion_tokens": 886,
+  "cost": 0.00216635
+ },
+ {
+  "source": "07b42fd_3",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 11298,
+  "completion_tokens": 2046,
+  "cost": 0.0044397
+ },
+ {
+  "source": "07b42fd_3",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 12345,
+  "completion_tokens": 418,
+  "cost": 0.00141665
+ },
+ {
+  "source": "27e1026_1",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 7391,
+  "completion_tokens": 1578,
+  "cost": 0.00344855
+ },
+ {
+  "source": "27e1026_1",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 7796,
+  "completion_tokens": 973,
+  "cost": 0.0022534
+ },
+ {
+  "source": "27e1026_1",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 10166,
+  "completion_tokens": 1218,
+  "cost": 0.0032495
+ },
+ {
+  "source": "27e1026_1",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 10336,
+  "completion_tokens": 555,
+  "cost": 0.0014188
+ },
+ {
+  "source": "27e1026_1",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 10581,
+  "completion_tokens": 564,
+  "cost": 0.00146925
+ },
+ {
+  "source": "27e1026_1",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 10816,
+  "completion_tokens": 1415,
+  "cost": 0.0031724
+ },
+ {
+  "source": "27e1026_1",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 11186,
+  "completion_tokens": 499,
+  "cost": 0.0013753
+ },
+ {
+  "source": "27e1026_1",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 11590,
+  "completion_tokens": 3781,
+  "cost": 0.0079539
+ },
+ {
+  "source": "27e1026_1",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 11959,
+  "completion_tokens": 879,
+  "cost": 0.00215575
+ },
+ {
+  "source": "27e1026_1",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 12445,
+  "completion_tokens": 1106,
+  "cost": 0.00532325
+ },
+ {
+  "source": "27e1026_1",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 14583,
+  "completion_tokens": 2788,
+  "cost": 0.00654335
+ },
+ {
+  "source": "27e1026_2",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 9239,
+  "completion_tokens": 1406,
+  "cost": 0.00512175
+ },
+ {
+  "source": "27e1026_2",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 9406,
+  "completion_tokens": 439,
+  "cost": 0.0011847
+ },
+ {
+  "source": "27e1026_2",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 9644,
+  "completion_tokens": 431,
+  "cost": 0.0011706
+ },
+ {
+  "source": "27e1026_2",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 9900,
+  "completion_tokens": 5414,
+  "cost": 0.0111718
+ },
+ {
+  "source": "27e1026_3",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 9239,
+  "completion_tokens": 1404,
+  "cost": 0.00471455
+ },
+ {
+  "source": "27e1026_3",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 11592,
+  "completion_tokens": 1222,
+  "cost": 0.0032972
+ },
+ {
+  "source": "27e1026_3",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 13957,
+  "completion_tokens": 677,
+  "cost": 0.00225125
+ },
+ {
+  "source": "27e1026_3",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 14247,
+  "completion_tokens": 3519,
+  "cost": 0.00748935
+ },
+ {
+  "source": "27e1026_3",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 15680,
+  "completion_tokens": 2284,
+  "cost": 0.00532
+ },
+ {
+  "source": "29caf6f_1",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 9252,
+  "completion_tokens": 3586,
+  "cost": 0.0090818
+ },
+ {
+  "source": "29caf6f_1",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 9419,
+  "completion_tokens": 3841,
+  "cost": 0.00799195
+ },
+ {
+  "source": "29caf6f_2",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 9249,
+  "completion_tokens": 1664,
+  "cost": 0.00523705
+ },
+ {
+  "source": "29caf6f_2",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 11603,
+  "completion_tokens": 3320,
+  "cost": 0.00749595
+ },
+ {
+  "source": "29caf6f_3",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 11557,
+  "completion_tokens": 4566,
+  "cost": 0.01115725
+ },
+ {
+  "source": "29caf6f_3",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 14741,
+  "completion_tokens": 3010,
+  "cost": 0.00714205
+ },
+ {
+  "source": "2a163ab_1",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 11544,
+  "completion_tokens": 412,
+  "cost": 0.002846
+ },
+ {
+  "source": "2a163ab_1",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 12870,
+  "completion_tokens": 5418,
+  "cost": 0.0114903
+ },
+ {
+  "source": "2a163ab_1",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 16074,
+  "completion_tokens": 3462,
+  "cost": 0.0080625
+ },
+ {
+  "source": "2a163ab_2",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 11544,
+  "completion_tokens": 826,
+  "cost": 0.003674
+ },
+ {
+  "source": "2a163ab_2",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 11786,
+  "completion_tokens": 582,
+  "cost": 0.0015473
+ },
+ {
+  "source": "2a163ab_2",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 13154,
+  "completion_tokens": 569,
+  "cost": 0.0018057
+ },
+ {
+  "source": "2a163ab_2",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 13613,
+  "completion_tokens": 504,
+  "cost": 0.00147365
+ },
+ {
+  "source": "2a163ab_2",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 13774,
+  "completion_tokens": 4646,
+  "cost": 0.0097115
+ },
+ {
+  "source": "2a163ab_2",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 13939,
+  "completion_tokens": 5994,
+  "cost": 0.01239115
+ },
+ {
+  "source": "2a163ab_2",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 17911,
+  "completion_tokens": 3478,
+  "cost": 0.00832335
+ },
+ {
+  "source": "2a163ab_2",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 20795,
+  "completion_tokens": 3290,
+  "cost": 0.00777555
+ },
+ {
+  "source": "2a163ab_3",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 11546,
+  "completion_tokens": 6695,
+  "cost": 0.0162765
+ },
+ {
+  "source": "2a163ab_3",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 16667,
+  "completion_tokens": 3744,
+  "cost": 0.00909155
+ },
+ {
+  "source": "2a163ab_3",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 19959,
+  "completion_tokens": 305,
+  "cost": 0.00188455
+ },
+ {
+  "source": "2a163ab_3",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 21306,
+  "completion_tokens": 4535,
+  "cost": 0.0099325
+ }
+]

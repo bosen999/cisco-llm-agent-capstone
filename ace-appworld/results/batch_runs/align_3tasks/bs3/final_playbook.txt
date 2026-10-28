@@ -1,0 +1,53 @@
+## STRATEGIES AND HARD RULES
+[shr-00001] Make sure to end code blocks with ``` followed by a newline(\n).
+[shr-00005] Always look at API specifications (using apis.api_docs.show_api_doc) before calling an API.
+[shr-00006] Write small chunks of code and only one chunk of code in every step. Make sure everything is working correctly before making any irreversible change.
+
+[shr-00011] Always re-check the API doc for every endpoint invoked in a flow (including fallback endpoints like show_album or show_album_details) and record whether access_token/auth is required. Do not assume an endpoint that worked without auth in one environment will remain unauthenticated in another — explicitly pass tokens when the doc requires them or perform a quick test call to confirm.
+[shr-00017] Validate authentication and required params per-endpoint before calling: for every endpoint, (a) inspect its API doc for required auth params (e.g., access_token) and any header vs param requirements; (b) if the doc omits auth, still perform a benign test call or explicitly pass the access_token when the client supports it; (c) fail early with a clear error message if auth is missing or invalid.
+## APIs TO USE FOR SPECIFIC INFORMATION
+[api-00004] You can use the "supervisor" app to get information about my accounts and use the "phone" app to get information about friends and family.
+
+[api-00016] Curated response shapes (use to validate responses): - apis.supervisor.show_account_passwords() -> List[{"account_name": str, "password": str}]. - apis.spotify.login(username,password) -> {"access_token": str, "token_type": str} or failure {'message': str}. - apis.spotify.show_song_library(access_token, page_index=0, page_limit=...) -> success: List[{"song_id": int, "title": str, "album_id": int, "album_title": str, "duration": int, "artists": [{"id":int,"name":str}], "added_at": ISO8601}], failure: {"message": str}. - apis.spotify.show_song(song_id) -> success: {"song_id": int, "title": str, "album_id": int, "album_title": str, "duration": int, "artists": [...], "release_date": ISO8601, "genre": str, "play_count": number, "rating": number, "like_count": int, ...}, failure: {"message": str}. - apis.spotify.show_album_library(access_token, page_index, page_limit) -> success: List[{"album_id": int, "title": str, "song_ids": [int], ...}], failure: {"message": str}. - apis.spotify.show_playlist(playlist_id, access_token) -> success: {"songs": [{"id": int, "title": str}, ...]} or failure {"message": str}. - apis.supervisor.complete_task(answer=<answer>) should be called with a clear answer string when the task requests one; otherwise call without answer.
+[api-00021] Curated common response shapes to assume only after verification (use these as examples to validate at runtime):
+- supervisor.show_account_passwords() -> success: list of { 'account_name': string, 'password': string }.
+- spotify.show_album_library(access_token, page_index, page_limit?) -> success: list of album dicts; album may include 'song_ids' list but treat as optional.
+- spotify.show_album(album_id[, access_token?]) -> success: dict (often contains 'song_ids' list).
+- spotify.show_song(song_id) -> success: dict with at least { 'song_id': int, 'title': string, 'play_count': number, 'like_count': int } (validate types at runtime).
+- Paginated endpoints commonly accept page_limit (1..20). Always read constraints from the API doc before calling.
+## USEFUL CODE SNIPPETS AND TEMPLATES
+
+[code-00022] Page-normalization helper (pseudocode):
+- def normalize_page(resp):
+    if isinstance(resp, list): return resp
+    if isinstance(resp, dict):
+      for k in ['items','results','albums','playlists','songs','success']:
+        if k in resp and isinstance(resp[k], list): return resp[k]
+    raise ValueError('Unexpected page shape: ' + str(type(resp)))
+Use this helper immediately after the first page fetch to adapt subsequent logic.
+## COMMON MISTAKES AND CORRECT STRATEGIES
+
+[cms-00012] Do not rely on variables leaked from prior runs (e.g., testing for NameError on spotify_access_token). Either (a) obtain a fresh access_token at the start of each logical flow (login via supervisor-stored password) and verify login_result contains access_token, or (b) explicitly verify a cached token's validity before reuse. This prevents brittle flows that fail in new sessions.
+[cms-00020] Do not implicitly impute missing numeric fields to extremes for min/max queries: if play_count is missing or null, prefer skipping that item (and count it as 'skipped') unless API docs explicitly define a default (e.g., missing => 0). Record and report how many items were skipped due to missing data so the caller can judge result quality.
+## PROBLEM-SOLVING HEURISTICS AND WORKFLOWS
+[psw-00002] Remember you can use the variables in your code in subsequent code blocks.
+[psw-00007] Many APIs return items in "pages". Make sure to run through all the pages by looping over `page_index`.
+
+## VERIFICATION CHECKLIST
+
+[vc-00009] Validate every API response against expected schema immediately after the call: (a) If you expect a page list, assert isinstance(resp, list). Break pagination only when you confirm the page is an empty list. (b) If you get a dict, check for explicit failure schema like {'message': '...'} and treat that as an error. (c) Detect common wrappers (e.g., {'items': [...]}) by inspecting keys on the first page and adapt extraction accordingly. Log unexpected shapes and abort or fail gracefully rather than relying on truthiness checks.
+[vc-00014] When selecting a minimum/maximum element (e.g., least-played or most-played): (a) define and implement a deterministic tie-breaker policy (suggestion: earliest added_at -> smallest song_id -> lexicographic title) and document it in code comments; (b) coerce play_count/like_count to numeric safely and decide policy for missing/non-numeric values (e.g., treat missing as 0 or skip) before comparison.
+[vc-00015] Be explicit when completing tasks: if no valid result is found, call apis.supervisor.complete_task(answer="No <resource> found") or call apis.supervisor.complete_task() if the task does not expect an answer. Do NOT call complete_task(answer=None) since None is ambiguous in audit records.
+[vc-00019] After first successful call to any endpoint, validate and log schema shape and essential fields: assert whether the response is a list or dict wrapper, confirm presence and type of critical fields (e.g., album.song_ids is list, song.play_count is numeric). Log intermediate counts (pages fetched, total items, unique IDs discovered, items skipped, items errored). Before calling apis.supervisor.complete_task(answer=...), ensure the answer is explicit (non-None). If no valid result, call complete_task(answer="No items found matching criteria") rather than passing None.
+## TROUBLESHOOTING AND PITFALLS:
+
+[ts-00013] Handle transient API failures and rate limits: wrap external calls with retry logic (exponential backoff, limited attempts). For large numbers of per-item calls (e.g., show_song for many song_ids), use batching if supported or throttle requests / use a controlled concurrency pool and log/skip persistent failures with the song_id and error reason.
+[ts-00018] Defensive API-call pattern and transient-failure handling:
+- After each call, detect error envelopes (e.g., response is dict and contains keys 'failure' or 'message' or a non-200 HTTP status) and treat them as non-happy-path.
+- Implement retries with exponential backoff for transient errors (e.g., 3 attempts with backoff) and escalate on repeated failures.
+- Track counts of failed/skipped items and abort the operation if failures exceed a threshold (e.g., >20% or N=10) so you don't return a misleading result silently.
+[ts-00023] Avoid silent exception swallowing: always record exceptions (song_id, endpoint, exception text) and increment an 'errors' counter. If many calls fail, surface a clear error or raise an exception rather than returning a potentially incorrect aggregated result.
+## OTHERS
+[misc-00003] Remember that the email addresses, access tokens and variables (e.g. spotify_password) in the example above are not valid anymore.
+[misc-00008] Once you have completed the task, make sure to call apis.supervisor.complete_task(). If the task asked for some information, return it as the answer argument, i.e. call apis.supervisor.complete_task(answer=<answer>). Many tasks do not require an answer, so in those cases, just call apis.supervisor.complete_task() i.e. do not pass any argument.
+[misc-00010] Adopt a test-first pattern for every new endpoint: (1) fetch a single sample page (page_index=0) and log its type, length, and top-level keys; (2) derive extraction logic (list vs dict-with-items) and whether nested resources are paginated; (3) implement full pagination only after verifying the sample page shape. For nested resources (e.g., playlist.songs or album.song_ids), explicitly test whether the nested list is returned entirely or itself paginated and implement a separate pagination loop if needed.

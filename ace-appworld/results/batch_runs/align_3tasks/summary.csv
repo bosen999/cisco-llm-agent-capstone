@@ -1,0 +1,5 @@
+run,tasks_evaluated,tasks_passed,success_rate,scenario_success,lm_calls,cost_usd,cost_per_task,input_tokens,output_tokens,runtime_min,playbook_bullets
+ACE_align_dryrun_bs1,3,3,1.0,1.0,18,0.129,0.043,229199,47188,7.2,27
+ACE_align_dryrun_bs2,3,3,1.0,1.0,23,0.156,0.052,314838,57662,6.2,24
+ACE_align_dryrun_bs3,3,3,1.0,1.0,25,0.127,0.042,321149,47697,3.9,23
+ACE_align_dryrun_bs4,3,3,1.0,1.0,16,0.133,0.044,233844,51633,4.4,16
