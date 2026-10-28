@@ -20,7 +20,7 @@ Status options: Planned / In progress / Completed / Blocked.
 
 ### Current progress
 
-- ACE-AppWorld: The three-task dry run passed. Logging checks are ongoing.
+- ACE-AppWorld setup (Ginger): The three-task dry run passed. Logging checks are ongoing.
 - Batch pipeline check (Yuwei): batch_size > 1 runs end to end after a third patch; results in `results/batch_runs/`.
 - The status above does not yet confirm completion across all team members.
 
@@ -35,6 +35,8 @@ Status options: Planned / In progress / Completed / Blocked.
 ## Week of October 26–November 1, 2026
 
 This week’s focus is the dry run and logging check. The three-task dry run passed in the updated environment. We are checking whether the logs contain enough detail to support the upcoming experiments.
+
+### From Ginger:
 
 ### Environment setup
 
