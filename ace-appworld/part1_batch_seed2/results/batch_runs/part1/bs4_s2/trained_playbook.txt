@@ -1,0 +1,208 @@
+## STRATEGIES AND HARD RULES
+[shr-00001] Make sure to end code blocks with ``` followed by a newline(\n).
+[shr-00005] Always look at API specifications (using apis.api_docs.show_api_doc) before calling an API.
+[shr-00006] Write small chunks of code and only one chunk of code in every step. Make sure everything is working correctly before making any irreversible change.
+
+[shr-00014] Defensive parsing for free-form note content
+- Normalize the raw content first: collapse CRLF to \n, replace repeated whitespace with single spaces, and trim. Remove comment/header lines that start with '#' or '//' before parsing.
+- Clean title lines by stripping common bullets/numbering: s_clean = re.sub(r'^[\-\*\d\.)\s]+', '', raw_line).strip(). This handles '- Title', '* Title', '1) Title', '  Title'.
+- Treat inline metadata and attached metadata: if a line contains ' - ' but does NOT start with '-', assume 'Title - meta' and extract the left-hand side as the title; if a metadata line appears (starts with '-' or contains ':' but no title), attach it to the most-recent title. Always split metadata on the FIRST ':' (parts = line.split(':',1)) and strip the value.
+[shr-00015] Natural-language constraint detection and safe fallback policy
+- Use multiple case-insensitive regex patterns to detect constraints (examples):
+  patterns = [r"from\s+([^\?\.!]+)", r"recommend(?:ations)? (?:for|of|from)\s+([^\?\.!]+)", r"any recommendations for\s+([^\?\.!]+)"] with re.I. After capture: strip punctuation and trailing words like 'movies'/'films'.
+- Normalize constraint string (collapse spaces, strip punctuation). Beware false positives; require captured group length>1.
+- If a constraint is detected but no items match it in the chosen source, DO NOT silently widen the reply. Instead prefer one of:
+  a) send a short clarifying message ("I couldn't find any [constraint] items in my notes — want all recommendations instead?"), or
+  b) send only the matching items (if any) and explicitly state none were found for the constraint. Only send all items without confirmation if user intent is unambiguous.
+[shr-00016] Contact disambiguation rules
+- Prefer exact first_name + last_name matches. If multiple contacts match the query, prefer the contact whose phone/email exactly matches the message sender (if available). If ambiguous and the environment is non-interactive, log the ambiguity and raise/abort rather than guessing. If a safest default is needed, choose the exact full-name match first, then phone-number match, then first returned contact.
+[shr-00022] Environment-safe operation checks and non-blocking retry policy
+- Do NOT assume system-level functions (time.sleep, threading, subprocess, multiprocessing) are allowed. Avoid them by default. If you think a blocking or OS-level operation is required, (A) explicitly check a provided policy API or (B) avoid using it and implement a non-blocking alternative.
+- Implement retries using attempt counters (attempts++ with immediate retries) rather than time.sleep. If true backoff is required, only use it after confirming sleep-like calls are permitted in this environment.
+[shr-00023] Free-form note parsing: preserve raw line structure before trimming
+- When parsing notes, keep two representations per line: raw_line (preserves leading whitespace) and trimmed = raw_line.strip() (for extracting token values). Use raw_line.lstrip() or regex to detect leading bullets/metadata markers and only use trimmed for stored content. Do NOT call strip() before structural prefix checks (e.g., '-' or ' - ' detection).
+[shr-00024] Never log or print secrets and avoid variable shadowing
+- Never print or persist access tokens, passwords, or other secrets in logs or standard output. If you must log an API response for debugging, redact keys named 'password', 'access_token', 'token', or email addresses unless explicitly permitted.
+- Avoid naming variables that shadow standard modules (e.g., do not use 're' or 'json' as variable names).
+[shr-00031] Refund & other money-operation identity-resolution: require a strict ordered resolution before any side-effect send/create_transaction:
+- Step A: Resolve the named person via the Phone app first: apis.phone.search_contacts(access_token, query=<name>). Prefer exact first_name + last_name matches and exact email/phone matches per shr-00016.
+- Step B: Match the resolved contact's email or normalized phone to the Venmo payment_request.receiver fields (match receiver.email OR normalized receiver.phone_number). Use full normalized digits or last-10 fallback (cms-00028).
+- Step C: If no authoritative match (no contact or no email/phone), attempt venmo.search_users / venmo.search_friends to locate the Venmo account (only as a secondary measure).
+- Step D: If multiple candidate accounts remain or identity cannot be resolved unambiguously in a non-interactive environment, abort and do NOT perform the money side-effect. Record/return an explicit ambiguity error and ask for clarification.
+- Never use loose substring matching (e.g., 'brandon' in receiver.name.lower()) as the final authority for money operations.
+[shr-00034] Safe-logging and redaction helper (enforceable pattern):
+- Never print secrets. Use a small safe_log(obj, keys_to_redact=['password','access_token','token','email','card_number']) helper before any debug prints. The helper should:
+  * recursively replace redacted keys' values with '<REDACTED>' or show only last4 for card numbers;
+  * for lists/dicts, print only a concise non-sensitive summary (counts and selected non-sensitive fields);
+  * be used everywhere the agent might print or record API responses for debugging or status messages.
+- Always apply safe_log to raw API responses before any print or inclusion in supervisor.complete_task(answer=...).
+[shr-00036] Money-operation identity strictness: require an authoritative match before any money-side-effect. Do NOT accept a single fuzzy contact-search result as authoritative. An authoritative match is one of:
+- exact contact.email == sender.email (case-insensitive) OR
+- normalized full phone digits equal OR last-10 digits equal to sender phone OR
+- exact first_name + last_name match only when accompanied by an exact email or phone match. 
+If none of the above hold, abort the money side-effect in non-interactive runs and record an explicit 'identity_not_resolved' error. Do NOT fall back to single fuzzy name results.
+[shr-00037] Idempotency pre-checks for comments & likes: before calling create_transaction_comment or like_transaction, call the appropriate read endpoints (show_transaction_comments and show_transaction). Skip the side-effect if:
+- an existing comment by the current user exists whose normalized text equals the intended message (case-insensitive, collapse whitespace, strip punctuation), or
+- the transaction indicates the current user already liked it (preferred flag 'liked_by_current_user' if present) or a like_count shows this user previously liked it. 
+After performing a side-effect, verify by re-calling the read endpoint and record per-item verification results. Collect per-item failures and continue.
+[shr-00041] Fail-fast on empty authoritative-group resolution: if you attempt to resolve an identity-group (e.g., coworkers) via authoritative sources (phone.search_contacts with relationship filter or exact-email/phone scans) and the resulting resolved set is empty, do NOT proceed optimistically. Abort the run or return a concise supervisor.complete_task(answer=...) explaining 'no coworkers resolved — aborting'. Do not silently treat 'no matches' as 'no work to do' unless user intent clearly allowed that.
+[shr-00045] Note-parsing self-test and safe-clarify policy
+- After running the defensive note parser (preserving raw_line and trimmed per shr-00023/shr-00014), run a tiny sanity test: confirm the parser extracted at least one title OR at least one explicit constraint (duration minutes OR number-of-songs OR explicit playlist name). If the sanity test fails, DO NOT perform side-effects that rely on the result. Instead: (A) ask a single clarifying question to the user (e.g., "I couldn't find a duration or playlist in your workout note — want me to assume 45 minutes or pick a playlist with at least X songs?") OR (B) if run must be autonomous, record and return a 'used_default' flag in supervisor.complete_task(answer=...) documenting the fallback used. Log the parsing failure reason (non-sensitive) for traceability.
+[shr-00046] Playback device selection & playback verification policy
+- Before calling a playback API (play_music/start_playback), inspect its doc for an optional 'device_id' parameter. If present: (A) call the device-listing endpoint (common names: show_devices, show_player_devices, show_device_list) if available to find an active device; (B) prefer an active device, otherwise prompt the user or fail-fast. If no device param exists, still attempt verification.
+- After issuing the playback call, verify the effect by calling a read endpoint (show_current_song or show_song_queue). Implement immediate retries (attempts++ with no sleep) up to a small max_attempts (e.g., 3) before declaring verification failure. If verification fails, include a concise verification_status note in supervisor.complete_task answer and do not assume playback succeeded silently.
+[shr-00047] Prefer stable identifiers when verifying user-authored comments
+- When implementing idempotency for comments (shr-00037), prefer matching by stable author identifiers when available: (1) comment.user.user_id (preferred), (2) comment.user.user_id combined with current_user_id, or (3) comment.user.email if present. Only use comment.user.name/display-name as a last-resort fallback and log ambiguity. If only names are available and matching is ambiguous, treat the comment existence as 'unknown' and either (A) re-verify via a secondary read endpoint, or (B) abort the side-effect and request clarification in non-interactive runs.
+[shr-00048] Playlist selection ranking with unknown-duration penalty
+- When choosing a playlist to satisfy a duration constraint, prefer playlists with fully-known per-song durations. Rank candidates by: (A) unknown_duration_count (ascending), (B) whether total_known_seconds >= required_seconds (true first), then (C) minimal excess time (total_known_seconds - required_seconds). When many songs have unknown durations, estimate conservatively using an average derived from known songs across the user's library and apply a confidence penalty (deprioritize playlists with >X% unknowns, e.g., 20%). Record and report the confidence/penalty in the final supervisor.complete_task answer so the user knows selection certainty.
+[shr-00050] Repair/idempotency & ephemeral-state rule for iterative runs:
+- Never assume variables from a prior failed run exist when applying a small patch. Either (A) re-run the workflow from the start (preferred), or (B) ensure any repair fragment explicitly initializes or re-computes every variable it references (tokens, cutoffs, cached mappings).
+- Prefer idempotent, small-step functions (doc-inspect -> login -> sample -> normalize -> bulk) so partial failures can be retried safely and fixes don't cause NameError/undefined-variable cascades.
+[shr-00053] Fail/clarify policy when duration is authoritative-missing:
+- If API-doc inspection (apis.api_docs.show_api_doc) and a runtime sample-call both confirm no song-level duration field is available, DO NOT attempt brittle heuristics to guess arbitrary keys. Instead: (A) ask the user a single clarifying question (e.g., "I can't find song duration metadata in the Spotify APIs — shall I estimate using X minutes per song?"), or (B) if the run must be autonomous, set a documented fallback: record used_default=true and choose a defensible default (e.g., default_track_seconds=210 for 3.5min) and include this and a confidence indicator in supervisor.complete_task(answer=...) per shr-00045. Always surface that used_default flag to the caller.
+## APIs TO USE FOR SPECIFIC INFORMATION
+[api-00004] You can use the "supervisor" app to get information about my accounts and use the "phone" app to get information about friends and family.
+
+[api-00011] Curated API schema notes (use these exact shapes as the expected source-of-truth unless show_api_doc/sample responses say otherwise):
+- apis.supervisor.show_account_passwords() -> list[{"account_name": string, "password": string}]
+- apis.supervisor.complete_task(answer=...) -> accepts either no args (action-only) OR a scalar (string or number). Passing lists/dicts will produce a 422 validation error. If returning multiple items, serialize to a single string (CSV or JSON string) or pass a numeric summary.
+- apis.spotify.search_artists(...) -> paginated list of artist objects: [{"artist_id": int, "name": string, "genre": string, "follower_count": int, "created_at": ISO string}, ...]. page_limit max 20.
+- apis.spotify.follow_artist(artist_id, access_token) -> success/failure schema: {"message": string} (treat presence of message and no exception as likely success; verify by calling show_artist_following). 
+- apis.spotify.show_artist_following(artist_id, access_token) -> {"following": true/false}
+- apis.spotify.show_playlist_library(access_token, page_index) -> returns a list of playlist items; sample shows 'playlist_id' as the id key.
+- apis.spotify.show_playlist(playlist_id, access_token) -> returns object that includes 'songs' (list of song objects). Confirm at runtime whether 'songs' is fully included or paginated.
+- apis.spotify.show_album(album_id, access_token) -> returns album object, possibly including 'release_date' (string) and 'songs' (list). Confirm exact release key name (e.g., 'release_date' vs 'released_at').
+- apis.spotify.show_song(song_id) -> song object with fields like {'song_id' or 'id': int, 'title': string, 'like_count': int, optionally 'album_id': int}.
+[api-00025] Venmo & Phone API schema notes (runtime shapes to treat as authoritative unless show_api_doc/samples say otherwise):
+- apis.venmo.show_social_feed(access_token, page_index, page_limit) -> returns list of transaction objects with keys: { 'transaction_id': int, 'amount': float, 'description': string, 'created_at': ISO string (may end with 'Z' or include offset), 'updated_at': ISO string, 'private': bool, 'like_count': int, 'comment_count': int, 'sender': { 'name': string, 'email': string, optional 'phone_number' }, 'receiver': { 'name': string, 'email': string, optional 'phone_number' } }.
+- apis.venmo.like_transaction(transaction_id, access_token) -> returns {'message': string} on success. Treat presence of 'message' (and no exception) as success; when possible verify by re-querying the transaction or social feed to confirm the effect.
+- apis.phone.search_contacts(access_token, query, relationship, page_index, page_limit) -> returns list of contact objects: { 'contact_id': int, 'first_name': string, 'last_name': string, 'name': string (optional), 'email': string, 'phone_number': string, 'relationships': [string], ... }.
+- created_at timestamp guidance: APIs may return ISO strings like 'YYYY-MM-DDTHH:MM:SS', 'YYYY-MM-DDTHH:MM:SSZ', or with timezone offsets like '+00:00'. Implement tolerant parsing (see verification_checklist entries).
+[api-00040] Curated Venmo comment/verification shapes (runtime expectations):
+- apis.venmo.create_transaction_comment(transaction_id, access_token, message) -> {'message': string, 'comment_id': int} (treat presence of 'message' and no exception as likely success; verify via show_transaction_comments or show_transaction).
+- apis.venmo.show_transaction_comments(transaction_id, access_token) -> list[{'comment_id': int, 'message': string, 'user': {'name': string, 'user_id': int (optional)}, 'created_at': ISO string}, ...].
+- apis.venmo.show_transaction(transaction_id, access_token) -> transaction object similar to feed items and MAY include a boolean field like 'liked_by_current_user' in addition to like_count. Use show_transaction/show_transaction_comments to implement idempotency checks and to verify side-effects.
+## USEFUL CODE SNIPPETS AND TEMPLATES
+
+[code-00013] Nested pagination and safe supervisor complete_task pattern (pseudo-snippet to copy):
+- Nested pagination for playlist/album songs:
+  page_index = 0
+  while True:
+      page = api(..., page_index=page_index)
+      if not page: break
+      items = normalize_to_list(page)
+      for item in items:
+          # if item contains nested paged list (e.g., 'songs'), check and page that too:
+          songs = item.get('songs')
+          if isinstance(songs, dict) and songs.get('page_index') is not None:
+              sub_index = 0
+              while True:
+                  sub_page = api_show_songs(parent_id=item_id, page_index=sub_index)
+                  if not sub_page: break
+                  process(sub_page)
+                  sub_index += 1
+          elif isinstance(songs, list):
+              process(songs)
+      page_index += 1
+- Safe complete_task call:
+  try:
+      apis.supervisor.complete_task(answer=maybe_scalar)
+  except Exception as e:
+      if is_validation_422(e):
+          # fallback: serialize or omit answer
+          apis.supervisor.complete_task(answer=','.join(list_items))
+      else:
+          raise
+## COMMON MISTAKES AND CORRECT STRATEGIES
+
+[cms-00010] Do not assume field names or single-page nested lists. Instead:
+- Normalize IDs/keys at runtime: after sampling a response, create a small normalizer function (extract_id(item, candidates)) that asserts which key exists and converts types (int) or logs and skips malformed entries.
+- Cache resource lookups that will be reused (e.g., album metadata keyed by album_id) to avoid duplicate apis.spotify.show_album calls.
+- Always check each endpoint's 'parameters' in its API doc to know whether access_token is required; pass the token when in doubt for private data.
+- Parse release dates deterministically: if only a year is provided ("YYYY"), normalize to YYYY-01-01 and log that this is an approximate date used for comparisons.
+[cms-00018] Environment library availability: prefer stdlib and verify before import
+- Do NOT assume third-party modules (e.g., dateutil) are available. Either (A) implement parsing with only Python stdlib (datetime.strptime with multiple fallbacks) or (B) programmatically verify availability before use. Implement a deterministic date normalization helper that treats 'YYYY' as YYYY-01-01 as a built-in fallback.
+[cms-00020] Collect and report per-item failures when iterating large sets
+- When iterating many IDs (songs, albums, playlists), maintain an errors list (failed_song_ids, failed_album_ids) capturing id and short error message. Continue processing remaining items. At the end, log/count failures and include summary if relevant to the user or supervisor.complete_task answer.
+[cms-00026] Sample-first schema detection and runtime key normalizer
+- BEFORE paging/processing large sets, fetch one sample page/item and programmatically determine the exact key names you must use (e.g., transaction_id vs id, sender vs user). Build and cache a small normalizer function (e.g., extract_id(item, candidates=['transaction_id','id'])) and reuse it for all subsequent pages. Log the chosen mapping (non-sensitive) for traceability.
+[cms-00027] Retries and side-effect verification when sleeps are disallowed
+- If time.sleep is unavailable, implement limited immediate retries (max_attempts) with no sleep. Record attempt counts and per-item errors. Where possible, after a successful side-effect call (e.g., like_transaction), verify the effect by calling a read endpoint (show_transaction or a small re-query of show_social_feed for that transaction_id) rather than relying solely on the presence of a 'message' field.
+[cms-00028] Phone number normalization for identity matching
+- Normalize phone numbers by removing non-digits. When matching between contact records and feed/participant strings, compare (A) full normalized digits when possible, and (B) last 10 digits as a robust fallback (for US-centric numbers). If country code information is available, prefer canonical E.164 normalization; otherwise default to last-10-digit matching and log that a relaxed match was used.
+## PROBLEM-SOLVING HEURISTICS AND WORKFLOWS
+[psw-00002] Remember you can use the variables in your code in subsequent code blocks.
+[psw-00007] Many APIs return items in "pages". Make sure to run through all the pages by looping over `page_index`.
+
+## VERIFICATION CHECKLIST
+
+[vc-00009] Before calling apis.supervisor.complete_task():
+- Always inspect the API doc: apis.api_docs.show_api_doc(app_name='supervisor', api_name='complete_task') and confirm the allowed type(s) for the 'answer' parameter. Do this as a single-purpose step. 
+- If task is action-only, prefer apis.supervisor.complete_task() with no arguments. Do NOT pass complex types when not required.
+- If you must return multiple items, serialize them to a single scalar per the doc: e.g., CSV string (", ".join(list_of_names)) or a numeric summary (len(list_of_names)). Wrap the call in try/except: on 422, retry with an alternative scalar serialization and log the raw error message.
+[vc-00017] Per-call API-doc verification and param flags
+- Before the FIRST call to any api_name in a run, programmatically call apis.api_docs.show_api_doc(app_name=<app>, api_name=<api>) and determine two runtime facts: (A) whether 'access_token' (or other auth param) is required, and (B) whether the endpoint supports pagination (page_index/page_limit) or nested pagination for fields like 'songs'. Store these flags and use them to decide whether to pass access_token and whether to attempt paging. Do this as a single-purpose step immediately prior to the first call to that endpoint.
+[vc-00021] Supervisor.complete_task: single-purpose doc-inspect step and explicit 422 handling
+- Immediately before invoking apis.supervisor.complete_task(), call apis.api_docs.show_api_doc(app_name='supervisor', api_name='complete_task') as a single-purpose verification step to confirm allowed 'answer' types. Then call complete_task in a try/except that specifically detects 422/validation errors and retries by serializing multi-item answers to a CSV string or, if the task is action-only, calls complete_task() with no args. Do not wrap this in a broad catch-all that hides other errors.
+[vc-00029] Explicit pre-check before adding sleep/backoff logic
+- Before adding blocking backoff calls (time.sleep or equivalents) to retry logic, check whether those functions are permitted in this environment. If you cannot check programmatically, avoid adding sleeps and use attempt-count-only retries or environment-friendly requeue/async mechanisms. Always prefer a no-sleep retry pattern by default.
+[vc-00030] ISO timestamp parsing checklist
+- When you first sample an API's timestamps, normalize them by: (1) stripping a trailing 'Z' (treat as +00:00) before using datetime.fromisoformat, (2) catching ValueError and falling back to regex extraction of YYYY-MM-DD, and (3) treating bare 'YYYY' as 'YYYY-01-01'. Log parsing fallbacks used per-source.
+[vc-00032] API-doc caching & server-side filter discovery (single-purpose pre-check step):
+- Before the first call to an endpoint, call apis.api_docs.show_api_doc(app_name=<app>, api_name=<api>) once and cache these facts for the run:
+  * whether 'access_token' is required;
+  * whether the endpoint supports pagination (page_index/page_limit) or nested paging;
+  * whether the endpoint supports server-side filtering parameters (e.g., 'status', 'query', 'receiver_email'). Record param names and allowed values (e.g., status in ['pending','approved','denied']).
+- Prefer using server-side filters (e.g., status='approved' or status='pending') when available to reduce client-side scanning and avoid ambiguous matches. If a needed server-side filter exists but is not used, log this as a pre-check warning.
+[vc-00035] Minimal refund/audit summary schema to record after a money side-effect (what to keep and pass to supervisor):
+- After creating/confirming a refund, build a concise non-sensitive audit dict: { 'original_payment_request_id': int, 'refunded_amount': number, 'receiver_name': string, 'receiver_email_present': true/false, 'refunded_transaction_id': int, 'refunded_at': ISO string (from show_transaction or now), 'verification_status': 'verified'|'unverified', 'notes': short string }. Use only non-sensitive fields (do NOT include full emails/tokens in logs). Pass a scalar summary string (CSV-like) to apis.supervisor.complete_task(answer=...) per vc-00009.
+[vc-00038] Canonical inclusive N-day cutoff rule: interpret 'last N days (including today)' as: cutoff = now_utc - timedelta(days=(N-1)); accept items with created_at >= cutoff. Always parse timestamps into timezone-aware datetimes when possible (vc-00030 tolerant parsing), compare using full timedelta arithmetic, and avoid using (datetime_diff).days truncation which causes boundary errors.
+[vc-00039] Programmatic API-doc usage & server-side filter enforcement: after each apis.api_docs.show_api_doc(...) call, parse and cache the returned 'parameters' array to determine: (A) whether 'access_token' is required, (B) whether page_limit is supported and what its max allowed value is, and (C) which server-side filters exist (parameter names and allowed values, e.g., 'relationship', 'status', 'receiver_email'). Use server-side filters when available (e.g., phone.search_contacts relationship='coworker' or venmo.show_received_payment_requests status='pending' and receiver_email=...). If a 422 cites a parameter constraint (e.g., page_limit too large), automatically adjust that parameter to the documented limit and retry immediately (no sleep).
+[vc-00042] Automatic 422 adaptive-retry policy for param constraints: if an API call fails with a 422 validation error referencing parameter limits (examples: page_limit too large), parse the error message and/or previously-cached api-doc parameter constraints and retry with adjusted parameters (e.g., set page_limit = documented_max). Record this adaptation in logs. Only escalate when retries with doc-compliant parameters still fail.
+[vc-00043] Robust api-doc fallback & mutual-exclusivity enforcement
+- When apis.api_docs.show_api_doc(app_name,<api>) fails or returns 404/422 for an expected endpoint, do not crash: (A) programmatically try a short list of plausible alias names for the same intent (common playback aliases: ['play_music','start_playback','play_playlist','play_song','play']). (B) If an alias doc is found, parse its parameters and use it. (C) If none found, fail-fast with a clear error message listing attempted names. 
+- After selecting an endpoint doc, programmatically inspect parameters for mutual-exclusivity or 'one-of' constraints (e.g., play_music: only one of playlist_id/song_id/album_id allowed). Enforce that only a single mutually-exclusive parameter is passed at call time; if the task supplied conflicting inputs, either choose the safest single param (document choice) or ask a clarifying question.
+[vc-00044] Timezone-aware datetime invariant (strict): always use timezone-aware UTC datetimes for parsing and comparisons
+- Use datetime.now(timezone.utc) (or equivalent) for 'now_utc' and ensure every parsed API timestamp is converted to aware UTC before comparisons: parsed_dt = parsed_dt.astimezone(timezone.utc) if parsed_dt.tzinfo is not None else parsed_dt.replace(tzinfo=timezone.utc).
+- Implement a small parse wrapper (parse_iso_to_utc) that: strips trailing 'Z' -> '+00:00', tries datetime.fromisoformat, falls back to regex YYYY-MM-DD / YYYY, and ALWAYS returns tz-aware UTC. Use this wrapper everywhere (feed filtering, cutoff computations). Follow vc-00038 inclusive N-day cutoff once both sides are tz-aware.
+[vc-00049] Final-output formatting & pre-check: Before constructing the scalar answer for apis.supervisor.complete_task(answer=...):
+- Validate/coerce primitive types early (e.g., sent_total = float(sent_total)).
+- Avoid building one large, complex f-string with multiple embedded expressions. Prefer a simple explicit method: summary = "Sent:${:.2f},Received:${:.2f},Net:${:.2f},Count:{}".format(sent_total, received_total, received_total-sent_total, count).
+- Preview the numeric values and the final summary using safe_log (redacting secrets) immediately before calling complete_task.
+- Wrap the formatting + complete_task call in try/except that specifically catches formatting/ValueError and 422: on formatting failure fallback to str() or a minimal CSV serialization (e.g., "Sent:XX,Received:YY,Count:Z"). Log the chosen fallback reason.
+[vc-00051] Concrete sample-first pipeline template for playlist-length (or similar multi-resource) tasks:
+- Step 1: Single-purpose doc-inspect for each endpoint you will call (login, show_playlist_library, show_playlist, show_song); cache 'parameters' and page_limit/max info.
+- Step 2: Retrieve credentials (supervisor.show_account_passwords) and login; verify access_token present.
+- Step 3: Sample ONE page of playlist library (page_index=0). From this sample determine the canonical playlist id key (e.g., 'playlist_id' vs 'id') and sample item shape; record the normalizer mapping.
+- Step 4: Fetch ONE playlist_detail for one sampled playlist to detect how 'songs' is represented (list vs paginated dict). If paginated, detect nested paging parameters or an alternate songs endpoint name.
+- Step 5: From one sampled song (or one show_song call) confirm the song id key and duration key name (e.g., 'duration' vs 'length'). If duration missing on this sample, mark 'unknown-duration' handling required.
+- Step 6: Only after steps 1–5 succeed, run the bulk pagination/fetch using the established mappings and page_limit constraints. At each step run a tiny sanity check (counts, presence of expected keys) and abort/clarify if mismatched.
+[vc-00052] Duration unit detection (sample-first) before bulk aggregation:
+- Always sample N songs (N=3..5) via show_song before summing durations. Compute median_sample = median(duration_samples where non-null).
+- Heuristic conversion rules (apply in order):
+  * If median_sample > 1000 -> treat values as milliseconds; convert by dividing by 1000.0.
+  * Else if 60 <= median_sample <= 900 -> treat values as seconds (no conversion).
+  * Else if median_sample between 900 and 10000 or mixed (some >1000 some <1000) -> treat as ambiguous: (A) prefer majority rule (majority-ms -> divide by 1000), (B) if no majority, mark 'unit_inference_ambiguous' and follow fallback (ask user or use conservative ms->s conversion and record used_default & low confidence).
+- Always record and log (using safe_log) the sample values, the inferred unit, and the exact conversion applied before doing bulk sums. Do not proceed silently without this recorded inference.
+[vc-00054] Missing-duration handling & reporting rules:
+- Do NOT treat missing durations as zero silently. Compute avg_known_seconds = mean(duration_seconds of known songs). For songs with missing/None duration: (A) estimate duration = avg_known_seconds if at least one known duration exists; (B) if no known durations exist, follow the 'Fail/clarify' rule above.
+- When returning results, include (or log) counts: known_song_count, unknown_song_count, estimation_method ('avg_known' or 'default_value'), and a simple confidence rating (high/medium/low) derived from unknowns% (e.g., unknowns%>20 => low). If the environment is non-interactive, include these as a short scalar note in supervisor.complete_task(answer=<scalar>) (e.g., "Minutes:12,used_default:true,confidence:low").
+[vc-00055] Page-limit optimization when paginating lists:
+- When vc-00032 reveals a page_limit parameter and documented max, set page_limit to the documented maximum (e.g., page_limit=20) for list endpoints (playlist libraries, song lists) to reduce round-trips. Cache the documented max and reuse it for all subsequent paging calls in the run. If a 422 indicates page_limit is too large, adapt immediately to the documented limit and retry (vc-00042).
+[vc-00056] Deterministic rounding rule for minute conversion:
+- Convert total_seconds -> minutes using a documented method. If 'round to nearest' is requested, avoid relying on Python's default bankers rounding: implement halves-up explicitly when that is the intended behavior (minutes = int(math.floor(total_seconds/60.0 + 0.5))). Document which rounding method was used and include it in logs/answer if clarity matters.
+## TROUBLESHOOTING AND PITFALLS:
+
+[ts-00012] Handling common runtime errors and operational robustness:
+- 422 Validation errors when calling supervisor.complete_task(answer=...): catch 422, log message, and retry with a scalar serialization (CSV or summary count) or call complete_task() with no args if task is action-only.
+- Rate limits & transient failures: implement a simple retry policy with exponential backoff for state-changing calls (follow_artist, follow/unfollow operations, and heavy listing calls). On repeat failure, record the artist/id in an errors list and continue.
+- Unexpected page shapes: if a page-call returns a dict instead of list, normalize it (e.g., items = resp.get('items') or resp.get('artists') or resp if isinstance(resp, list)). Log unexpected raw responses and fail fast for schema-mismatch debugging.
+[ts-00019] Verify and retry side-effect calls (send_text_message, follow/unfollow, etc.)
+- After calling a side-effect API, assert presence of expected success fields (e.g., send_text_message -> {'message', 'text_message_id'}). If missing or error, retry with exponential backoff up to N attempts, record the failure into an errors list (failed_calls.append({'api':..., 'id':..., 'error':...})), and only call apis.supervisor.complete_task() after confirming success (or include failure status in the log).
+[ts-00033] Venmo create_transaction / approve_payment_request 422-handling recipe (actionable):
+- On 422 response from create_transaction or approve_payment_request, inspect the returned message string. If it contains 'Insufficient money' or similar: (A) attempt to call apis.venmo.show_payment_cards() and retry using a payment_card_id (immediate limited retries, no sleep); (B) if no cards or retry fails for all cards, record the failure and abort, returning a concise scalar to supervisor.complete_task.
+- If 422 message indicates 'payment card has expired' (or card-specific error): call show_payment_cards(), pick a non-expired card (compare expiry_month/expiry_year to current date), and retry with that card_id. If none are non-expired, abort and include guidance to the user to update cards.
+- For other 422 messages (rate limit, validation), record the exact failure per-item in an errors list and do not assume success. Always verify success by calling show_transaction(transaction_id, access_token).
+## OTHERS
+[misc-00003] Remember that the email addresses, access tokens and variables (e.g. spotify_password) in the example above are not valid anymore.
+[misc-00008] Once you have completed the task, make sure to call apis.supervisor.complete_task(). If the task asked for some information, return it as the answer argument, i.e. call apis.supervisor.complete_task(answer=<answer>). Many tasks do not require an answer, so in those cases, just call apis.supervisor.complete_task() i.e. do not pass any argument.

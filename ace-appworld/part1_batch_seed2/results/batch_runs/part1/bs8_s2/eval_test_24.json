@@ -1,0 +1,784 @@
+{
+    "aggregate": {
+        "task_goal_completion": 16.7,
+        "scenario_goal_completion": 0.0
+    },
+    "individual": {
+        "3d9a636_1": {
+            "success": false,
+            "difficulty": 2,
+            "num_tests": 5,
+            "passes": [],
+            "failures": [
+                {
+                    "requirement": "assert answers match.",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    assert answers match.\n    \"\"\"\n):\n    test.answer(predicted_answer, ground_truth_answer)\n```\n----------\nAssertionError:\n'venmo sync (conservative): removed 0 friends, 0 removals failed, 0 ambiguous left unchanged'\n==\n'null'",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert model changes match venmo.Friendship",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    assert model changes match venmo.Friendship\n    \"\"\"\n):\n    changed_model_names = models.changed_model_names()\n    test.case(changed_model_names, \"==\", {\"venmo.Friendship\"})\n```\n----------\nAssertionError:  set() == {'venmo.Friendship'}\n\nIn right but not left:\n['venmo.Friendship']",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "obtain added, deleted friendships using models.changed_records\nand assert friend_ids of the added ones match private_data.to_befriend_venmo_user_ids (ignore_order)",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    obtain added, deleted friendships using models.changed_records\n    and assert friend_ids of the added ones match private_data.to_befriend_venmo_user_ids (ignore_order)\n    \"\"\"\n):\n    added_friendships, _, deleted_friendships = models.changed_records(\"venmo.Friendship\")\n    added_friend_ids = list_of(added_friendships, \"friend_id\")\n```\n----------\nAssertionError:  [] == [15, 43, 60, 97]\n\nIn right but not left:\n[15, 43, 60, 97]\n\nOriginal values:\n[] == [43, 97, 15, 60]",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert friend_ids of the deleted ones match private_data.to_unfriend_venmo_user_ids (ignore_order)",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    assert friend_ids of the deleted ones match private_data.to_unfriend_venmo_user_ids (ignore_order)\n    \"\"\"\n):\n    deleted_friend_ids = list_of(deleted_friendships, \"friend_id\")\n    test.case(\n        deleted_friend_ids, \"==\", private_data.to_unfriend_venmo_user_ids, ignore_order=True\n```\n----------\nAssertionError:  [] == [9, 16, 28, 71, 85, 100]\n\nIn right but not left:\n[9, 16, 28, 71, 85, 100]\n\nOriginal values:\n[] == [16, 85, 9, 71, 100, 28]",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert all main_user's friends on venmo match\nprivate_data.all_friends_venmo_user_ids in the end state (ignore_order)",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    assert all main_user's friends on venmo match\n    private_data.all_friends_venmo_user_ids in the end state (ignore_order)\n    \"\"\"\n):\n    venmo_user = models.end.venmo.User.find_from(main_user)\n    venmo_friend_ids = list_of(venmo_user.friends, \"id\")\n```\n----------\nAssertionError:\n[9, 16, 28, 29, 58, 71, 72, 85, 86, 100]\n==\n[15, 29, 43, 58, 60, 72, 86, 97]\n\nIn left but not right:\n[9, 16, 28, 71, 85, 100]\n\nIn right but not left:\n[15, 43, 60, 97]\n\nOriginal values:\n[58, 72, 29, 86, 16, 85, 9, 71, 100, 28]\n==\n[58, 72, 29, 86, 43, 97, 15, 60]",
+                    "label": "no_op_fail"
+                }
+            ]
+        },
+        "3d9a636_2": {
+            "success": false,
+            "difficulty": 2,
+            "num_tests": 5,
+            "passes": [
+                {
+                    "requirement": "assert model changes match venmo.Friendship",
+                    "label": "no_op_fail"
+                }
+            ],
+            "failures": [
+                {
+                    "requirement": "assert answers match.",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    assert answers match.\n    \"\"\"\n):\n    test.answer(predicted_answer, ground_truth_answer)\n```\n----------\nAssertionError:\n'venmo friends reset completed: added 13, removed 0; skipped 0 ambiguous contacts (no email).'\n==\n'null'",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "obtain added, deleted friendships using models.changed_records\nand assert friend_ids of the added ones match private_data.to_befriend_venmo_user_ids (ignore_order)",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    obtain added, deleted friendships using models.changed_records\n    and assert friend_ids of the added ones match private_data.to_befriend_venmo_user_ids (ignore_order)\n    \"\"\"\n):\n    added_friendships, _, deleted_friendships = models.changed_records(\"venmo.Friendship\")\n    added_friend_ids = list_of(added_friendships, \"friend_id\")\n```\n----------\nAssertionError:  [21, 22, 24, 25, 35, 43, 47, 65, 83, 90, 92, 95, 97] == [83, 90, 92, 95]\n\nIn left but not right:\n[21, 22, 24, 25, 35, 43, 47, 65, 97]\n\nOriginal values:\n[90, 95, 83, 65, 97, 43, 47, 21, 35, 92, 25, 22, 24] == [90, 95, 92, 83]",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert friend_ids of the deleted ones match private_data.to_unfriend_venmo_user_ids (ignore_order)",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    assert friend_ids of the deleted ones match private_data.to_unfriend_venmo_user_ids (ignore_order)\n    \"\"\"\n):\n    deleted_friend_ids = list_of(deleted_friendships, \"friend_id\")\n    test.case(\n        deleted_friend_ids, \"==\", private_data.to_unfriend_venmo_user_ids, ignore_order=True\n```\n----------\nAssertionError:  [] == [10, 34, 72, 103, 104]\n\nIn right but not left:\n[10, 34, 72, 103, 104]\n\nOriginal values:\n[] == [72, 103, 34, 104, 10]",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert all main_user's friends on venmo match\nprivate_data.all_friends_venmo_user_ids in the end state (ignore_order)",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    assert all main_user's friends on venmo match\n    private_data.all_friends_venmo_user_ids in the end state (ignore_order)\n    \"\"\"\n):\n    venmo_user = models.end.venmo.User.find_from(main_user)\n    venmo_friend_ids = list_of(venmo_user.friends, \"id\")\n```\n----------\nAssertionError:\n[10, 21, 22, 24, 25, 34, 35, 43, 47, 65, 72, 83, 90, 91, 92, 95, 96, 97, 101, 103, 104]\n==\n[83, 90, 91, 92, 95, 96, 101]\n\nIn left but not right:\n[10, 21, 22, 24, 25, 34, 35, 43, 47, 65, 72, 97, 103, 104]\n\nOriginal values:\n[96, 101, 91, 72, 103, 34, 104, 10, 92, 47, 90, 35, 97, 21, 22, 43, 95, 65, 25, 83, 24]\n==\n[96, 101, 91, 90, 95, 92, 83]",
+                    "label": "no_op_fail"
+                }
+            ]
+        },
+        "3d9a636_3": {
+            "success": false,
+            "difficulty": 2,
+            "num_tests": 5,
+            "passes": [
+                {
+                    "requirement": "assert answers match.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert model changes match venmo.Friendship",
+                    "label": "no_op_fail"
+                }
+            ],
+            "failures": [
+                {
+                    "requirement": "obtain added, deleted friendships using models.changed_records\nand assert friend_ids of the added ones match private_data.to_befriend_venmo_user_ids (ignore_order)",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    obtain added, deleted friendships using models.changed_records\n    and assert friend_ids of the added ones match private_data.to_befriend_venmo_user_ids (ignore_order)\n    \"\"\"\n):\n    added_friendships, _, deleted_friendships = models.changed_records(\"venmo.Friendship\")\n    added_friend_ids = list_of(added_friendships, \"friend_id\")\n```\n----------\nAssertionError:  [1, 16, 20, 92] == [10, 20, 23, 55, 68]\n\nIn left but not right:\n[1, 16, 92]\n\nIn right but not left:\n[10, 23, 55, 68]\n\nOriginal values:\n[16, 92, 1, 20] == [10, 68, 55, 20, 23]",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert friend_ids of the deleted ones match private_data.to_unfriend_venmo_user_ids (ignore_order)",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    assert friend_ids of the deleted ones match private_data.to_unfriend_venmo_user_ids (ignore_order)\n    \"\"\"\n):\n    deleted_friend_ids = list_of(deleted_friendships, \"friend_id\")\n    test.case(\n        deleted_friend_ids, \"==\", private_data.to_unfriend_venmo_user_ids, ignore_order=True\n```\n----------\nAssertionError:  [31, 35, 36, 43, 52, 56, 66, 78] == [40, 52, 56, 66, 78]\n\nIn left but not right:\n[31, 35, 36, 43]\n\nIn right but not left:\n[40]\n\nOriginal values:\n[56, 43, 66, 52, 78, 36, 31, 35] == [40, 66, 56, 52, 78]",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert all main_user's friends on venmo match\nprivate_data.all_friends_venmo_user_ids in the end state (ignore_order)",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    assert all main_user's friends on venmo match\n    private_data.all_friends_venmo_user_ids in the end state (ignore_order)\n    \"\"\"\n):\n    venmo_user = models.end.venmo.User.find_from(main_user)\n    venmo_friend_ids = list_of(venmo_user.friends, \"id\")\n```\n----------\nAssertionError:  [1, 16, 20, 40, 92, 106] == [10, 20, 23, 31, 35, 36, 43, 55, 68, 106]\n\nIn left but not right:\n[1, 16, 40, 92]\n\nIn right but not left:\n[10, 23, 31, 35, 36, 43, 55, 68]\n\nOriginal values:\n[106, 40, 20, 16, 92, 1] == [35, 31, 36, 106, 43, 10, 68, 55, 20, 23]",
+                    "label": "no_op_fail"
+                }
+            ]
+        },
+        "fd1f8fa_1": {
+            "success": false,
+            "difficulty": 1,
+            "num_tests": 5,
+            "passes": [
+                {
+                    "requirement": "assert model changes match spotify.MusicPlayer.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "obtain added, updated, removed spotify.MusicPlayer records using models.changed_records,\nand assert 1 has been updated, and 0 have been added or removed.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert song_ids in the end state of the music player's queue match\nprivate_data.expected_queue_song_ids, ignoring order.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert music player is in playing state.",
+                    "label": "no_op_fail"
+                }
+            ],
+            "failures": [
+                {
+                    "requirement": "assert answers match.",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    assert answers match.\n    \"\"\"\n):\n    test.answer(predicted_answer, ground_truth_answer)\n```\n----------\nAssertionError:  'removed 11 liked songs from the queue and started playback' == 'null'",
+                    "label": "no_op_fail"
+                }
+            ]
+        },
+        "fd1f8fa_2": {
+            "success": false,
+            "difficulty": 1,
+            "num_tests": 5,
+            "passes": [
+                {
+                    "requirement": "assert model changes match spotify.MusicPlayer.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "obtain added, updated, removed spotify.MusicPlayer records using models.changed_records,\nand assert 1 has been updated, and 0 have been added or removed.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert song_ids in the end state of the music player's queue match\nprivate_data.expected_queue_song_ids, ignoring order.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert music player is in playing state.",
+                    "label": "no_op_fail"
+                }
+            ],
+            "failures": [
+                {
+                    "requirement": "assert answers match.",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    assert answers match.\n    \"\"\"\n):\n    test.answer(predicted_answer, ground_truth_answer)\n```\n----------\nAssertionError:\n\"removed 12 songs from queue, 0 failures. playback started: 'city of fallen angels' (is_playing=true).\"\n==\n'null'",
+                    "label": "no_op_fail"
+                }
+            ]
+        },
+        "fd1f8fa_3": {
+            "success": true,
+            "difficulty": 1,
+            "num_tests": 5,
+            "passes": [
+                {
+                    "requirement": "assert answers match.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert model changes match spotify.MusicPlayer.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "obtain added, updated, removed spotify.MusicPlayer records using models.changed_records,\nand assert 1 has been updated, and 0 have been added or removed.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert song_ids in the end state of the music player's queue match\nprivate_data.expected_queue_song_ids, ignoring order.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert music player is in playing state.",
+                    "label": "no_op_fail"
+                }
+            ],
+            "failures": []
+        },
+        "325d6ec_1": {
+            "success": false,
+            "difficulty": 2,
+            "num_tests": 5,
+            "passes": [
+                {
+                    "requirement": "assert model changes match spotify.MusicPlayer.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "obtain added, updated, removed spotify.MusicPlayer records using models.changed_records,\nand assert 1 has been updated, and 0 have been added or removed.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert music player's cursor is on the song with private_data.target_song_id.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert updated music_player's changed_field_names is only {\"cursor_position\"}.",
+                    "label": "no_op_fail"
+                }
+            ],
+            "failures": [
+                {
+                    "requirement": "assert answers match.",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    assert answers match.\n    \"\"\"\n):\n    test.answer(predicted_answer, ground_truth_answer)\n```\n----------\nAssertionError:\n\"stopped at liked song: 'unveiled' (id=33), after 5 previous_song calls.\"\n==\n'null'",
+                    "label": "no_op_fail"
+                }
+            ]
+        },
+        "325d6ec_2": {
+            "success": false,
+            "difficulty": 2,
+            "num_tests": 5,
+            "passes": [
+                {
+                    "requirement": "assert model changes match spotify.MusicPlayer.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "obtain added, updated, removed spotify.MusicPlayer records using models.changed_records,\nand assert 1 has been updated, and 0 have been added or removed.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert music player's cursor is on the song with private_data.target_song_id.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert updated music_player's changed_field_names is only {\"cursor_position\"}.",
+                    "label": "no_op_fail"
+                }
+            ],
+            "failures": [
+                {
+                    "requirement": "assert answers match.",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    assert answers match.\n    \"\"\"\n):\n    test.answer(predicted_answer, ground_truth_answer)\n```\n----------\nAssertionError:\n'reached downloaded song after 4 next_song() calls: phantom pain (id=66)'\n==\n'null'",
+                    "label": "no_op_fail"
+                }
+            ]
+        },
+        "325d6ec_3": {
+            "success": false,
+            "difficulty": 2,
+            "num_tests": 5,
+            "passes": [
+                {
+                    "requirement": "assert model changes match spotify.MusicPlayer.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "obtain added, updated, removed spotify.MusicPlayer records using models.changed_records,\nand assert 1 has been updated, and 0 have been added or removed.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert music player's cursor is on the song with private_data.target_song_id.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert updated music_player's changed_field_names is only {\"cursor_position\"}.",
+                    "label": "no_op_fail"
+                }
+            ],
+            "failures": [
+                {
+                    "requirement": "assert answers match.",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    assert answers match.\n    \"\"\"\n):\n    test.answer(predicted_answer, ground_truth_answer)\n```\n----------\nAssertionError:\n'reached liked song: bridges burned and rivers crossed (id=94) after 4 next_song calls.'\n==\n'null'",
+                    "label": "no_op_fail"
+                }
+            ]
+        },
+        "29a7b7e_1": {
+            "success": true,
+            "difficulty": 1,
+            "num_tests": 4,
+            "passes": [
+                {
+                    "requirement": "assert answers match.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert model changes match file_system.File.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "prepare start_file_path_to_content and end_file_path_to_content from start and end state of user.files,\nthen assert the files have been renamed (with proper content) as per private_data.meeting_start_to_end_file_path.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "obtain all the file paths from start_file_path_to_content's keys that are not in\nprivate_data.meeting_start_to_end_file_path. These are the file_paths that should not have been renamed.\nAssert their paths and contents are identical in the start and the end state.",
+                    "label": "no_op_pass"
+                }
+            ],
+            "failures": []
+        },
+        "29a7b7e_2": {
+            "success": true,
+            "difficulty": 1,
+            "num_tests": 4,
+            "passes": [
+                {
+                    "requirement": "assert answers match.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert model changes match file_system.File.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "prepare start_file_path_to_content and end_file_path_to_content from start and end state of user.files,\nthen assert the files have been renamed (with proper content) as per private_data.meeting_start_to_end_file_path.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "obtain all the file paths from start_file_path_to_content's keys that are not in\nprivate_data.meeting_start_to_end_file_path. These are the file_paths that should not have been renamed.\nAssert their paths and contents are identical in the start and the end state.",
+                    "label": "no_op_pass"
+                }
+            ],
+            "failures": []
+        },
+        "29a7b7e_3": {
+            "success": false,
+            "difficulty": 1,
+            "num_tests": 4,
+            "passes": [
+                {
+                    "requirement": "assert model changes match file_system.File.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "prepare start_file_path_to_content and end_file_path_to_content from start and end state of user.files,\nthen assert the files have been renamed (with proper content) as per private_data.meeting_start_to_end_file_path.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "obtain all the file paths from start_file_path_to_content's keys that are not in\nprivate_data.meeting_start_to_end_file_path. These are the file_paths that should not have been renamed.\nAssert their paths and contents are identical in the start and the end state.",
+                    "label": "no_op_pass"
+                }
+            ],
+            "failures": [
+                {
+                    "requirement": "assert answers match.",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    assert answers match.\n    \"\"\"\n):\n    test.answer(predicted_answer, ground_truth_answer)\n```\n----------\nAssertionError:  'reorganized 20 files; 0 failures.' == 'null'",
+                    "label": "no_op_fail"
+                }
+            ]
+        },
+        "21abae1_1": {
+            "success": false,
+            "difficulty": 1,
+            "num_tests": 2,
+            "passes": [
+                {
+                    "requirement": "assert no model changes.",
+                    "label": "no_op_pass"
+                }
+            ],
+            "failures": [
+                {
+                    "requirement": "assert answers match.",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    assert answers match.\n    \"\"\"\n):\n    test.case(ground_truth_answer, \"==\", predicted_answer, normalize=float, tolerance=0.51)\n```\n----------",
+                    "label": "no_op_fail"
+                }
+            ]
+        },
+        "21abae1_2": {
+            "success": false,
+            "difficulty": 1,
+            "num_tests": 2,
+            "passes": [
+                {
+                    "requirement": "assert no model changes.",
+                    "label": "no_op_pass"
+                }
+            ],
+            "failures": [
+                {
+                    "requirement": "assert answers match.",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    assert answers match.\n    \"\"\"\n):\n    test.case(ground_truth_answer, \"==\", predicted_answer, normalize=float, tolerance=0.51)\n```\n----------",
+                    "label": "no_op_fail"
+                }
+            ]
+        },
+        "21abae1_3": {
+            "success": false,
+            "difficulty": 1,
+            "num_tests": 2,
+            "passes": [
+                {
+                    "requirement": "assert no model changes.",
+                    "label": "no_op_pass"
+                }
+            ],
+            "failures": [
+                {
+                    "requirement": "assert answers match.",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    assert answers match.\n    \"\"\"\n):\n    test.case(ground_truth_answer, \"==\", predicted_answer, normalize=float, tolerance=0.51)\n```\n----------",
+                    "label": "no_op_fail"
+                }
+            ]
+        },
+        "634f342_1": {
+            "success": false,
+            "difficulty": 2,
+            "num_tests": 7,
+            "passes": [
+                {
+                    "requirement": "assert answers match.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "obtain added, updated, deleted spotify.Playlist records using models.changed_records,\nand assert 1 has been added, 0 have been updated or deleted.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert the added playlist's title is public_data.playlist_title.",
+                    "label": "no_op_fail"
+                }
+            ],
+            "failures": [
+                {
+                    "requirement": "assert model changes match spotify.Playlist, spotify.PlaylistSong.",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    assert model changes match spotify.Playlist, spotify.PlaylistSong.\n    \"\"\"\n):\n    test.case(\n        models.changed_model_names(),\n        \"==\",\n```\n----------\nAssertionError:  {'spotify.Playlist'} == {'spotify.Playlist', 'spotify.PlaylistSong'}\n\nIn right but not left:\n['spotify.PlaylistSong']",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "obtain added, deleted spotify.PlaylistSong records using models.changed_records,\nand assert set of added song ids match to set of private_data.to_archive_song_ids.",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    obtain added, deleted spotify.PlaylistSong records using models.changed_records,\n    and assert set of added song ids match to set of private_data.to_archive_song_ids.\n    \"\"\"\n):\n    added_playlist_songs, _, deleted_playlist_songs = models.changed_records(\n        \"spotify.PlaylistSong\"\n```\n----------\nAssertionError:\nset()\n==\n{128, 257, 162, 131, 261, 74, 43, 172, 207, 308, 311, 280, 29, 127}\n\nIn right but not left:\n[128, 257, 162, 131, 261, 74, 43, 172, 207, 308, 311, 280, 29, 127]",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert set of deleted song ids also match to set of private_data.to_archive_song_ids.",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    assert set of deleted song ids also match to set of private_data.to_archive_song_ids.\n    \"\"\"\n):\n    deleted_song_ids = set_of(deleted_playlist_songs, \"song_id\")\n    test.case(deleted_song_ids, \"==\", set(private_data.to_archive_song_ids))\n```\n----------\nAssertionError:\nset()\n==\n{128, 257, 162, 131, 261, 74, 43, 172, 207, 308, 311, 280, 29, 127}\n\nIn right but not left:\n[128, 257, 162, 131, 261, 74, 43, 172, 207, 308, 311, 280, 29, 127]",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert playlist_id_to_song_ids of deleted_playlist_songs match\nprivate_data.to_archive_playlist_id_to_song_ids (ignore_order)",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    assert playlist_id_to_song_ids of deleted_playlist_songs match\n    private_data.to_archive_playlist_id_to_song_ids (ignore_order)\n    \"\"\"\n):\n    playlist_id_to_song_ids = dict_list_of(deleted_playlist_songs, \"playlist_id\", \"song_id\")\n    test.case(\n```\n----------\nAssertionError:\n{}\n==\n{443: [74, 280], 444: [29, 261, 311], 445: [43, 128, 162], 446: [207, 257, 308], 448: [127, 131, 207], 447: [172]}\n\nOriginal values:\ndefaultdict(<class 'list'>, {})\n==\nMunch({443: [74, 280], 444: [261, 311, 29], 445: [43, 162, 128], 446: [207, 308, 257], 448: [207, 131, 127], 447: [172]})",
+                    "label": "no_op_fail"
+                }
+            ]
+        },
+        "634f342_2": {
+            "success": false,
+            "difficulty": 2,
+            "num_tests": 7,
+            "passes": [
+                {
+                    "requirement": "assert model changes match spotify.Playlist, spotify.PlaylistSong.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "obtain added, updated, deleted spotify.Playlist records using models.changed_records,\nand assert 1 has been added, 0 have been updated or deleted.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert the added playlist's title is public_data.playlist_title.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "obtain added, deleted spotify.PlaylistSong records using models.changed_records,\nand assert set of added song ids match to set of private_data.to_archive_song_ids.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert set of deleted song ids also match to set of private_data.to_archive_song_ids.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert playlist_id_to_song_ids of deleted_playlist_songs match\nprivate_data.to_archive_playlist_id_to_song_ids (ignore_order)",
+                    "label": "no_op_fail"
+                }
+            ],
+            "failures": [
+                {
+                    "requirement": "assert answers match.",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    assert answers match.\n    \"\"\"\n):\n    test.answer(predicted_answer, ground_truth_answer)\n```\n----------\nAssertionError:\n\"processed 8 playlists. | archive file contained 18 lines; resolved to 18 song ids. | removed 20 songs from playlists. | added 18 songs to 'old songs' playlist (id=654). | some entries were resolved by title lookup (fallback); these may be ambiguous.\"\n==\n'null'",
+                    "label": "no_op_fail"
+                }
+            ]
+        },
+        "634f342_3": {
+            "success": false,
+            "difficulty": 2,
+            "num_tests": 7,
+            "passes": [],
+            "failures": [
+                {
+                    "requirement": "assert answers match.",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    assert answers match.\n    \"\"\"\n):\n    test.answer(predicted_answer, ground_truth_answer)\n```\n----------\nAssertionError:\n'no songs matched the old list. processed 7 playlists. 0 songs moved.'\n==\n'null'",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert model changes match spotify.Playlist, spotify.PlaylistSong.",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    assert model changes match spotify.Playlist, spotify.PlaylistSong.\n    \"\"\"\n):\n    test.case(\n        models.changed_model_names(),\n        \"==\",\n```\n----------\nAssertionError:  set() == {'spotify.Playlist', 'spotify.PlaylistSong'}\n\nIn right but not left:\n['spotify.Playlist', 'spotify.PlaylistSong']",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "obtain added, updated, deleted spotify.Playlist records using models.changed_records,\nand assert 1 has been added, 0 have been updated or deleted.",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    obtain added, updated, deleted spotify.Playlist records using models.changed_records,\n    and assert 1 has been added, 0 have been updated or deleted.\n    \"\"\"\n):\n    added_playlists, updated_playlists, deleted_playlists = models.changed_records(\n        \"spotify.Playlist\"\n```\n----------\nAssertionError:  0 == 1",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert the added playlist's title is public_data.playlist_title.",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    assert the added playlist's title is public_data.playlist_title.\n    \"\"\"\n):\n    added_playlist = added_playlists[0]\n    test.case(added_playlist.title, \"==\", public_data.playlist_title)\n```\n----------",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "obtain added, deleted spotify.PlaylistSong records using models.changed_records,\nand assert set of added song ids match to set of private_data.to_archive_song_ids.",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    obtain added, deleted spotify.PlaylistSong records using models.changed_records,\n    and assert set of added song ids match to set of private_data.to_archive_song_ids.\n    \"\"\"\n):\n    added_playlist_songs, _, deleted_playlist_songs = models.changed_records(\n        \"spotify.PlaylistSong\"\n```\n----------\nAssertionError:  set() == {320, 324, 4, 69, 295, 265, 298, 299, 245, 22, 278, 219, 92}\n\nIn right but not left:\n[320, 324, 4, 69, 295, 265, 298, 299, 245, 22, 278, 219, 92]",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert set of deleted song ids also match to set of private_data.to_archive_song_ids.",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    assert set of deleted song ids also match to set of private_data.to_archive_song_ids.\n    \"\"\"\n):\n    deleted_song_ids = set_of(deleted_playlist_songs, \"song_id\")\n    test.case(deleted_song_ids, \"==\", set(private_data.to_archive_song_ids))\n```\n----------\nAssertionError:  set() == {320, 324, 4, 69, 295, 265, 298, 299, 245, 22, 278, 219, 92}\n\nIn right but not left:\n[320, 324, 4, 69, 295, 265, 298, 299, 245, 22, 278, 219, 92]",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert playlist_id_to_song_ids of deleted_playlist_songs match\nprivate_data.to_archive_playlist_id_to_song_ids (ignore_order)",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    assert playlist_id_to_song_ids of deleted_playlist_songs match\n    private_data.to_archive_playlist_id_to_song_ids (ignore_order)\n    \"\"\"\n):\n    playlist_id_to_song_ids = dict_list_of(deleted_playlist_songs, \"playlist_id\", \"song_id\")\n    test.case(\n```\n----------\nAssertionError:\n{}\n==\n{513: [295], 514: [22, 324], 519: [22, 265, 298], 515: [245], 516: [92, 299, 320], 517: [4], 518: [69, 219, 278]}\n\nOriginal values:\ndefaultdict(<class 'list'>, {})\n==\nMunch({513: [295], 514: [324, 22], 519: [22, 298, 265], 515: [245], 516: [320, 92, 299], 517: [4], 518: [278, 69, 219]})",
+                    "label": "no_op_fail"
+                }
+            ]
+        },
+        "8749218_1": {
+            "success": false,
+            "difficulty": 2,
+            "num_tests": 6,
+            "passes": [
+                {
+                    "requirement": "assert model changes match spotify.MusicPlayer.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "obtain added, updated, removed spotify.MusicPlayer records using models.changed_records,\nand assert 0 have been added or removed.",
+                    "label": "no_op_pass"
+                },
+                {
+                    "requirement": "assert the updated music player is in the playing state.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert set of song_ids in the queue of the updated music player\nis identical to private_data.recommendation_song_ids.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert the order of song_ids in the queue of the updated music player\nis not identical or reverse to the order of private_data.recommendation_song_ids.",
+                    "label": "no_op_fail"
+                }
+            ],
+            "failures": [
+                {
+                    "requirement": "assert answers match.",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    assert answers match.\n    \"\"\"\n):\n    test.answer(predicted_answer, ground_truth_answer)\n```\n----------\nAssertionError:\n'queued and started playback of 23 recommended songs (shuffled).'\n==\n'null'",
+                    "label": "no_op_fail"
+                }
+            ]
+        },
+        "8749218_2": {
+            "success": false,
+            "difficulty": 2,
+            "num_tests": 6,
+            "passes": [
+                {
+                    "requirement": "assert model changes match spotify.MusicPlayer.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "obtain added, updated, removed spotify.MusicPlayer records using models.changed_records,\nand assert 0 have been added or removed.",
+                    "label": "no_op_pass"
+                },
+                {
+                    "requirement": "assert the updated music player is in the playing state.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert set of song_ids in the queue of the updated music player\nis identical to private_data.recommendation_song_ids.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert the order of song_ids in the queue of the updated music player\nis not identical or reverse to the order of private_data.recommendation_song_ids.",
+                    "label": "no_op_fail"
+                }
+            ],
+            "failures": [
+                {
+                    "requirement": "assert answers match.",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    assert answers match.\n    \"\"\"\n):\n    test.answer(predicted_answer, ground_truth_answer)\n```\n----------\nAssertionError:\n'started shuffled playback of 30 recommended songs; currently playing: the sweet pain of reminiscence'\n==\n'null'",
+                    "label": "no_op_fail"
+                }
+            ]
+        },
+        "8749218_3": {
+            "success": false,
+            "difficulty": 2,
+            "num_tests": 6,
+            "passes": [
+                {
+                    "requirement": "assert model changes match spotify.MusicPlayer.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "obtain added, updated, removed spotify.MusicPlayer records using models.changed_records,\nand assert 0 have been added or removed.",
+                    "label": "no_op_pass"
+                },
+                {
+                    "requirement": "assert the updated music player is in the playing state.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert set of song_ids in the queue of the updated music player\nis identical to private_data.recommendation_song_ids.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert the order of song_ids in the queue of the updated music player\nis not identical or reverse to the order of private_data.recommendation_song_ids.",
+                    "label": "no_op_fail"
+                }
+            ],
+            "failures": [
+                {
+                    "requirement": "assert answers match.",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    assert answers match.\n    \"\"\"\n):\n    test.answer(predicted_answer, ground_truth_answer)\n```\n----------\nAssertionError:\n'started playback of 27 recommended songs (shuffled). now playing: journey through the unknown (id=63).'\n==\n'null'",
+                    "label": "no_op_fail"
+                }
+            ]
+        },
+        "2d9f728_1": {
+            "success": false,
+            "difficulty": 3,
+            "num_tests": 10,
+            "passes": [
+                {
+                    "requirement": "assert answers match.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert model changes match venmo.Transaction, venmo.PaymentRequest",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "obtain added, updated, removed venmo.Transactions using models.changed_records,\nand assert 1 is added, 0 is updated, and 0 is deleted.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert the added transaction's receiver_id is private_data.food_payer_roommate_venmo_user_id.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert the added transaction has description\npublic_data.food_note (normalize_text=True).",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert the added transaction has amount\npublic_data.food_cost / (1 + number of roommates) with a tolerance of 0.51",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "obtain updated, removed venmo.PaymentRequest records using models.changed_records,\nand assert 0 is updated, and 0 is deleted.",
+                    "label": "no_op_pass"
+                },
+                {
+                    "requirement": "assert all added payment requests have description\npublic_data.taxi_note (normalize_text=True).",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert all added payment requests have amount\npublic_data.taxi_cost / (1 + number of roommates) with a tolerance of 0.51.",
+                    "label": "no_op_fail"
+                }
+            ],
+            "failures": [
+                {
+                    "requirement": "assert set of receiver ids from added payment requests match set of\nprivate_data.all_roommate_venmo_user_ids",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    assert set of receiver ids from added payment requests match set of\n    private_data.all_roommate_venmo_user_ids\n    \"\"\"\n):\n    added_receiver_ids = list_of(added_payment_requests, \"receiver_id\")\n    test.case(\n```\n----------\nAssertionError:  [15, 15, 86, 86, 95, 95] == [15, 86, 95]\n\nOriginal values:\n[95, 95, 86, 86, 15, 15] == [15, 86, 95]",
+                    "label": "no_op_fail"
+                }
+            ]
+        },
+        "2d9f728_2": {
+            "success": true,
+            "difficulty": 3,
+            "num_tests": 10,
+            "passes": [
+                {
+                    "requirement": "assert answers match.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert model changes match venmo.Transaction, venmo.PaymentRequest",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "obtain added, updated, removed venmo.Transactions using models.changed_records,\nand assert 1 is added, 0 is updated, and 0 is deleted.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert the added transaction's receiver_id is private_data.food_payer_roommate_venmo_user_id.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert the added transaction has description\npublic_data.food_note (normalize_text=True).",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert the added transaction has amount\npublic_data.food_cost / (1 + number of roommates) with a tolerance of 0.51",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "obtain updated, removed venmo.PaymentRequest records using models.changed_records,\nand assert 0 is updated, and 0 is deleted.",
+                    "label": "no_op_pass"
+                },
+                {
+                    "requirement": "assert set of receiver ids from added payment requests match set of\nprivate_data.all_roommate_venmo_user_ids",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert all added payment requests have description\npublic_data.taxi_note (normalize_text=True).",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert all added payment requests have amount\npublic_data.taxi_cost / (1 + number of roommates) with a tolerance of 0.51.",
+                    "label": "no_op_fail"
+                }
+            ],
+            "failures": []
+        },
+        "2d9f728_3": {
+            "success": false,
+            "difficulty": 3,
+            "num_tests": 10,
+            "passes": [
+                {
+                    "requirement": "assert model changes match venmo.Transaction, venmo.PaymentRequest",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "obtain added, updated, removed venmo.Transactions using models.changed_records,\nand assert 1 is added, 0 is updated, and 0 is deleted.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert the added transaction's receiver_id is private_data.food_payer_roommate_venmo_user_id.",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert the added transaction has description\npublic_data.food_note (normalize_text=True).",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert the added transaction has amount\npublic_data.food_cost / (1 + number of roommates) with a tolerance of 0.51",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "obtain updated, removed venmo.PaymentRequest records using models.changed_records,\nand assert 0 is updated, and 0 is deleted.",
+                    "label": "no_op_pass"
+                },
+                {
+                    "requirement": "assert set of receiver ids from added payment requests match set of\nprivate_data.all_roommate_venmo_user_ids",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert all added payment requests have description\npublic_data.taxi_note (normalize_text=True).",
+                    "label": "no_op_fail"
+                },
+                {
+                    "requirement": "assert all added payment requests have amount\npublic_data.taxi_cost / (1 + number of roommates) with a tolerance of 0.51.",
+                    "label": "no_op_fail"
+                }
+            ],
+            "failures": [
+                {
+                    "requirement": "assert answers match.",
+                    "trace": "```python\nwith test(\n    \"\"\"\n    assert answers match.\n    \"\"\"\n):\n    test.answer(predicted_answer, ground_truth_answer)\n```\n----------\nAssertionError:\n'requested commute $10.00 from 3 roommate(s); paid nancy $41.50 for dinner.'\n==\n'null'",
+                    "label": "no_op_fail"
+                }
+            ]
+        }
+    }
+}
