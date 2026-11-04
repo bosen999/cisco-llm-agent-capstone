@@ -9,7 +9,7 @@ This document keeps track of the project's weekly progresses following the propo
 | --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | --- |
 | Dry run + logging check | All | ● | | | | | | In progress |
 | Depth runs | Ginger, Bosen | | ● | ● | | | | Planned |
-| Batch runs | Yuwei, Zimo | | ● | ● | | | | Planned |
+| Batch runs | Yuwei, Zimo | | ● | ● | | | | Completed |
 | Playbook ablations | Ginger, Bosen | | | ● | ● | | | Planned |
 | Transfer runs | Yuwei, Zimo | | | | ● | ● | | Planned |
 | Writing | All | | | | | ● | ● | Planned |
@@ -22,6 +22,7 @@ Status options: Planned / In progress / Completed / Blocked.
 
 - ACE-AppWorld setup (Ginger): The three-task adaptation dry run passed. Logging checks are recorded.
 - Batch pipeline check (Yuwei): batch_size > 1 runs end to end after a third patch; results in `results/batch_runs/`.
+- Part 1 batch sweep (Yuwei, Zimo): all planned runs done (bs 1 × 3 seeds, bs 4/8/16 × 2 seeds); results in `results/batch_runs/part1/`.
 - The status above does not yet confirm completion across all team members.
 
 ### Milestones
@@ -71,3 +72,19 @@ This week’s focus is the dry run and logging check. The three-task dry run pas
 ### Next steps
 
 According to the project timetable, next week we will begin depth runs and carry forward any logging improvements identified in this week’s checks.
+
+## Week of November 2–8, 2026
+
+### Part 1 batch sweep (Yuwei, Zimo)
+
+- Completed all planned batch runs: anchor (bs 1) with 3 seeds and bs 4, 8, 16 with 2 seeds each, on train_30 → test_24 with the baseline's settings. Details and per-run results: `results/batch_runs/part1/README.md`.
+- Official TGC is far below the no-learning baseline (56.9) for 8 of 9 runs: anchor 18.0, bs 4 10.4, bs 8 8.3, bs 16 39.6 (means). In those runs the playbook taught the agent to submit a summary on tasks that expect no answer, which fails the answer check. The one exception (bs 16 seed 2) learned the correct rule and scored 70.8.
+- Ignoring only that answer check, the batch runs are close to the baseline, while the anchor's much longer playbook also hurts the actions themselves.
+- Larger batches train faster (about 99–132 min at bs 1 vs 33–45 min at bs 4–16) and produce smaller playbooks (96–140 bullets vs 24–62).
+- Seed 2 added patch 04 (retry empty OpenRouter responses); anchor seed 2 was resumed after an interrupted run.
+
+### Next steps
+
+- Discuss the answer-format finding with Nesreen and whether to add a variant where the Reflector sees unit-test results.
+- Start Part 2 ablations from the existing playbooks; define and implement depth for the depth sweep.
+
