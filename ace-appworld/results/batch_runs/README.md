@@ -1,8 +1,35 @@
-# Batch runs (Yuwei)
+# Batch runs (Yuwei, Zimo)
 
-This folder has my first batch-size runs on ACE-AppWorld. I used Ginger's setup (ENVIRONMENT_SETUP.md) as-is, same pinned source, same two patches, same .venv1 and constraints, GPT-5-mini for generator / reflector / curator, no ground truth. The only extra thing is a third patch for batch_size > 1 (see below).
+This folder has everything for the batch-size part of the project (Part 1 batch sweep, owned by Yuwei and Zimo).
 
-Everything here is adaptation mode on train tasks, so the pass rates are "while learning" numbers, not held-out performance. More on that at the bottom.
+| Folder | What it is | Who |
+|---|---|---|
+| `part1/` | **Main results.** The planned Part 1 batch sweep: train on 30 tasks, freeze the playbook, evaluate on test_24. bs 1 (anchor) with 3 seeds, bs 4/8/16 with 2 seeds each. | Yuwei: seed 1 and anchor seed 3. Zimo: seed 2 |
+| `align_3tasks/` | Pipeline check: Ginger's 3-task dry run reproduced with batch sizes 1–4 | Yuwei |
+| `pilot_12tasks/` | Pipeline check: 12-task training pilot, bs 1 vs bs 4 | Yuwei |
+
+## Part 1 results in short
+
+Full table, setup and notes: `part1/README.md`. Mean across seeds on the 24 test tasks:
+
+| Config | Seeds | Official TGC | Lenient TGC* |
+|---|---|---|---|
+| No-learning baseline | 3 | 56.9 | 61.1 |
+| bs 1 (anchor) | 3 | 18.0 | 33.3 |
+| bs 4 | 2 | 10.4 | 52.1 |
+| bs 8 | 2 | 8.3 | 52.1 |
+| bs 16 | 2 | 39.6 | 60.4 |
+
+\* Ignores only the answer check on tasks whose ground-truth answer is null.
+
+- In 8 of the 9 trained runs the playbook taught the agent to submit a summary on tasks that expect no answer, which fails the answer check. The exception (bs 16 seed 2) learned the correct rule and scored 70.8. Without ground truth, nothing in training corrects this.
+- Batch size clearly changes what is learned: fewer Curator updates (30 → 8 → 4 → 2), smaller playbooks (96–140 → ~60 → ~35 → ~25 bullets), and less than half the training time. With 2–3 seeds, accuracy differences between batch sizes are within run-to-run noise.
+
+---
+
+The rest of this file is Yuwei's notes from the pipeline checks before Part 1 (`align_3tasks/`, `pilot_12tasks/`). I used Ginger's setup (ENVIRONMENT_SETUP.md) as-is, same pinned source, same two patches, same .venv1 and constraints, GPT-5-mini for generator / reflector / curator, no ground truth. The only extra thing is a third patch for batch_size > 1 (see below).
+
+Those two checks are adaptation mode on train tasks, so their pass rates are "while learning" numbers, not held-out performance.
 
 ## Bug I hit with batch_size > 1
 
@@ -66,7 +93,7 @@ The `max_cost_per_task` / `max_cost_overall` settings are not real caps (Ginger 
 - With max_retries 1, a short Wi-Fi drop kills the task (shows as `[ERROR]`, `nodename nor servname provided`). Two of my align runs had to be redone because of this. For long runs I'd use max_retries 3 with retry_after_n_seconds 10.
 - In the batch path a failed curator call also just prints "skipping chunk, playbook unchanged" and keeps going, so check the log for "failed" after every run.
 
-## What's in here
+## What's in the pipeline-check folders
 
 ```
 pilot_12tasks/ and align_3tasks/
@@ -75,13 +102,12 @@ pilot_12tasks/ and align_3tasks/
   bs*/final_playbook.txt              playbook after the run
   bs*/llm_usage.sanitized.json        per call: source, role, tokens, cost (no prompts/responses)
   bs*/runtime_sec.txt
-scripts/batch/                        what I used to run and summarize (paths point to my laptop, change CAP at the top)
+scripts/batch/                        what I used for these checks (paths point to my laptop, change CAP at the top)
+scripts/part1/                        scripts for the Part 1 sweep (see part1/README.md)
 ```
 
 Raw terminal logs and full LLM call logs are not uploaded (they have the full prompts and outputs). I have them locally if anyone needs them.
 
 ## About "no performance"
 
-These runs (and the dry run) are all adaptation mode, so each task is scored while the playbook is still being built, and the early tasks see an almost empty playbook. That's not where ACE's effect shows up. The official flow is two steps: `ACE_offline_no_GT_adaptation` on train to build the playbook, then `ACE_offline_no_GT_evaluation` (run_type ace-evaluation, playbook fixed) on unseen tasks, compared against the initial playbook. We've only done step one so far. Also, `appworld evaluate <exp> <dataset>` scores the whole split, so on a subset the missing tasks count as failures. For subsets I compute TGC/SGC myself in `summarize.py`.
-
-So the next step for seeing ACE's effect is an evaluation run: train a playbook on the full train split, then run it in ace-evaluation mode on dev and compare with the initial playbook. I haven't run that yet.
+The pipeline checks above (and the 3-task dry run) are all adaptation mode, so each task is scored while the playbook is still being built. ACE's effect shows up only in the second step: train a playbook, freeze it, and evaluate it on unseen tasks against the starter playbook. Part 1 (`part1/`) does exactly that. Note that `appworld evaluate <exp> <dataset>` scores the whole split, so evaluating a subset needs its own dataset file (we use `test_24`).
