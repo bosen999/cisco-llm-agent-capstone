@@ -1,6 +1,6 @@
 # Part 1 batch sweep
 
-Yuwei ran seed 1 (bs 1, 4, 8, 16) and anchor seed 3. Zimo ran seed 2 (bs 1, 4, 8, 16); his configs, scripts, per-run results and patch 04 are in `../../../part1_batch_seed2/`. `summary.md` / `summary.csv` in that folder and in this one list every run.
+Yuwei ran seed 1 (bs 1, 4, 8, 16) and anchor seed 3. Zimo ran seed 2 (bs 1, 4, 8, 16). Each run has its own folder here (`bs<B>_s<S>/`: evaluation report and trained playbook), and `summary.md` / `summary.csv` list every run.
 
 ## Setup
 
@@ -14,7 +14,7 @@ Follows the planner and Zimo's baseline (`appworld_small_model_results/part1_bas
 - Code: commit 928e868 with patches 01, 02 and 03 (03 is required for any batch size above 1). Seed 2 also used patch 04, which retries empty responses from OpenRouter.
 - Seeds 1 and 3 call OpenAI directly (`gpt-5-mini`). Seed 2 and the baseline go through OpenRouter (`openai/gpt-5-mini`).
 
-Configs are in `configs/part1_batch/` (seed 2 OpenRouter versions in `part1_batch_seed2/configs/`), scripts in `scripts/part1/`.
+Configs are in `configs/part1_batch/` (the `*_openrouter` files are the seed 2 versions, plus the resume config and `train_30_from18.txt` for anchor seed 2), patch 04 is in `patches/`, and scripts are in `scripts/part1/` (`run_part1_openrouter.sh` is Zimo's OpenRouter version of `run_sweep.sh`).
 
 ## Results
 
