@@ -1,6 +1,6 @@
 # Part 1 batch sweep
 
-Yuwei ran seed 1 (bs 1, 4, 8, 16) and anchor seed 3. Zimo ran seed 2 (bs 1, 4, 8, 16). Each run has its own folder here (`bs<B>_s<S>/`: evaluation report and trained playbook), and `summary.md` / `summary.csv` list every run.
+Each run has its own folder here (`bs<B>_s<S>/`: evaluation report and trained playbook), and `summary.md` / `summary.csv` list every run.
 
 ## Setup
 
