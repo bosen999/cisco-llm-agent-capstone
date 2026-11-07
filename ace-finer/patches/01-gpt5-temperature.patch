@@ -1,0 +1,14 @@
+diff --git a/llm.py b/llm.py
+index b6483f6..d44a976 100644
+--- a/llm.py
++++ b/llm.py
+@@ -70,6 +70,9 @@ def timed_llm_call(client, api_provider, model, prompt, role, call_id, max_token
+                 "temperature": 0.0,
+                 max_tokens_key: max_tokens
+             }
++            # capstone fix: gpt-5 models only accept the default temperature
++            if model.startswith("gpt-5"):
++                api_params.pop("temperature")
+             
+             # Add JSON mode if requested
+             if use_json_mode:
