@@ -1,0 +1,55 @@
+{
+ "run_folder": "ace_run_20261108_022806_finer_eval_only",
+ "mode": "eval_only",
+ "playbook": "ACE empty playbook (no initial_playbook_path)",
+ "test_results": {
+  "accuracy": 0.735827664399093,
+  "correct": 174,
+  "total": 441,
+  "no_answer": 0
+ },
+ "checks": {
+  "total_equals_expected": true,
+  "llm_calls": 441,
+  "calls_equal_expected": true,
+  "models": [
+   "gpt-5-mini"
+  ]
+ },
+ "tokens": {
+  "prompt": 908165,
+  "completion_incl_reasoning": 602878
+ },
+ "estimated_cost_usd": 1.4328,
+ "run_config": {
+  "task_name": "finer",
+  "mode": "eval_only",
+  "generator_model": "gpt-5-mini",
+  "reflector_model": "gpt-5-mini",
+  "curator_model": "gpt-5-mini",
+  "config": {
+   "num_epochs": 1,
+   "max_num_rounds": 3,
+   "curator_frequency": 1,
+   "eval_steps": 100,
+   "online_eval_frequency": 15,
+   "save_steps": 50,
+   "playbook_token_budget": 80000,
+   "task_name": "finer",
+   "mode": "eval_only",
+   "json_mode": true,
+   "no_ground_truth": false,
+   "save_dir": "results/finer/baseline_noplaybook_r2",
+   "test_workers": 20,
+   "initial_playbook_path": null,
+   "use_bulletpoint_analyzer": false,
+   "bulletpoint_analyzer_threshold": 0.9,
+   "api_provider": "openai",
+   "batch_size": 1,
+   "curator_batch_size": null,
+   "curator_num_groups": null,
+   "augmented_shuffling": true
+  }
+ },
+ "runtime_sec": 362
+}
