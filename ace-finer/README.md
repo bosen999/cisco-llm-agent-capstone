@@ -4,7 +4,8 @@ All FiNER experiments use this setup. Each experiment changes only the parameter
 
 ## Code
 
-- Official ACE repo: https://github.com/ace-agent/ace, commit `bcb7cea` (2026-05-20)
+- Official ACE repo: https://github.com/ace-agent/ace, commit `82709de` (2026-08-24)
+- Note: `82709de` rewrote the batched Curator (batch_size > 1) into a ComBEE-style propose-and-reduce step. Older checkouts such as `bcb7cea` give different batch-size results, so everyone must use `82709de`.
 - Our changes are in `patches/`:
   - `01-gpt5-temperature.patch` (required): ACE always sends `temperature=0.0`. GPT-5 models only accept the default temperature, so we drop it for `gpt-5*` models. No change to ACE logic.
   - `02-bullet-id-regex.patch` (optional): fixes the bullet-ID regex used when `json_mode` is off. With `json_mode` on (our default) it is only a fallback if JSON parsing fails.
@@ -13,12 +14,24 @@ Setup:
 
 ```bash
 git clone https://github.com/ace-agent/ace.git && cd ace
-git checkout bcb7cea
-git apply /path/to/ace-finer/patches/01-gpt5-temperature.patch
-git apply /path/to/ace-finer/patches/02-bullet-id-regex.patch
+git checkout -b capstone 82709de
+git apply /path/to/ace-finer/patches/01-gpt5-temperature.patch /path/to/ace-finer/patches/02-bullet-id-regex.patch
+git commit -am "Apply capstone patches 01 and 02"
 uv sync
 cp .env.example .env   # add OPENAI_API_KEY, never commit .env
 ```
+
+## Running
+
+```bash
+bash scripts/setup_ace.sh /path/to/ace-finer-work /path/to/.env      # once: ACE 82709de + patches + uv sync
+ACE_DIR=/path/to/ace-finer-work SPLIT=full LIMIT=80 \
+  bash scripts/run_train.sh bs8_full_noshuf_s1 --batch_size 8 --no-augmented_shuffling
+```
+
+`run_train.sh` checks the ACE commit, patches, API key and data hashes, then starts `run_finer.sh` in the background with `caffeinate` (no idle sleep), `nohup` (survives closing the terminal) and Bosen's cost watch (stops the run above `LIMIT`). Log: `$ACE_DIR/results/finer/NAME.log`.
+
+Note on `eval_steps` with batch_size > 1: validation only runs at batch boundaries where the step count is a multiple of 100. With bs=8 that is steps 200, 400, 600, 800, 1000 (5 times instead of 10).
 
 ## Run settings
 
@@ -72,4 +85,14 @@ About $0.006 per LLM call and $0.025 per training sample (bs=1, rounds=3).
 
 ## Data split
 
-To be added: the 300 / 150 train / val subsets (fixed seed) and the full 441 test set config.
+All training runs use the same files:
+
+| Split | File | Samples | sha256 (first 8) |
+|---|---|---|---|
+| train | `data/finer_train_300_seed42.jsonl` | 300 of the official 1000 | `440d7559` |
+| val | `data/finer_val_150_seed42.jsonl` | 150 of the official 500 | `d3af7baa` |
+| test | ACE's `finer_test_subset_006_seed42.jsonl` (full official test set) | 441 | `f6a13de6` |
+
+- Cut once with `scripts/make_split.py`: `random.seed(42)`, sampling without replacement, original order kept. Do not re-cut.
+- Source files are ACE's `finer_train_batched_1000_samples.jsonl` and `finer_val_batched_500_samples.jsonl` at `82709de`.
+- Before a training run, point your ACE checkout at this split: `ACE_DIR=/path/to/ace bash scripts/use_split.sh`. It checks all three hashes.
