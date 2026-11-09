@@ -4,7 +4,7 @@
 # before starting the next. Stops the queue if a run fails its pre-flight or is stopped by the cost watch.
 #
 # Usage (detached, keeps the Mac awake for the whole queue):
-#   ACE_DIR=... SPLIT=sub500 LIMIT=40 nohup caffeinate -dims bash run_queue.sh \
+#   ACE_DIR=... SPLIT=sub500 LIMIT=200 nohup caffeinate -dims bash run_queue.sh \
 #     "bs4_sub500_noshuf --batch_size 4 --no-augmented_shuffling" \
 #     "bs10_sub500_noshuf --batch_size 10 --no-augmented_shuffling" > queue.log 2>&1 &
 set -uo pipefail

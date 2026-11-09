@@ -3,10 +3,10 @@
 # Uses run_finer.sh unchanged (shared settings) plus the extra args you pass.
 #
 # Usage:
-#   ACE_DIR=/path/to/ace-finer-work SPLIT=full  LIMIT=80 bash run_train.sh NAME [extra args]
-#   ACE_DIR=/path/to/ace-finer-work SPLIT=sub500 LIMIT=40 bash run_train.sh NAME [extra args]
+#   ACE_DIR=/path/to/ace-finer-work SPLIT=full  LIMIT=300 bash run_train.sh NAME [extra args]
+#   ACE_DIR=/path/to/ace-finer-work SPLIT=sub500 LIMIT=200 bash run_train.sh NAME [extra args]
 # Example:
-#   ACE_DIR=... SPLIT=full LIMIT=80 bash run_train.sh bs8_full_noshuf_s1 --batch_size 8 --no-augmented_shuffling
+#   ACE_DIR=... SPLIT=full LIMIT=300 bash run_train.sh bs8_full_noshuf_s1 --batch_size 8 --no-augmented_shuffling
 #
 # SPLIT=full   -> official 1000 / 500 / 441
 # SPLIT=sub500 -> shared 500 / 250 (seed 42) / 441, set up by use_split.sh

@@ -25,7 +25,7 @@ cp .env.example .env   # add OPENAI_API_KEY, never commit .env
 
 ```bash
 bash scripts/setup_ace.sh /path/to/ace-finer-work /path/to/.env      # once: ACE 82709de + patch 01 + uv sync
-ACE_DIR=/path/to/ace-finer-work SPLIT=full LIMIT=80 \
+ACE_DIR=/path/to/ace-finer-work SPLIT=full LIMIT=300 \
   bash scripts/run_train.sh bs8_full_noshuf_s1 --batch_size 8 --no-augmented_shuffling
 ```
 
@@ -44,6 +44,12 @@ Note on `eval_steps` with batch_size > 1: validation only runs at batch boundari
 - ACE defaults otherwise (e.g. `augmented_shuffling=true`, `playbook_token_budget=80000`)
 
 Why `max_tokens 16384`: GPT-5 mini counts reasoning tokens toward the output limit. In the smoke test a single call used up to 4,116 output tokens, above ACE's default of 4,096, so the default would cut some responses off.
+
+## Results so far
+
+- `results/baseline_noplaybook/`: no-learning baseline, 3 repeats (Bosen)
+- `results/batch_size/`: batch size 4 and 10 on the 500 / 250 / 441 split (Yuwei). See its README.
+- To add a finished run: `python3 scripts/collect_run.py $ACE_DIR/results/finer/NAME results/<group>/NAME`
 
 ## Bullet-ID bug and why we use json_mode
 
@@ -76,12 +82,15 @@ With `json_mode` on, both the Generator's `bullet_ids` and the Reflector's `bull
 
 Both fix the problem. We use json_mode on because it is a built-in ACE option and needs no change to ACE code. Accuracy on 10 test samples is not meaningful.
 
-## Cost estimate (from the smoke test)
+## Cost (measured)
 
-About $0.006 per LLM call and $0.025 per training sample (bs=1, rounds=3).
+The playbook is in every prompt and keeps growing, so later steps cost much more than early ones. Smoke-test numbers underestimate full runs.
 
-- 500 / 250 / 441 subset: about $25 per run
-- full 1000 / 500 / 441 split: about $60 per run (validation every 100 steps is the largest part)
+- bs=4, 500 / 250 / 441: ~$85, 9.5 h
+- bs=10, 500 / 250 / 441: ~$49, 3.7 h
+- Baseline (eval only, 441 test): ~$1.45 per repeat
+
+Estimates use logged tokens at list price without prompt caching. Use a cost limit of at least $200 per training run.
 
 ## Data split
 
