@@ -1,5 +1,5 @@
 #!/bin/bash
-# Create the shared ACE checkout: official ace-agent/ace at 82709de + capstone patches 01 and 02.
+# Create the shared ACE checkout: official ace-agent/ace at 82709de + capstone patch 01.
 # Usage: bash setup_ace.sh /path/to/ace-finer-work [/path/to/.env to copy]
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -9,8 +9,8 @@ ENVSRC="${2:-}"
 git clone https://github.com/ace-agent/ace.git "$DEST"
 cd "$DEST"
 git checkout -b capstone 82709de050e1db6e6ef2f07bcb0393560b94992a
-git apply "$HERE/../patches/01-gpt5-temperature.patch" "$HERE/../patches/02-bullet-id-regex.patch"
-git commit -qam "Apply capstone patches 01 and 02"
+git apply "$HERE/../patches/01-gpt5-temperature.patch"
+git commit -qam "Apply capstone patch 01"
 [ -n "$ENVSRC" ] && cp "$ENVSRC" .env
 uv sync
-echo "setup done: $DEST at $(git rev-parse --short HEAD) (base 82709de + patches)"
+echo "setup done: $DEST at $(git rev-parse --short HEAD) (base 82709de + patch 01)"

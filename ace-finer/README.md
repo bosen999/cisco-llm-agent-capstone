@@ -8,15 +8,15 @@ All FiNER experiments use this setup. Each experiment changes only the parameter
 - Note: `82709de` rewrote the batched Curator (batch_size > 1) into a ComBEE-style propose-and-reduce step. Older checkouts such as `bcb7cea` give different batch-size results, so everyone must use `82709de`.
 - Our changes are in `patches/`:
   - `01-gpt5-temperature.patch` (required): ACE always sends `temperature=0.0`. GPT-5 models only accept the default temperature, so we drop it for `gpt-5*` models. No change to ACE logic.
-  - `02-bullet-id-regex.patch` (optional): fixes the bullet-ID regex used when `json_mode` is off. With `json_mode` on (our default) it is only a fallback if JSON parsing fails.
+  - `02-bullet-id-regex.patch` (not used): fixes the bullet-ID regex used when `json_mode` is off. Since all runs use `json_mode`, the team applies patch 01 only (decided Nov 8, 2026). With json_mode on, the regex is only a fallback when JSON parsing fails.
 
 Setup:
 
 ```bash
 git clone https://github.com/ace-agent/ace.git && cd ace
 git checkout -b capstone 82709de
-git apply /path/to/ace-finer/patches/01-gpt5-temperature.patch /path/to/ace-finer/patches/02-bullet-id-regex.patch
-git commit -am "Apply capstone patches 01 and 02"
+git apply /path/to/ace-finer/patches/01-gpt5-temperature.patch
+git commit -am "Apply capstone patch 01"
 uv sync
 cp .env.example .env   # add OPENAI_API_KEY, never commit .env
 ```
@@ -24,12 +24,12 @@ cp .env.example .env   # add OPENAI_API_KEY, never commit .env
 ## Running
 
 ```bash
-bash scripts/setup_ace.sh /path/to/ace-finer-work /path/to/.env      # once: ACE 82709de + patches + uv sync
+bash scripts/setup_ace.sh /path/to/ace-finer-work /path/to/.env      # once: ACE 82709de + patch 01 + uv sync
 ACE_DIR=/path/to/ace-finer-work SPLIT=full LIMIT=80 \
   bash scripts/run_train.sh bs8_full_noshuf_s1 --batch_size 8 --no-augmented_shuffling
 ```
 
-`run_train.sh` checks the ACE commit, patches, API key and data hashes, then starts `run_finer.sh` in the background with `caffeinate` (no idle sleep), `nohup` (survives closing the terminal) and Bosen's cost watch (stops the run above `LIMIT`). Log: `$ACE_DIR/results/finer/NAME.log`.
+`run_train.sh` checks the ACE commit, patch 01 (and that patch 02 is not applied), API key and data hashes, then starts `run_finer.sh` in the background with `caffeinate` (no idle sleep), `nohup` (survives closing the terminal) and Bosen's cost watch (stops the run above `LIMIT`). Log: `$ACE_DIR/results/finer/NAME.log`.
 
 Note on `eval_steps` with batch_size > 1: validation only runs at batch boundaries where the step count is a multiple of 100. With bs=8 that is steps 200, 400, 600, 800, 1000 (5 times instead of 10).
 

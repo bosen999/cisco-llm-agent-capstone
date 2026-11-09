@@ -23,7 +23,7 @@ fail() { echo "PRE-FLIGHT FAILED: $*"; exit 1; }
 git merge-base --is-ancestor 82709de050e1db6e6ef2f07bcb0393560b94992a HEAD || fail "ACE checkout is not based on 82709de"
 git diff --quiet HEAD -- '*.py' || fail "uncommitted code changes in $ACE_DIR"
 grep -q 'api_params.pop("temperature")' llm.py || fail "patch 01 missing"
-grep -q 'capstone fix: IDs come as' ace/core/generator.py || fail "patch 02 missing"
+grep -q 'capstone fix: IDs come as' ace/core/generator.py && fail "patch 02 is applied; the team uses patch 01 only"
 grep -qE '^OPENAI_API_KEY=.+' .env 2>/dev/null || fail "no OPENAI_API_KEY in $ACE_DIR/.env"
 [ -e "results/finer/$NAME" ] && fail "results/finer/$NAME already exists (never overwrite)"
 
