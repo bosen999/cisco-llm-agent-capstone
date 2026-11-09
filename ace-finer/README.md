@@ -80,19 +80,24 @@ Both fix the problem. We use json_mode on because it is a built-in ACE option an
 
 About $0.006 per LLM call and $0.025 per training sample (bs=1, rounds=3).
 
-- 300 / 150 / 441 split: about $15 per run
+- 500 / 250 / 441 subset: about $25 per run
 - full 1000 / 500 / 441 split: about $60 per run (validation every 100 steps is the largest part)
 
 ## Data split
 
-All training runs use the same files:
+Training runs use either the full official split or the shared subset below. Test is always the full official set.
 
 | Split | File | Samples | sha256 (first 8) |
 |---|---|---|---|
-| train | `data/finer_train_300_seed42.jsonl` | 300 of the official 1000 | `440d7559` |
-| val | `data/finer_val_150_seed42.jsonl` | 150 of the official 500 | `d3af7baa` |
+| train (subset) | `data/finer_train_500_seed42.jsonl` | 500 of the official 1000 | `d7fcd940` |
+| val (subset) | `data/finer_val_250_seed42.jsonl` | 250 of the official 500 | `be8225ce` |
+| train (full) | ACE's `finer_train_batched_1000_samples.jsonl` | 1000 | `2b8d194e` |
+| val (full) | ACE's `finer_val_batched_500_samples.jsonl` | 500 | `80ef2f05` |
 | test | ACE's `finer_test_subset_006_seed42.jsonl` (full official test set) | 441 | `f6a13de6` |
 
-- Cut once with `scripts/make_split.py`: `random.seed(42)`, sampling without replacement, original order kept. Do not re-cut.
-- Source files are ACE's `finer_train_batched_1000_samples.jsonl` and `finer_val_batched_500_samples.jsonl` at `82709de`.
-- Before a training run, point your ACE checkout at this split: `ACE_DIR=/path/to/ace bash scripts/use_split.sh`. It checks all three hashes.
+- The subset was cut once with `scripts/make_split.py ... 500 250`: `random.seed(42)`, sampling without replacement, original order kept. Do not re-cut.
+- `data/finer_train_300_seed42.jsonl` and `data/finer_val_150_seed42.jsonl` are an earlier 300 / 150 cut. They are not used.
+- Source files are ACE's official train/val files at `82709de` (hashes above).
+- Full split: a fresh `setup_ace.sh` checkout already points `sample_config.json` at it. Run with `SPLIT=full`.
+- Subset: run `ACE_DIR=/path/to/ace bash scripts/use_split.sh` once, then run with `SPLIT=sub500`. To go back to the full split, `git checkout eval/finance/data/sample_config.json` in your ACE checkout.
+- `run_train.sh` checks all hashes before starting.

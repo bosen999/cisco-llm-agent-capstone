@@ -4,19 +4,19 @@
 #
 # Usage:
 #   ACE_DIR=/path/to/ace-finer-work SPLIT=full  LIMIT=80 bash run_train.sh NAME [extra args]
-#   ACE_DIR=/path/to/ace-finer-work SPLIT=sub300 LIMIT=25 bash run_train.sh NAME [extra args]
+#   ACE_DIR=/path/to/ace-finer-work SPLIT=sub500 LIMIT=40 bash run_train.sh NAME [extra args]
 # Example:
 #   ACE_DIR=... SPLIT=full LIMIT=80 bash run_train.sh bs8_full_noshuf_s1 --batch_size 8 --no-augmented_shuffling
 #
 # SPLIT=full   -> official 1000 / 500 / 441
-# SPLIT=sub300 -> shared 300 / 150 (seed 42) / 441, set up by use_split.sh
+# SPLIT=sub500 -> shared 500 / 250 (seed 42) / 441, set up by use_split.sh
 # The run keeps going if you close the terminal (nohup) and the Mac will not idle-sleep (caffeinate).
 # Log: $ACE_DIR/results/finer/NAME.log
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 NAME="${1:?give a run name}"; shift
 cd "${ACE_DIR:?set ACE_DIR to your patched ace checkout}"
-SPLIT="${SPLIT:?set SPLIT=full or SPLIT=sub300}"
+SPLIT="${SPLIT:?set SPLIT=full or SPLIT=sub500}"
 LIMIT="${LIMIT:?set LIMIT in USD}"
 fail() { echo "PRE-FLIGHT FAILED: $*"; exit 1; }
 
@@ -33,8 +33,8 @@ D = "./eval/finance/data/"
 want = {
     "full": {"train_data": ("finer_train_batched_1000_samples.jsonl", 1000, "2b8d194eb3108f0395811522dc5d3f46248135c4e33c07fc2a5d8e0d012ca664"),
              "val_data": ("finer_val_batched_500_samples.jsonl", 500, "80ef2f057221f0ea963561957dd9ad36fb1a16419d88fc459495198d5e0c795e")},
-    "sub300": {"train_data": ("finer_train_300_seed42.jsonl", 300, "440d75597757d3eca0588d00225d2610d184e99fef9fe2a6eeb63ffbb7ea3047"),
-               "val_data": ("finer_val_150_seed42.jsonl", 150, "d3af7baac176fa1ef626f000243f30a800a05c1a881c8f379e365c1b2bfc445a")},
+    "sub500": {"train_data": ("finer_train_500_seed42.jsonl", 500, "d7fcd940eb623acd4eda833080b2917279132e5a699890dfdf9e76cd24a609ae"),
+               "val_data": ("finer_val_250_seed42.jsonl", 250, "be8225cee6b8275e4dc8e48d0a69cd03d04dc1769a0663a5d8a0b577d438624b")},
 }[os.environ["SPLIT"]]
 want["test_data"] = ("finer_test_subset_006_seed42.jsonl", 441, "f6a13de6f55edf2c0cd850dea0d65f1834fa0c49ffcd97de48b2a709bf0bab85")
 c = json.load(open(D + "sample_config.json"))["finer"]
