@@ -1,7 +1,8 @@
 """Copy the reviewable outputs of one ACE FiNER training run into the repo.
 
-Keeps metrics, configs, playbooks and curator operations. Skips detailed_llm_logs
-(full prompts/responses, ~1 GB) and bullet_usage_log.jsonl. Writes:
+Keeps metrics, configs, playbooks, curator operations and the bullet usage log
+(gzipped; needed for counter-based ablations). Skips detailed_llm_logs (full
+prompts/responses, ~1 GB). Writes:
   llm_usage.sanitized.json  per call: file name, role, model, tokens, seconds (no prompts or responses)
   summary.json              test/val metrics, playbook growth, tokens, estimated cost, runtime
 
@@ -9,6 +10,7 @@ Usage:
   python3 collect_run.py ACE_DIR/results/finer/NAME REPO/ace-finer/results/<group>/NAME
 """
 import glob
+import gzip
 import json
 import os
 import re
@@ -30,6 +32,10 @@ for f in KEEP:
         shutil.copy2(os.path.join(run, f), out)
 if os.path.isdir(os.path.join(run, "intermediate_playbooks")):
     shutil.copytree(os.path.join(run, "intermediate_playbooks"), os.path.join(out, "intermediate_playbooks"), dirs_exist_ok=True)
+bul = os.path.join(run, "bullet_usage_log.jsonl")
+if os.path.exists(bul):
+    with open(bul, "rb") as fi, gzip.open(os.path.join(out, "bullet_usage_log.jsonl.gz"), "wb") as fo:
+        shutil.copyfileobj(fi, fo)
 for extra in (src_name + ".info.txt",):
     if os.path.exists(extra):
         shutil.copy2(extra, os.path.join(out, "run_info.txt"))
