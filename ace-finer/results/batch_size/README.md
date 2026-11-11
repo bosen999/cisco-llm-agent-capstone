@@ -41,7 +41,7 @@ Same shared settings as every FiNER run (`scripts/run_finer.sh`), only the batch
 - The playbook grows about twice as fast with bs=4 (125k vs 61k tokens at step 500). `playbook_token_budget=80000` is only a hint in the Curator prompt, not a hard limit, so bs=4 went past it.
 - With bs=4, validation accuracy peaks at step 300 and then drops as the playbook keeps growing. bs=10 is still rising at step 500.
 - Rule-usage tracking works at full scale with `json_mode`: the Generator's cited bullet IDs were captured for 738 / 743 (bs=4) and 719 / 733 (bs=10) training samples, versus 0 in our earlier json_mode-off runs.
-- One run per setting: differences under about 1 pp should not be read as real. The baseline repeats (`../baseline_noplaybook`) vary by about 0.5 pp; training adds more variance that we have not measured yet.
+- One run per setting: small differences should not be read as real. The zero-shot accuracy already differs by ~1 pp between the two runs under identical settings, and we have not yet measured variation across training runs.
 
 ## Files (per run folder)
 

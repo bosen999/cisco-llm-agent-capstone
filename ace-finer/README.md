@@ -29,7 +29,7 @@ ACE_DIR=/path/to/ace-finer-work SPLIT=full LIMIT=300 \
   bash scripts/run_train.sh bs8_full_noshuf_s1 --batch_size 8 --no-augmented_shuffling
 ```
 
-`run_train.sh` checks the ACE commit, patch 01 (and that patch 02 is not applied), API key and data hashes, then starts `run_finer.sh` in the background with `caffeinate` (no idle sleep), `nohup` (survives closing the terminal) and Bosen's cost watch (stops the run above `LIMIT`). Log: `$ACE_DIR/results/finer/NAME.log`.
+`run_train.sh` checks the ACE commit, patch 01 (and that patch 02 is not applied), API key and data hashes, then starts `run_finer.sh` in the background with `caffeinate` (no idle sleep), `nohup` (survives closing the terminal) and a cost watch (stops the run above `LIMIT`). Log: `$ACE_DIR/results/finer/NAME.log`.
 
 Note on `eval_steps` with batch_size > 1: validation only runs at batch boundaries where the step count is a multiple of 100. With bs=8 that is steps 200, 400, 600, 800, 1000 (5 times instead of 10).
 
@@ -47,8 +47,8 @@ Why `max_tokens 16384`: GPT-5 mini counts reasoning tokens toward the output lim
 
 ## Results so far
 
-- `results/baseline_noplaybook/`: no-learning baseline, 3 repeats (Bosen)
-- `results/batch_size/`: batch size 4 and 10 on the 500 / 250 / 441 split (Yuwei). See its README.
+- `results/batch_size/`: batch size 4 and 10 on the 500 / 250 / 441 split. See its README.
+- Zero-shot baseline: every training run first evaluates the empty playbook on the test set (`initial_test_results.json`). We report the mean and variation across runs as the common baseline.
 - To add a finished run: `python3 scripts/collect_run.py $ACE_DIR/results/finer/NAME results/<group>/NAME`
 
 ## Bullet-ID bug and why we use json_mode
@@ -88,7 +88,7 @@ The playbook is in every prompt and keeps growing, so later steps cost much more
 
 - bs=4, 500 / 250 / 441: ~$85, 9.5 h
 - bs=10, 500 / 250 / 441: ~$49, 3.7 h
-- Baseline (eval only, 441 test): ~$1.45 per repeat
+- Zero-shot evaluation (441 test, empty playbook): ~$1.45, included at the start of every training run
 
 Estimates use logged tokens at list price without prompt caching. Use a cost limit of at least $200 per training run.
 
