@@ -1,0 +1,82 @@
+{
+ "run": "r1_bs4_sub500_noshuf",
+ "ace_run_folder": "ace_run_20261112_020505_finer_offline",
+ "config": {
+  "batch_size": 4,
+  "max_num_rounds": 1,
+  "augmented_shuffling": false,
+  "json_mode": true,
+  "eval_steps": 100,
+  "save_steps": 50,
+  "curator_frequency": 1,
+  "playbook_token_budget": 80000,
+  "api_provider": "openai"
+ },
+ "models": {
+  "generator_model": "gpt-5-mini",
+  "reflector_model": "gpt-5-mini",
+  "curator_model": "gpt-5-mini"
+ },
+ "initial_test": {
+  "accuracy": 0.7312925170068028,
+  "correct": 171,
+  "total": 441,
+  "no_answer": 0
+ },
+ "final_test": {
+  "accuracy": 0.7811791383219955,
+  "correct": 210,
+  "total": 441,
+  "no_answer": 0
+ },
+ "gain_pp": 4.99,
+ "best_val": 0.804,
+ "per_eval": [
+  {
+   "step": 100,
+   "val_accuracy": 0.787,
+   "train_pre": 0.81,
+   "train_post": 0.875,
+   "playbook_tokens": 23649,
+   "playbook_bullets": 135
+  },
+  {
+   "step": 200,
+   "val_accuracy": 0.786,
+   "train_pre": 0.79875,
+   "train_post": 0.84125,
+   "playbook_tokens": 43938,
+   "playbook_bullets": 221
+  },
+  {
+   "step": 300,
+   "val_accuracy": 0.784,
+   "train_pre": 0.7883333333333333,
+   "train_post": 0.82,
+   "playbook_tokens": 64105,
+   "playbook_bullets": 303
+  },
+  {
+   "step": 400,
+   "val_accuracy": 0.79,
+   "train_pre": 0.779375,
+   "train_post": 0.81625,
+   "playbook_tokens": 81511,
+   "playbook_bullets": 375
+  },
+  {
+   "step": 500,
+   "val_accuracy": 0.804,
+   "train_pre": 0.784,
+   "train_post": 0.818,
+   "playbook_tokens": 99334,
+   "playbook_bullets": 443
+  }
+ ],
+ "llm_calls": 4262,
+ "prompt_tokens": 216810516,
+ "completion_tokens": 9085712,
+ "est_cost_usd_list_price": 72.37,
+ "runtime_hours": 7.24,
+ "note": "Cost is estimated from logged tokens at GPT-5 mini list price; prompt-caching discounts are not logged, so the real charge is lower."
+}
