@@ -1,0 +1,17 @@
+{
+  "initial_test_results": {
+    "accuracy": 0.75,
+    "correct": 187,
+    "total": 441,
+    "no_answer": 0
+  },
+  "training_results": {
+    "best_validation_accuracy": 0.801
+  },
+  "final_test_results": {
+    "accuracy": 0.7891156462585034,
+    "correct": 216,
+    "total": 441,
+    "no_answer": 0
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "task_name": "finer",
+  "mode": "offline",
+  "generator_model": "gpt-5-mini",
+  "reflector_model": "gpt-5-mini",
+  "curator_model": "gpt-5-mini",
+  "config": {
+    "num_epochs": 1,
+    "max_num_rounds": 5,
+    "curator_frequency": 1,
+    "eval_steps": 100,
+    "online_eval_frequency": 15,
+    "save_steps": 50,
+    "playbook_token_budget": 80000,
+    "task_name": "finer",
+    "mode": "offline",
+    "json_mode": true,
+    "no_ground_truth": false,
+    "save_dir": "results/finer/r5_bs4_sub500_noshuf",
+    "test_workers": 20,
+    "initial_playbook_path": null,
+    "use_bulletpoint_analyzer": false,
+    "bulletpoint_analyzer_threshold": 0.9,
+    "api_provider": "openai",
+    "batch_size": 4,
+    "curator_batch_size": null,
+    "curator_num_groups": null,
+    "augmented_shuffling": false
+  }
+}

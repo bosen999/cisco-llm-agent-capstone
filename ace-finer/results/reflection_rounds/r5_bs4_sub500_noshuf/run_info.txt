@@ -1,0 +1,6 @@
+run: r5_bs4_sub500_noshuf
+started: Fri Nov 13 15:46:45 CST 2026
+ace: 58dfa95a62cc91e4c0a141e05c7898f3bc73eb08
+split: sub500
+limit: $200
+extra args: --batch_size 4 --no-augmented_shuffling --max_num_rounds 5
