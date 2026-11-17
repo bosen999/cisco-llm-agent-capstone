@@ -1,6 +1,7 @@
 """Metrics for the Qwen3.5-9B FiNER eval-only runs.
 
-Usage: python3 analyze_small_model.py ACE_DIR/results/finer
+Usage: python3 analyze_small_model.py ACE_DIR/results/finer [RUN_A RUN_B ...]
+Default runs: qwen35_9b_empty qwen35_9b_pb_bs4. The paired column uses the samples answered in all listed runs.
 Prints, per run: official accuracy, no_answer, calls that hit the 16384-token output limit
 (needs the local detailed_llm_logs), accuracy on answered samples, and accuracy on the
 samples answered in both runs (paired comparison).
@@ -8,7 +9,7 @@ samples answered in both runs (paired comparison).
 import glob, json, os, sys
 
 B = sys.argv[1].rstrip("/") + "/"
-RUNS = ["qwen35_9b_empty", "qwen35_9b_pb_bs4"]
+RUNS = sys.argv[2:] or ["qwen35_9b_empty", "qwen35_9b_pb_bs4"]
 NA = "No final answer found"
 
 def run_dir(n):
@@ -39,4 +40,4 @@ for n in RUNS:
         "accuracy_answered_only": round(r["accuracy"] * r["total"] / (r["total"] - r["no_answer"]), 3),
         "accuracy_on_both_answered": round(sum(label_acc(E[n].get(i)) for i in both) / len(both), 3),
     }
-print(json.dumps({"both_answered": len(both), "runs": out}, indent=1))
+print(json.dumps({"answered_in_all_runs": len(both), "runs": out}, indent=1))

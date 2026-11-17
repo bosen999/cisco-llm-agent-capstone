@@ -19,5 +19,6 @@
  "completion_tokens": 4458802,
  "est_cost_usd_together_price": 1.28,
  "runtime_minutes": 29.9,
- "note": "Cost at Together list price ($0.17 in / $0.25 out per 1M). The cost_watch line in the log uses GPT-5 mini prices and overstates it."
+ "note": "Cost at Together list price ($0.17 in / $0.25 out per 1M). The cost_watch line in the log uses GPT-5 mini prices and overstates it.",
+ "thinking": "on (Qwen default)"
 }

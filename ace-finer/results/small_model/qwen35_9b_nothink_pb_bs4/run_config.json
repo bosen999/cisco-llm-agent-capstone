@@ -1,0 +1,30 @@
+{
+  "task_name": "finer",
+  "mode": "eval_only",
+  "generator_model": "Qwen/Qwen3.5-9B",
+  "reflector_model": "gpt-5-mini",
+  "curator_model": "gpt-5-mini",
+  "config": {
+    "num_epochs": 1,
+    "max_num_rounds": 3,
+    "curator_frequency": 1,
+    "eval_steps": 100,
+    "online_eval_frequency": 15,
+    "save_steps": 50,
+    "playbook_token_budget": 80000,
+    "task_name": "finer",
+    "mode": "eval_only",
+    "json_mode": true,
+    "no_ground_truth": false,
+    "save_dir": "results/finer/qwen35_9b_nothink_pb_bs4",
+    "test_workers": 20,
+    "initial_playbook_path": "/Users/adajiang/Desktop/capstone_finer/cisco-llm-agent-capstone-ace-finer-capstone/ace-finer/results/batch_size/bs4_sub500_noshuf/best_playbook.txt",
+    "use_bulletpoint_analyzer": false,
+    "bulletpoint_analyzer_threshold": 0.9,
+    "api_provider": "together",
+    "batch_size": 1,
+    "curator_batch_size": null,
+    "curator_num_groups": null,
+    "augmented_shuffling": true
+  }
+}
