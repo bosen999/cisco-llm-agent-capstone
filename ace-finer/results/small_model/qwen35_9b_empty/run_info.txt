@@ -1,0 +1,6 @@
+run: qwen35_9b_empty
+started: Tue Nov 17 04:25:48 CST 2026
+ace: b662a1ca7fb095fce892cc5502f629a9718a48d2
+split: sub500
+limit: $20
+extra args: --mode eval_only --api_provider together --generator_model Qwen/Qwen3.5-9B --json_mode --max_tokens 16384 --test_workers 20

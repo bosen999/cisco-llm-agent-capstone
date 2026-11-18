@@ -1,0 +1,14 @@
+diff --git a/llm.py b/llm.py
+index d44a976..88a2fe9 100644
+--- a/llm.py
++++ b/llm.py
+@@ -77,6 +77,9 @@ def timed_llm_call(client, api_provider, model, prompt, role, call_id, max_token
+             # Add JSON mode if requested
+             if use_json_mode:
+                 api_params["response_format"] = {"type": "json_object"}
++            # capstone fix: turn off Qwen thinking mode on Together
++            if api_provider == "together":
++                api_params["extra_body"] = {"chat_template_kwargs": {"enable_thinking": False}}
+             call_start = time.time()
+             response = active_client.chat.completions.create(**api_params)
+             call_end = time.time()
