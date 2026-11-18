@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "collection_policy_version": "1.1",
+  "scripts": {
+    "scripts/playbook_ablation/test_ablation.py": "b093eb81cfdb78453f0558534a0edb3093745d38186e4c677617f4e2c3dda056",
+    "scripts/playbook_ablation/prepare_variants.py": "ecdd2df381b7b293b3daf7b0b1072d5c68fde9ae8d543619103820dd7654648f",
+    "scripts/playbook_ablation/run_a_queue.py": "938a7e73396d87b1b0ee6f1af78810f3b4ec0fb088d0accc960842f490514b2e",
+    "scripts/playbook_ablation/collect_eval.py": "a23047e546952b51d07844ad6a1bae96f9468504a0f25439d3e971fcfc74fe32"
+  }
+}
