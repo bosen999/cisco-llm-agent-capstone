@@ -1,10 +1,13 @@
-# r1 / bs4 playbook ablation — A
+# FiNER playbook ablation: r1/bs4
 
-## Current status (2026-11-18)
+## 1. Scope and completed results
 
-A has completed and collected all 13 formal r1/bs4 test441 evaluations. Each evaluation contains 441 unique sample indices with exactly one recorded call per sample, for 5,733 sample records in total. All collector completeness checks passed, and recomputed metrics match ACE.
+Ginger has completed and collected all 13 assigned test441 evaluations. Bosen is
+responsible for val250 calibration, targeted deletion, deduplication, any required
+count-matched random controls, and the final comparative analysis. This handoff
+covers r1/bs4 only. See [HANDOFF_B.md](HANDOFF_B.md) for the work checklist.
 
-| Condition | Per-label accuracy | Sample indices with output issues |
+| Evaluation | Per-label accuracy | Indices with output issues |
 |---|---:|---|
 | original_s1 | 0.779478 | None |
 | original_s2 | 0.781746 | None |
@@ -20,214 +23,337 @@ A has completed and collected all 13 formal r1/bs4 test441 evaluations. Each eva
 | random_drop_60_s2 | 0.780612 | 76 |
 | random_drop_60_s3 | 0.754535 | 235 |
 
-All six invalid outputs remain in predictions.jsonl and receive zero credit in the fixed scoring denominator. Reference information unavailable from these outputs is represented as null.
+Every evaluation has 441 unique sample indices and one recorded call per sample.
+Collection checks passed and recomputed metrics match ACE. All six invalid answers
+receive zero credit and remain in the scoring denominator; none were selectively
+rerun. These are descriptive results, not significance claims.
 
-- Sample 235 in tag_shuffle_s1 and tag_shuffle_s3 consumed 16,384 completion tokens and returned empty content.
-- Sample 364 in tag_shuffle_s1, sample 235 in random_drop_10_s3, sample 76 in random_drop_60_s2, and sample 235 in random_drop_60_s3 returned JSON objects with invalid or missing answer and reference fields.
-- These failures were retained without selective reruns.
+## 2. Environment, paths, and frozen original
 
-All three Random drop 10% variants retain 399 rules after deleting 44 of 443. All three Random drop 60% variants retain 177 rules after deleting 266 of 443. Their evaluation results are now available alongside the previously shared Original, Shuffle, and Strip results.
-
-The shared collector distinguishes complete (finished coverage and reconciled metrics) from all_outputs_valid (validity of every model output). All six regression tests passed.
-
-The logged-token cost estimate is $146.748823 for the 13 formal evaluations and $146.834314 including the independent API smoke test, using uncached list prices. A's approved total budget is $180.
-
-These are descriptive per-run results. B's calibration, targeted deletion, deduplication, and final comparative statistical analysis remain under B's scope.
-
-## Frozen source and environment
-
-Source: `results/reflection_rounds/r1_bs4_sub500_noshuf/best_playbook.txt`.
-SHA256 (B must independently match):
-
-```
-131b048f63bd57a99c09b84eb49478ec9bf7a3d847ed1800f06f1ddf43f34286
-```
-
-443 unique IDs, 309 with both counters zero, seven sections. `calc-00363` has
-continuation lines. Zero counts do not establish absence of references.
-`original.txt` and all Original replicate playbooks are byte-identical to source.
-Each transformation starts from source independently; original is never rewritten.
-
-ACE checkout: `/Users/gingerzhou/ace-finer-rounds-bs4-20261111`, HEAD
-`ae3279e10c74aed8d87b460d0188b9763ed098d7` (82709de + patch01).
-Existing `.venv` is reused. Core source remains unchanged. Existing data config
-already selects the shared 500/250/441 files; `validation.json` records full hashes.
-Formal launch remains from the shared `ace-finer` directory using `run_train.sh`,
-OpenAI direct, `gpt-5-mini`, JSON mode, max_tokens 16384, test_workers 20,
-`SPLIT=sub500`, `--mode eval_only`, and `LIMIT=30` per evaluation.
-The inherited training arguments are inactive in eval-only; r1/bs4 describe the
-source training run, not a new training/reflection operation.
-
-## Conditions and cost review
-
-| Condition directories | Seeds | Retained | Deleted | Estimated USD total |
-|---|---|---:|---:|---:|
-| original_s1, original_s2, original_s3 | no API seed imposed | 443 | 0 | 39.13 |
-| tag_shuffle_s1, tag_shuffle_s2, tag_shuffle_s3 | 101, 102, 103 | 443 | 0 | 39.13 |
-| tag_strip_s1 | none | 443 | 0 | 12.75 |
-| random_drop_10_s1, random_drop_10_s2, random_drop_10_s3 | 101, 102, 103 | 399 | 44 | 35.86 |
-| random_drop_60_s1, random_drop_60_s2, random_drop_60_s3 | 101, 102, 103 | 177 | 266 | 19.54 |
-
-Shuffle moves whole (helpful, harmful) pairs. Actually changed bullets: **224,
-217, 227**, respectively; no forced derangement. Random sampling is uniform,
-without replacement, over the original ordered IDs. Retained rules keep original
-order. Actual deletion fractions are 44/443 and 266/443, not exactly 10% and 60%.
-Seeds govern transformations only; they are not model inference seeds.
-
-`run_manifest.json` gives all 13 names, playbook paths, seeds, counts and hashes.
-`cost_estimate.json` contains per-run estimates. Estimate: **$146.40** total;
-historical p95-output scenario: **$157.96**; every call reaching max output would
-be about **$309.27** before retries. The latter is a scenario, not expected spend.
-Suggested total budget: **$180**, including a 3-sample real API smoke test before
-formal tests. Approval was received in chat and recorded in budget_approval.json. LIMIT=30 is not the whole budget.
-
-Pricing checked 2026-11-16: input $0.25/M, output $2/M at
-https://developers.openai.com/api/docs/models/gpt-5-mini . No caching discount is
-assumed because ACE does not log cached tokens. These are logged-token estimates,
-not billing invoices. The estimate uses the 441 historical final-test calls whose
-prompts contain the exact frozen original; their filenames are isolated from the
-FINAL TEST console phase (validation uses overlapping IDs). Mean output is
-2178.73 tokens. New input costs use each variant's o200k_base token-count delta.
-No historical accuracy or test answers influenced transformations.
-
-After budget approval, use a sequential queue: wait for the current evaluation's
-FINISHED exit marker, inspect all artifacts, collect, then start the next.
-Track total spend across this experiment separately from the per-run watcher.
-Do not launch a next run if its conservative estimated cost exceeds the remaining
-approved budget. Leave room for in-flight requests: watchers are not hard billing
-caps. Inspect existing run directories on resume; collect completed runs without
-rerunning. Stop for review on partial/failed/duplicate runs instead of overwriting
-or blindly retrying a full condition.
-
-Example (only after approval), from shared `ace-finer`:
+All repository paths in this document are relative to the shared repository's
+`ace-finer` directory unless stated otherwise. Replace the two paths below with
+absolute paths on your own machine; set them again in a new terminal.
 
 ```bash
-ACE_DIR=/Users/gingerzhou/ace-finer-rounds-bs4-20261111 bash scripts/use_split.sh
-ACE_DIR=/Users/gingerzhou/ace-finer-rounds-bs4-20261111 SPLIT=sub500 LIMIT=30 \
-  bash scripts/run_train.sh pbabl_r1_bs4_original_s1 \
-  --mode eval_only \
-  --initial_playbook_path "$PWD/results/playbook_ablation/r1_bs4/original_s1/playbook.txt"
+export SHARED_DIR="/absolute/path/to/cisco-llm-agent-capstone-finer/ace-finer"
+export ACE_DIR="/absolute/path/to/your/existing/ACE"
+cd "$SHARED_DIR"
+export RESULTS_DIR="$SHARED_DIR/results/playbook_ablation/r1_bs4"
 ```
 
-Record launch timestamp, full non-secret arguments, script hashes, ACE revision
-and data hashes before launching. ACE's run_config omits max_tokens; capture the
-actual launch setting in separate launch provenance rather than inferring it from
-current defaults after a run. All full prompts/responses stay under local ACE.
+Reuse your existing ACE environment: commit `82709de` with patch01 only, without
+changes to ACE core code. Use its existing Python environment. If you have no
+working environment, follow the setup instructions in [the project README](../../../README.md).
 
-## Shared tools / interface for B
+Select the shared 500/250/441 configuration before running experiments:
 
-Both tools use only the Python standard library; no environment rebuild needed.
-Run from shared `ace-finer`:
+```bash
+bash scripts/use_split.sh
+```
+
+| Setting | Required value |
+|---|---|
+| API / model | Direct OpenAI / `gpt-5-mini` |
+| Generation | `--json_mode --max_tokens 16384 --test_workers 20` |
+| Formal evaluation | `SPLIT=sub500`, `--mode eval_only` |
+| Per-run cost threshold | `LIMIT=30`; a monitoring threshold, not a strict billing cap |
+| Test data | `$ACE_DIR/eval/finance/data/finer_test_subset_006_seed42.jsonl` (441 samples) |
+| Calibration data | `$ACE_DIR/eval/finance/data/finer_val_250_seed42.jsonl` (250 samples) |
+
+No training is required. The names r1/bs4 describe the original training run.
+
+The frozen playbook to use is `$RESULTS_DIR/original.txt`. Its source is
+`results/reflection_rounds/r1_bs4_sub500_noshuf/best_playbook.txt`. Independently
+verify the frozen file's SHA256:
+
+```bash
+shasum -a 256 "$RESULTS_DIR/original.txt"
+```
+
+Expected: `131b048f63bd57a99c09b84eb49478ec9bf7a3d847ed1800f06f1ddf43f34286`.
+
+It contains 443 unique rule IDs; 309 rules have both helpful and harmful counts
+set to zero. Zero counts do not mean a rule was never referenced. Rules may span
+multiple lines. Generate every variant independently from this original, preserving
+retained IDs, section membership, rule text, counts, and order unless the intended
+transformation explicitly changes them. Never overwrite the frozen original.
+
+## 3. Existing shared tools
+
+The following tools already exist in `scripts/playbook_ablation/`:
+
+| File | Purpose |
+|---|---|
+| `prepare_variants.py` | Lossless rule parsing and generation of Original, Tag shuffle, Tag strip, and Random drop variants |
+| `collect_eval.py` | Collection and validation of eval-only results by fixed sample index |
+| `test_ablation.py` | Offline regression tests for parsing, transformations, collection, and failure handling |
+
+Use the same parser and collector on both sides; script hashes are recorded in
+`$RESULTS_DIR/script_versions.json`. Run the offline tests with:
+
+```bash
+python3 -m unittest discover -s scripts/playbook_ablation -v
+```
+
+The ordinary variants are already included. To reproduce them if needed:
 
 ```bash
 python3 scripts/playbook_ablation/prepare_variants.py \
-  --source results/reflection_rounds/r1_bs4_sub500_noshuf/best_playbook.txt \
-  --output results/playbook_ablation/r1_bs4
-python3 -m unittest discover -s scripts/playbook_ablation -v
-
-python3 scripts/playbook_ablation/collect_eval.py \
-  /Users/gingerzhou/ace-finer-rounds-bs4-20261111/results/finer/pbabl_r1_bs4_original_s1 \
-  results/playbook_ablation/r1_bs4/original_s1 \
-  --data /Users/gingerzhou/ace-finer-rounds-bs4-20261111/eval/finance/data/finer_test_subset_006_seed42.jsonl \
-  --playbook results/playbook_ablation/r1_bs4/original_s1/playbook.txt \
-  --ace-dir /Users/gingerzhou/ace-finer-rounds-bs4-20261111 \
-  --console-log /Users/gingerzhou/ace-finer-rounds-bs4-20261111/results/finer/pbabl_r1_bs4_original_s1.log
+  --source "$RESULTS_DIR/original.txt" \
+  --output "$RESULTS_DIR"
 ```
 
-`prepare_variants.parse_playbook(bytes)` returns ordered `Block` objects:
-`raw`, `id`, `section`, `helpful`, `harmful`, `body`. Non-bullet spans have `id=None`.
-Joining all `raw` strings reproduces the file exactly, including newline style.
-`body` includes continuation lines and trailing separators. Section headers are
-separate spans. `transform(source_bytes, 'drop_ids', deleted_ids=[...])` is available
-for B to reuse; it validates IDs and preserves complete remaining blocks. Do not
-copy the parser or use ACE's linewise BulletpointAnalyzer to write final variants.
-The r1 CLI is deliberately pinned to this source hash and counts.
+Identical existing files are accepted; different existing content is not overwritten.
+Random transformations use seeds 101, 102, and 103 for s1, s2, and s3. Random drop
+10% deletes 44 rules and retains 399; Random drop 60% deletes 266 and retains 177.
+Tag shuffle reassigns entire count pairs; 224, 217, and 227 rules actually changed
+counts in s1, s2, and s3. These are transformation seeds, not model inference seeds.
 
-Collector accepts an exact ACE timestamped run directory or a parent containing
-exactly one run. Training/offline logs are rejected because they reuse indices.
-For B's own val calibration adapter, use `--split val250 --expected 250` and the
-shared val250 JSONL, emitting the same run_config envelope (`mode: eval_only`,
-`config.json_mode: true`), call IDs `test_eval_<index>`, detailed-log schema and
-completion artifacts. This is an **adapter format**, not advice to run ACE's
-default test-data entry point for calibration. `parsed_response(record)` and
-`score(answer, target)` may also be imported directly. Only B implements calibration.
-`--split smoke --expected N` allows an explicitly separate small fixture.
+For targeted deletion and deduplication, import the existing functions from
+`prepare_variants.py` into a script in the same directory:
 
-## Output schema 1.0
+```python
+from prepare_variants import parse_playbook, transform
 
-Each condition already contains `playbook.txt` and `transformation.json`.
-The latter records source/output SHA256, seed, deleted IDs/count/fraction,
-count mappings (shuffle), number actually changed, and parser hash.
-After execution, collector produces:
+blocks = parse_playbook(source_bytes)
+output_bytes, metadata = transform(
+    source_bytes, 'drop_ids', deleted_ids=confirmed_ids_to_delete
+)
+```
 
-- `predictions.jsonl`: one row per fixed **0-based nonempty JSONL index**, even on
-  failure. Fields include `sample_index`, `sample_sha256`, `final_answer`, `target`,
-  `label_correct` (four booleans), `correct_labels`, `label_count`,
-  `predicted_label_count`, `all_correct`, `parse_status`, `bullet_ids`,
-  `bullet_ids_status`, `unknown_bullet_ids`, `call_count`, `call_files`, and tokens.
-- `summary.json`: fixed-denominator per-label and all-four accuracy, all missing/
-  duplicate/failed indices, parsing counts, unknown references, completion and
-  ACE metric reconciliation, bullets, deletion fraction, logged tokens, call
-  counts, estimated cost, logged wall-clock span and summed call time.
-- `llm_usage.sanitized.json`: schema version, prices and `calls` list containing
-  filename/hash, index, role/model, tokens, duration, known-usage flag and cost.
-- `run_config.json`: allowlisted actual ACE settings. `max_tokens=null` means ACE
-  omitted it; consult the launch provenance. Never report a default as observed.
-- `provenance.json`: source log/config/parser/collector and data/playbook hashes,
-  local source path, optional ACE revision at collection, pricing and index policy.
+`parse_playbook` returns ordered blocks with `raw`, `id`, `section`, `helpful`,
+`harmful`, and `body`; non-rule spans have `id=None`. Joining all `raw` strings
+reproduces the original exactly. `transform` returns the output bytes and metadata
+including hashes and deleted IDs. Save both and add the condition-specific selection
+provenance. Do not copy the parser or use line-by-line deletion.
 
-No full prompt, response, reasoning or exception text, environment or API key is
-exported. `final_answer` only is intentionally retained as the requested prediction.
-Accuracy lowercases/strips taxonomy labels, truncates extra labels and pads missing
-ones, matching ACE FiNER behavior without executing model-provided text.
-Malformed JSON/failures/missing calls/ambiguous duplicates score zero in the fixed
-denominator; they never silently disappear. Do not use `complete=false` for final
-inference. Duplicates are not automatically resolved by choosing an attempt.
-`bullet_ids=null` means unavailable/invalid; `[]` means valid JSON explicitly
-reported no references. Unknown IDs are reported independently and do not by
-themselves invalidate answer accuracy. B must not count them as valid references.
+For count-matched controls, use
+`transform(source_bytes, 'random_drop', seed=seed, drop_count=U)` for each seed.
 
-Exit 0 requires final artifacts, complete coverage, no duplicate/unreadable/foreign
-logs, known usage and ACE metric agreement; with console log,
-also a successful FINISHED marker; with `--ace-dir`, exact prompt verification.
-Otherwise output still contains every expected row and exit status is 2. Collector
-can refresh incomplete artifacts for the same local run; it refuses to mix runs.
-Call token totals exclude unlogged retries/unknown usage. `complete` is collection
-integrity, not confirmation of an API invoice or an assertion that citations exist.
+## 4. Bosen's implementation and experiment steps
 
-## Validation and handoff status
+The following three scripts are **to be implemented by Bosen** under
+`scripts/playbook_ablation/`: `run_calibration.py`, `prepare_targeted_dedup.py`,
+and `summarize.py`. Their command-line interfaces do not yet exist. Add their exact
+commands to this section when implemented. Reuse the existing parsing and collection
+logic rather than creating a separate interpretation of rules or predictions.
 
-- Six offline regression tests pass (multiline/CRLF, deterministic transformations,
-  duplicate IDs, completion-order independence, missing/failed/invalid/duplicate
-  calls, unknown references, sanitized output, rejection of training/wrong size).
-- `validation.json`: all 13 transformations, exact body/section/order invariants,
-  frozen source, environment and data hashes.
-- `offline_smoke.json`: installed ACE Generator + DataProcessor + concurrent
-  evaluator, three training-split samples, fake transport, zero API calls.
-- `historical_replay_validation.json`: isolated historical final test441 logs
-  replayed through a synthetic eval-only envelope solely for collector validation.
-  All 441 prompts match exactly; metrics match ACE. It is NOT a new evaluation.
-- Real API smoke: passed (3 samples, estimated $0.08549025).
-- All 13 formal evaluations have been completed, collected, and checked.
-  Each contains 441 unique sample indices with exactly one recorded call per sample.
+### 4.1 Collect references on val250
 
-B handoff: `HANDOFF_B.md`. Script versions: `script_versions.json`.
-Collected results are available for all 13 A conditions, including all six
-Random drop evaluations. See Current status above for metrics and output issues.
+Implement `run_calibration.py` using ACE's Generator and data-processing logic.
+Explicitly load val250 and the frozen original. Do not use the default eval-only
+entry point, which reads test data. Do not run Reflector or Curator, modify global
+`sample_config.json`, or include true labels in Generator input. Use the same model
+settings as formal evaluation and implement cost monitoring.
 
-## Collection policy clarification (1.1, during r1 validation)
+Save each sample's fixed index, referenced IDs, parsing status, and usage. Check
+all 250 samples; missing or unparseable references are unknown, not empty reference
+lists. Validate IDs against the frozen original and report unknown IDs. Count each
+valid rule at most once per sample. Do not classify rules as never referenced on
+the basis of incomplete reference coverage: resolve collection issues or explicitly
+report that targeted selection is blocked pending valid coverage.
 
-`complete` means the evaluation finished and all expected indices were collected
-unambiguously, usage is known, prompts match and the fixed-denominator metrics
-agree with ACE. It does **not** require the model to succeed on every sample.
-`all_outputs_valid` and `output_issue_indices` separately expose invalid/empty
-answers or reference fields. Such outputs stay in predictions.jsonl, with zero
-answer credit and unavailable references represented by null. They are not
-rerun or dropped. Missing/duplicate logs and metric mismatches still stop the queue.
+To reuse `collect_eval.py`, the adapter must provide an eval-only log layout:
+`run_config.json` with `mode: eval_only` and `config.json_mode: true`,
+`detailed_llm_logs/*.json` with `test_eval_<index>` call IDs, and the completion
+artifacts `final_results.json` and `test_test_results.json`. The latter contains
+`test_results.total` and `test_results.accuracy`. Its test-oriented filename is
+only a collector interface; the adapter must actually evaluate val250. Compute
+metrics after generation, keeping labels out of model inputs. See the collector
+and its regression fixtures for the exact log fields; do not fabricate successful
+completion for an incomplete run.
 
-The first shuffle run exposed an overly strict completion gate: it had 441 calls,
-but index 235 had an empty response after 16,384 output tokens and index 364
-lacked valid answer/reference fields. Both already scored zero in ACE and the
-collector. The queue paused; the completion gate was clarified without changing
-any predictions, metrics, playbooks or model settings. Six regression tests now
-include this case. This avoids selectively rerunning naturally failed outputs.
+Collect that adapter's results with the same command pattern as section 5, using
+`--split val250 --expected 250`, the val250 data file, the frozen original as
+`--playbook`, and `$RESULTS_DIR/calibration` as output. Use the actual local adapter
+run directory. If passing `--console-log`, it must record genuine successful
+completion in the collector's `=== FINISHED ... exit code 0` format.
+
+Also save `calibration/reference_counts.json`: the source and data hashes, valid
+reference coverage, unknown IDs, per-rule sample reference counts, and never-referenced
+IDs. Record unresolved issues explicitly.
+
+### 4.2 Generate targeted deletion and the pruned playbook
+
+Implement selection in `prepare_targeted_dedup.py`. Let U be the number of rules
+never referenced in the completed val250 calibration:
+
+- U ≥ 266: sample 266 of those rules without replacement using seed 101. Reuse
+  Ginger's three `random_drop_60` results as controls.
+- 0 < U < 266: delete all U rules. Generate three controls deleting U rules uniformly
+  from the entire original, with seeds 101, 102, and 103, and evaluate each one.
+- U = 0: record that no targeted variant is available; skip its evaluation.
+
+Save the targeted variant under `targeted_drop_s1`. Record calibration hashes,
+selection method, seed, candidate IDs, and retained/deleted IDs in the transformation
+metadata. Independently generate `$RESULTS_DIR/pruned_used_only.txt` by deleting
+all never-referenced rules, with `pruned_used_only.transformation.json` alongside it.
+This file is for later work and is not evaluated in this round. If U is zero, record
+that the saved pruned file is identical to the original. Do not add an age-based
+unused-rule variant.
+
+### 4.3 Generate deduplication
+
+In `prepare_targeted_dedup.py`, check complete rule bodies for exact duplicates,
+then screen near-duplicate candidates with a fixed embedding model and a threshold
+recorded before inspecting test results (0.90 is the initial suggested threshold).
+Record the model/version and similarity method. Manually review whether candidates
+have the same applicability conditions, financial meaning, and output labels.
+
+For each confirmed duplicate group, retain the earliest rule in original order and
+delete the other complete rules. Do not rewrite or merge text or add counts to the
+retained rule. Save candidates, review decisions, confirmed groups, retained IDs,
+and deleted IDs in `dedup_review.json`; link it from `dedup_s1/transformation.json`.
+Report both group coverage (distinct rules in confirmed groups / 443) and deletion
+fraction (deleted rules / 443). Do not change the threshold or groups based on test
+scores. If no duplicates are confirmed, record the outcome and skip the identical
+variant's evaluation. Deduplication count-matched controls are not required this round.
+
+### 4.4 Evaluate and analyze
+
+Evaluate the valid targeted and dedup variants, plus any required count-matched
+controls, using section 5. No reruns of Ginger's completed conditions are needed.
+
+Implement `summarize.py` to read collected results from both contributors. Report:
+
+- Per-label accuracy (primary) and the fraction of samples with all four labels
+  correct (secondary), with changes relative to Original.
+- Means and variation across Original's three runs and each random condition's
+  three variants. Keep individual run results visible.
+- Rule counts, token usage, actual deletion fractions, estimated costs, and elapsed
+  time, with clear definitions of aggregated values.
+- Paired bootstrap comparisons of the primary metric, aligned by `sample_index`.
+  When combining repeated runs, preserve the sample grouping; repeated predictions
+  are not additional independent test samples. State the baseline and aggregation.
+- McNemar comparisons only for the binary all-four-correct outcome. Adjust for
+  multiple comparisons or explicitly label significance findings exploratory.
+
+Treat single-run strip, targeted, and dedup results as preliminary. Small changes
+need repeated evaluations before strong conclusions. Test results must not guide
+repeated changes to rule selection. Save outputs as specified in section 7.
+
+## 5. Launch and collect a formal test441 evaluation
+
+Use this template only after creating the new condition's `playbook.txt` and
+`transformation.json`. Set local paths as in section 2. The example names Bosen's
+targeted condition; use `dedup_s1` or a matched-control name when appropriate.
+
+```bash
+cd "$SHARED_DIR"
+CONDITION="targeted_drop_s1"
+RUN_NAME="pbabl_r1_bs4_${CONDITION}"
+CONDITION_DIR="$RESULTS_DIR/$CONDITION"
+
+SPLIT=sub500 LIMIT=30 \
+  bash scripts/run_train.sh "$RUN_NAME" \
+  --mode eval_only \
+  --initial_playbook_path "$CONDITION_DIR/playbook.txt"
+```
+
+`run_train.sh` starts in the background. Run one evaluation at a time. Inspect
+`$ACE_DIR/results/finer/$RUN_NAME.log` for `RUN COMPLETE` and a final
+`=== FINISHED ... exit code 0` marker. Raw results are under
+`$ACE_DIR/results/finer/$RUN_NAME/ace_run_*_finer_eval_only/`. On resuming, inspect
+existing runs and collect finished results instead of launching them again.
+
+After completion, in the same terminal (or after resetting the variables):
+
+```bash
+python3 scripts/playbook_ablation/collect_eval.py \
+  "$ACE_DIR/results/finer/$RUN_NAME" \
+  "$CONDITION_DIR" \
+  --data "$ACE_DIR/eval/finance/data/finer_test_subset_006_seed42.jsonl" \
+  --playbook "$CONDITION_DIR/playbook.txt" \
+  --ace-dir "$ACE_DIR" \
+  --console-log "$ACE_DIR/results/finer/$RUN_NAME.log"
+```
+
+The parent run directory must contain exactly one run; otherwise pass the specific
+timestamped run directory. Use `collect_eval.py`, not training-only `collect_run.py`.
+The collector requires local raw logs. Ginger's collected results are already in
+the shared repository and can be analyzed without her raw logs or computer paths.
+
+## 6. Output fields and completion checks
+
+| Field | Meaning / required check |
+|---|---|
+| `sample_index` | Fixed zero-based index among nonempty lines of the data JSONL; align by this, not completion order |
+| `per_label_accuracy` | Correct labels / (4 × expected samples) |
+| `all_labels_correct_rate` | Samples with all four labels correct / expected samples |
+| `complete` | Collection is complete and reconciled; does not require every model output to be valid |
+| `all_outputs_valid`, `output_issue_indices` | Whether all answer/reference fields are valid, and which samples have issues |
+| `bullet_ids=null` | References unavailable or invalid; not evidence of no references |
+| `bullet_ids=[]` | Successfully parsed empty reference list |
+| `unknown_bullet_ids` | IDs absent from the original; report and exclude from valid reference counts |
+
+For formal results, require `complete=true`, `observed_unique_indices=441`, no
+missing or duplicate indices, and `ace_metric_matches=true`. Calibration requires
+250 samples and an additional reference-validity check before selecting unused rules.
+Investigate missing/duplicate/unreadable logs and metric mismatches; do not silently
+choose an attempt or discard a sample. Keep invalid answers in the denominator with
+zero credit and do not selectively rerun them. Invalid references alone do not
+invalidate an otherwise scoreable answer.
+
+`run_config.json` records settings available in ACE's logs. If `max_tokens` is null,
+ACE did not record it; capture actual launch settings in `launch_provenance.json`
+before running rather than filling in defaults afterward. Include non-secret launch
+arguments, time, model, code/script versions, and data/playbook hashes. Historical
+local paths in provenance identify the original machine; readers need not recreate them.
+
+## 7. Submission folders, names, and required files
+
+Commit shared scripts under `ace-finer/scripts/playbook_ablation/` and artifacts
+under `ace-finer/results/playbook_ablation/r1_bs4/` on the shared
+`ace-finer-capstone` branch. These paths are relative to the repository root.
+Synchronize teammates' changes before pushing. Do not overwrite Ginger's results.
+
+Use these names exactly for new artifacts:
+
+| Artifact | Directory / filename under `r1_bs4/` |
+|---|---|
+| Calibration | `calibration/` |
+| Targeted test441 result | `targeted_drop_s1/` |
+| Dedup test441 result | `dedup_s1/` |
+| Required matched controls | `random_drop_matched_<U>_s1/`, `_s2/`, `_s3/`; replace `<U>` with the actual integer deleted count |
+| Later-use pruned file | `pruned_used_only.txt`, `pruned_used_only.transformation.json` |
+| Dedup candidate review | `dedup_review.json` |
+| Combined analysis | `analysis/summary.csv`, `analysis/comparisons.json`, `analysis/README.md` |
+| Skipped variants | `skipped_conditions.json`, listing condition, reason, and supporting counts |
+
+For example, deleting 120 rules requires `random_drop_matched_120_s1`,
+`random_drop_matched_120_s2`, and `random_drop_matched_120_s3`, with seeds 101,
+102, and 103. Their formal ACE run names are `pbabl_r1_bs4_<condition>`.
+Use `pbabl_r1_bs4_calibration` as the local calibration run name. `s1` on targeted
+or dedup denotes the first evaluation; it does not imply a seed for deterministic dedup.
+Do not create empty result folders or fake metrics for skipped evaluations.
+
+Every evaluated condition directory must contain:
+
+| File | Content / producer |
+|---|---|
+| `playbook.txt` | Exact playbook supplied to the model |
+| `transformation.json` | Source/output hashes, condition, method, seed if applicable, counts, deleted IDs or count mappings, and selection provenance |
+| `run_config.json` | Actual settings exported by the collector |
+| `provenance.json` | Data/playbook/code/log hashes and run origin exported by the collector |
+| `predictions.jsonl` | One row per expected sample: index, prediction, correctness, parsing/reference status, references, and usage |
+| `summary.json` | Metrics, coverage/issues, counts, tokens, cost estimate, and timing |
+| `llm_usage.sanitized.json` | Per-call sanitized usage and cost information |
+| `launch_provenance.json` | Actual launch settings recorded before each new evaluation |
+
+Use the same file names in `calibration/` with 250 prediction rows. Its playbook is
+a byte-identical original and its transformation is an identity transformation.
+Also include `reference_counts.json` as described in section 4.1. Record script
+versions for new runs; preserve the versions associated with existing results.
+
+In `analysis/summary.csv`, use one row per evaluation, keyed by `condition`, with
+metrics, rule/deletion counts, tokens, estimated cost, and elapsed time. Put grouped
+statistics, paired comparisons, uncertainty estimates, and multiplicity handling
+in `analysis/comparisons.json`; document methods, conclusions, and limitations in
+`analysis/README.md`. Document the final JSON fields and exact summary command there.
+
+Before submitting, check hashes, retained/deleted counts, sample coverage, metric
+agreement, and the pairing between targeted deletion and its random controls.
+Update this README with Bosen's completed/skipped conditions and the implemented
+script commands. Commit only intended scripts, documentation, playbooks, metadata,
+and sanitized outputs. Keep full prompts, responses, reasoning logs, API keys,
+`.env`, and other raw logs out of the shared repository.
