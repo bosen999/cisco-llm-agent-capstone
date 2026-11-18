@@ -1,8 +1,8 @@
 # r1 / bs4 playbook ablation — A
 
-## Current status (2026-11-17)
+## Current status (2026-11-18)
 
-A has completed and collected 7 of 13 formal test441 evaluations: Original ×3, Tag shuffle ×3, and Tag strip ×1. Each evaluation contains 441 unique sample indices, and the collector's recomputed accuracy matches ACE.
+A has completed and collected all 13 formal r1/bs4 test441 evaluations. Each evaluation contains 441 unique sample indices with exactly one recorded call per sample, for 5,733 sample records in total. All collector completeness checks passed, and recomputed metrics match ACE.
 
 | Condition | Per-label accuracy | Sample indices with output issues |
 |---|---:|---|
@@ -13,14 +13,26 @@ A has completed and collected 7 of 13 formal test441 evaluations: Original ×3, 
 | tag_shuffle_s2 | 0.782880 | None |
 | tag_shuffle_s3 | 0.777778 | 235 |
 | tag_strip_s1 | 0.783447 | None |
+| random_drop_10_s1 | 0.789683 | None |
+| random_drop_10_s2 | 0.779478 | None |
+| random_drop_10_s3 | 0.786848 | 235 |
+| random_drop_60_s1 | 0.776644 | None |
+| random_drop_60_s2 | 0.780612 | 76 |
+| random_drop_60_s3 | 0.754535 | 235 |
 
-All invalid outputs remain in predictions.jsonl and receive zero credit in the fixed denominator. Sample 235 in shuffle s1 and s3 consumed the full 16,384 completion-token allowance and returned empty content. Sample 364 in shuffle s1 lacked valid answer and reference fields.
+All six invalid outputs remain in predictions.jsonl and receive zero credit in the fixed scoring denominator. Reference information unavailable from these outputs is represented as null.
 
-The shared collector distinguishes complete (finished coverage and reconciled metrics) from all_outputs_valid (validity of every model output). All six regression tests pass.
+- Sample 235 in tag_shuffle_s1 and tag_shuffle_s3 consumed 16,384 completion tokens and returned empty content.
+- Sample 364 in tag_shuffle_s1, sample 235 in random_drop_10_s3, sample 76 in random_drop_60_s2, and sample 235 in random_drop_60_s3 returned JSON objects with invalid or missing answer and reference fields.
+- These failures were retained without selective reruns.
 
-The playbook.txt and transformation.json files for Random drop 10% ×3 and Random drop 60% ×3 have been generated and validated. Their six formal evaluations remain pending. B can begin the assigned work using the shared scripts and frozen original.
+All three Random drop 10% variants retain 399 rules after deleting 44 of 443. All three Random drop 60% variants retain 177 rules after deleting 266 of 443. Their evaluation results are now available alongside the previously shared Original, Shuffle, and Strip results.
 
-The cumulative logged-token cost estimate, including the independent API smoke test, is approximately $91.27 at uncached list prices. A's approved total budget for this round is $180.
+The shared collector distinguishes complete (finished coverage and reconciled metrics) from all_outputs_valid (validity of every model output). All six regression tests passed.
+
+The logged-token cost estimate is $146.748823 for the 13 formal evaluations and $146.834314 including the independent API smoke test, using uncached list prices. A's approved total budget is $180.
+
+These are descriptive per-run results. B's calibration, targeted deletion, deduplication, and final comparative statistical analysis remain under B's scope.
 
 ## Frozen source and environment
 
@@ -196,13 +208,12 @@ integrity, not confirmation of an API invoice or an assertion that citations exi
   replayed through a synthetic eval-only envelope solely for collector validation.
   All 441 prompts match exactly; metrics match ACE. It is NOT a new evaluation.
 - Real API smoke: passed (3 samples, estimated $0.08549025).
-- Seven formal evaluations have been completed and collected: Original ×3,
-  Tag shuffle ×3, and Tag strip ×1. Six Random drop evaluations remain pending.
+- All 13 formal evaluations have been completed, collected, and checked.
+  Each contains 441 unique sample indices with exactly one recorded call per sample.
 
 B handoff: `HANDOFF_B.md`. Script versions: `script_versions.json`.
-Collected results are available for the seven completed evaluations.
-Random drop playbooks and transformation records are available; their evaluation
-results will be added after the remaining six runs.
+Collected results are available for all 13 A conditions, including all six
+Random drop evaluations. See Current status above for metrics and output issues.
 
 ## Collection policy clarification (1.1, during r1 validation)
 

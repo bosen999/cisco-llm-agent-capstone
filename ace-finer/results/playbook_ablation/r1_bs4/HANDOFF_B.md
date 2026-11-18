@@ -1,4 +1,4 @@
-# A → B: r1/bs4 tools and partial results handoff
+# A → B: r1/bs4 tools and completed A results handoff
 
 Original SHA256 must match independently:
 `131b048f63bd57a99c09b84eb49478ec9bf7a3d847ed1800f06f1ddf43f34286`.
@@ -29,13 +29,13 @@ actually changed: 224/217/227. Complete source/output hashes and deletion maps
 are in each `transformation.json`; `run_manifest.json` lists all 13 A conditions.
 Reuse 60% controls if targeted deletes 266; other matching counts are B's scope.
 
-A's handoff currently includes the shared parsing and collection scripts, the frozen original, all standard variant files, and seven formal evaluation results: Original ×3, Tag shuffle ×3, and Tag strip ×1.
+A has completed all 13 assigned r1/bs4 test441 evaluations: Original ×3, Tag shuffle ×3, Tag strip ×1, Random drop 10% ×3, and Random drop 60% ×3.
 
-Each evaluation contains 441 unique sample indices. Invalid outputs remain in the results and the scoring denominator; details are recorded in README.md in this directory. The collector reports collection completeness through complete and output validity through all_outputs_valid. A null bullet_ids value indicates unavailable reference information.
+Every evaluation contains 441 unique sample indices with exactly one recorded call per sample. Collection checks passed and recomputed metrics match ACE. All six invalid outputs remain in the results and scoring denominator. Their conditions, indices, and failure types are documented in README.md.
 
-The six Random drop evaluations remain pending, and A will provide their results later. Their playbook.txt and transformation.json files are already available.
+The six Random drop evaluation results are now available. B can reuse random_drop_60_s1/s2/s3 as controls when targeted deletion removes 266 rules. Other deletion counts require the count-matched controls specified in the shared experiment plan.
 
-B should follow the previously shared two-person experiment plan and reuse the parsing and collection logic in scripts/playbook_ablation/. See this file and the accompanying README.md for interfaces and output fields, and script_versions.json for script hashes.
+B should continue following the previously shared two-person experiment plan and reuse the parsing and collection logic in scripts/playbook_ablation/. See this file and README.md for interfaces and output fields, and script_versions.json for script hashes.
 
 Collection policy 1.1: complete means finished coverage and reconciled metrics.
 all_outputs_valid and output_issue_indices separately flag failed model outputs,

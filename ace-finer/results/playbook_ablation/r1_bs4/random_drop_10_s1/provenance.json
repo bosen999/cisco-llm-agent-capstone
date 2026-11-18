@@ -1,0 +1,18 @@
+{
+  "ace_head_at_collection": "ae3279e10c74aed8d87b460d0188b9763ed098d7",
+  "collector_sha256": "a23047e546952b51d07844ad6a1bae96f9468504a0f25439d3e971fcfc74fe32",
+  "data_sha256": "f6a13de6f55edf2c0cd850dea0d65f1834fa0c49ffcd97de48b2a709bf0bab85",
+  "indexing": "0-based nonempty JSONL row; call_id test_eval_<index>",
+  "local_run_path": "/Users/gingerzhou/ace-finer-rounds-bs4-20261111/results/finer/pbabl_r1_bs4_random_drop_10_s1/ace_run_20261117_193203_finer_eval_only",
+  "original_playbook_sha256": "131b048f63bd57a99c09b84eb49478ec9bf7a3d847ed1800f06f1ddf43f34286",
+  "parser_sha256": "ecdd2df381b7b293b3daf7b0b1072d5c68fde9ae8d543619103820dd7654648f",
+  "playbook_sha256": "8996c0a496d007aaf4c0a2a91eb3bbcff3b72df5504432ebe80d57831dcd1102",
+  "pricing": {
+    "input_per_million": 0.25,
+    "output_per_million": 2.0
+  },
+  "pricing_source": "https://developers.openai.com/api/docs/models/gpt-5-mini",
+  "raw_logs_exported": false,
+  "schema_version": "1.0",
+  "source_run_config_sha256": "e1815964cf0719ca8f8605ce2427d890c23ca16e21848ee0bd0477d90e517cfd"
+}
