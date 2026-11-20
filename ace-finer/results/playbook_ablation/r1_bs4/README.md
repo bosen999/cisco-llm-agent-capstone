@@ -28,6 +28,28 @@ Collection checks passed and recomputed metrics match ACE. All six invalid answe
 receive zero credit and remain in the scoring denominator; none were selectively
 rerun. These are descriptive results, not significance claims.
 
+Bosen's part (completed 2026-11-20):
+
+| Evaluation | Split | Rules | Per-label accuracy | Indices with output issues |
+|---|---|---:|---:|---|
+| calibration | val250 | 443 | 0.802 (first attempt) | 55 (fixed by the one supplement rerun) |
+| targeted_drop_s1 | test441 | 177 | 0.789683 | None |
+| dedup_s1 | test441 | 442 | 0.785147 | None |
+
+- **Calibration.** Valid references for 250 / 250 samples. 131 rules were cited at least once, so
+  **U = 312** were never cited.
+- **Targeted drop.** Since U ≥ 266, it deletes 266 rules sampled (seed 101) from the U never-cited
+  rules. The controls are Ginger's `random_drop_60_s1/s2/s3`, so no matched controls were needed.
+- **Dedup.**
+  - 0 exact duplicates; 4 candidate pairs at cosine ≥ 0.90, of which 1 was confirmed in review.
+  - It deletes `calc-00434` and keeps the earlier `calc-00188`.
+  - Group coverage 0.45%, deletion fraction 0.23%.
+- **Skipped conditions:** none, so there is no `skipped_conditions.json`.
+- **Bosen's estimated cost:** $26.86 in total (calibration $7.37 + supplement $0.03, targeted $6.51,
+  dedup $12.96).
+- **Combined analysis:** paired bootstrap, McNemar and Holm adjustment are in
+  [analysis/README.md](analysis/README.md).
+
 ## 2. Environment, paths, and frozen original
 
 All repository paths in this document are relative to the shared repository's
@@ -132,11 +154,57 @@ For count-matched controls, use
 
 ## 4. Bosen's implementation and experiment steps
 
-The following three scripts are **to be implemented by Bosen** under
-`scripts/playbook_ablation/`: `run_calibration.py`, `prepare_targeted_dedup.py`,
-and `summarize.py`. Their command-line interfaces do not yet exist. Add their exact
-commands to this section when implemented. Reuse the existing parsing and collection
-logic rather than creating a separate interpretation of rules or predictions.
+Bosen implemented four scripts under `scripts/playbook_ablation/`:
+- `run_calibration.py`
+- `prepare_targeted_dedup.py`
+- `launch_eval.py`, which writes `launch_provenance.json` and then runs the section 5 command
+- `summarize.py`
+
+All of them reuse the shared parser and collector. Run the commands below from the `ace-finer`
+directory. They are the exact commands used for r1/bs4.
+
+```bash
+# 4.1 calibration (paid step: run, supplement)
+ACE_DIR="$ACE_DIR" python3 scripts/playbook_ablation/run_calibration.py check
+ACE_DIR="$ACE_DIR" LIMIT=30 python3 scripts/playbook_ablation/run_calibration.py run
+ACE_DIR="$ACE_DIR" python3 scripts/playbook_ablation/run_calibration.py status
+ACE_DIR="$ACE_DIR" python3 scripts/playbook_ablation/run_calibration.py collect
+ACE_DIR="$ACE_DIR" python3 scripts/playbook_ablation/run_calibration.py references
+#   only when references reports broken reference lists (exit 3):
+ACE_DIR="$ACE_DIR" LIMIT=30 python3 scripts/playbook_ablation/run_calibration.py supplement
+ACE_DIR="$ACE_DIR" python3 scripts/playbook_ablation/run_calibration.py references
+
+# 4.2 targeted drop + pruned file (stdlib)
+python3 scripts/playbook_ablation/prepare_targeted_dedup.py targeted \
+  --source "$RESULTS_DIR/original.txt" \
+  --references "$RESULTS_DIR/calibration/reference_counts.json" --output "$RESULTS_DIR"
+
+# 4.3 dedup (needs sentence-transformers: use the ACE venv). Without --decisions it only screens.
+"$ACE_DIR/.venv/bin/python" -I scripts/playbook_ablation/prepare_targeted_dedup.py dedup \
+  --source "$RESULTS_DIR/original.txt"
+"$ACE_DIR/.venv/bin/python" -I scripts/playbook_ablation/prepare_targeted_dedup.py dedup \
+  --source "$RESULTS_DIR/original.txt" --decisions "$RESULTS_DIR/dedup_review.json" --output "$RESULTS_DIR"
+
+# 5 formal evaluations (one at a time), then collect as in section 5
+ACE_DIR="$ACE_DIR" python3 scripts/playbook_ablation/launch_eval.py targeted_drop_s1
+ACE_DIR="$ACE_DIR" python3 scripts/playbook_ablation/launch_eval.py dedup_s1
+
+# 4.4 combined analysis (stdlib, no API calls)
+python3 scripts/playbook_ablation/summarize.py "$RESULTS_DIR"
+```
+
+`run_calibration.py`:
+- Calls ACE's own `eval.finance.run.main()` with the shared `run_finer.sh` settings and `--mode eval_only`,
+  passing val250 in place of test data inside its own process. No ACE file or `sample_config.json` is
+  changed.
+- The broken-reference policy is fixed in the script and recorded in `reference_counts.json`:
+  - broken samples get one supplement rerun with the identical prompt;
+  - if any remain broken, targeted selection is blocked.
+
+Dedup:
+- Uses `sentence-transformers/all-mpnet-base-v2` (revision `e8c3b32e`) on rule bodies, with a cosine
+  threshold of 0.90.
+- Rerunning it with `--decisions dedup_review.json` reproduces the files byte for byte.
 
 ### 4.1 Collect references on val250
 

@@ -1,0 +1,44 @@
+{
+  "ACE_DIR": "/Users/bosen/ace-finer-team",
+  "LIMIT": 30,
+  "SPLIT": "sub500",
+  "ace_head": "58dfa95a62cc91e4c0a141e05c7898f3bc73eb08",
+  "ace_tree": "28ca2ac9ccf6b57793367f8ca4a1655f388c58af",
+  "api_provider": "openai",
+  "approved_total_budget_usd": 26.0,
+  "command": [
+    "bash",
+    "scripts/run_train.sh",
+    "pbabl_r1_bs4_targeted_drop_s1",
+    "--mode",
+    "eval_only",
+    "--initial_playbook_path",
+    "/Users/bosen/Desktop/cisco-llm-agent-capstone/.worktrees/ace-finer-capstone/ace-finer/results/playbook_ablation/r1_bs4/targeted_drop_s1/playbook.txt"
+  ],
+  "condition": "targeted_drop_s1",
+  "cwd": "/Users/bosen/Desktop/cisco-llm-agent-capstone/.worktrees/ace-finer-capstone/ace-finer",
+  "data_sha256": {
+    "finer_test_subset_006_seed42.jsonl": "f6a13de6f55edf2c0cd850dea0d65f1834fa0c49ffcd97de48b2a709bf0bab85",
+    "finer_train_500_seed42.jsonl": "d7fcd940eb623acd4eda833080b2917279132e5a699890dfdf9e76cd24a609ae",
+    "finer_val_250_seed42.jsonl": "be8225cee6b8275e4dc8e48d0a69cd03d04dc1769a0663a5d8a0b577d438624b",
+    "sample_config.json": "82ba82835e3673f0139437a81a6335a62a8facfd3c695a61a9b813d4a8869059"
+  },
+  "json_mode": true,
+  "launched_at_utc": "2026-11-20T06:21:17.365194+00:00",
+  "max_tokens": 16384,
+  "mode": "eval_only",
+  "model": "gpt-5-mini",
+  "playbook_sha256": "f1e1a5b84dc5da3a861d22f39c7ea0a51e1b2cffcc85d2cfcb2d3429c43797b6",
+  "run_name": "pbabl_r1_bs4_targeted_drop_s1",
+  "scripts_sha256": {
+    "scripts/cost_watch_finer.py": "fd81c977162124e0b5afc24ce76af70b54e467bf98791183659d2e80d778ff4b",
+    "scripts/playbook_ablation/collect_eval.py": "a23047e546952b51d07844ad6a1bae96f9468504a0f25439d3e971fcfc74fe32",
+    "scripts/playbook_ablation/launch_eval.py": "0616cc4ad23ce669fc2eef92101cd4f12a5b6e8c1b96438fcdea503de500b06f",
+    "scripts/playbook_ablation/prepare_targeted_dedup.py": "e0ca5527f8757d5b45be10e0a76cfe39ee0bb2c349a946cadeadb2a91d949316",
+    "scripts/playbook_ablation/prepare_variants.py": "ecdd2df381b7b293b3daf7b0b1072d5c68fde9ae8d543619103820dd7654648f",
+    "scripts/playbook_ablation/test_ablation.py": "b093eb81cfdb78453f0558534a0edb3093745d38186e4c677617f4e2c3dda056",
+    "scripts/run_finer.sh": "cbedf68a7625115c20750409054e7c6f277e5fbcf84d61deb8b944396d9ce0c1",
+    "scripts/run_train.sh": "1844df6f17e34337de5e024a550f85a956bd5c5cfb0933953d71e04ab973dea2"
+  },
+  "test_workers": 20
+}
