@@ -34,17 +34,25 @@ Bosen's part (completed 2026-11-20):
 |---|---|---:|---:|---|
 | calibration | val250 | 443 | 0.802 (first attempt) | 55 (fixed by the one supplement rerun) |
 | targeted_drop_s1 | test441 | 177 | 0.789683 | None |
-| dedup_s1 | test441 | 442 | 0.785147 | None |
+| dedup_s1 (sensitivity only, see below) | test441 | 442 | 0.785147 | None |
 
 - **Calibration.** Valid references for 250 / 250 samples. 131 rules were cited at least once, so
   **U = 312** were never cited.
 - **Targeted drop.** Since U ≥ 266, it deletes 266 rules sampled (seed 101) from the U never-cited
   rules. The controls are Ginger's `random_drop_60_s1/s2/s3`, so no matched controls were needed.
-- **Dedup.**
-  - 0 exact duplicates; 4 candidate pairs at cosine ≥ 0.90, of which 1 was confirmed in review.
-  - It deletes `calc-00434` and keeps the earlier `calc-00188`.
-  - Group coverage 0.45%, deletion fraction 0.23%.
-- **Skipped conditions:** none, so there is no `skipped_conditions.json`.
+- **Dedup: no confirmed duplicates, so the condition is skipped** (revised 2026-11-20 after Ginger's
+  review).
+  - 0 exact duplicates; 4 candidate pairs at cosine ≥ 0.90.
+  - The first review confirmed `calc-00188` / `calc-00434`. On re-review it was rejected: `calc-00188`
+    accepts an exact word match in the window, while `calc-00434` requires a syntactic link. So the two
+    rules can give different labels, which fails the agreed criterion.
+  - Group coverage and deletion fraction are now 0%.
+  - `dedup_review.json` records the revision in `manual_review.revision_history`.
+  - `dedup_s1` was evaluated under the first review, with 1 rule deleted. Its review is kept as
+    `dedup_s1/dedup_review_at_evaluation.json`, the file its `transformation.json` hash refers to.
+  - The run is retained as a single-rule deletion sensitivity result, outside the planned comparisons.
+    The test score played no part in the revision.
+- **Skipped conditions:** the dedup condition; see `skipped_conditions.json`.
 - **Bosen's estimated cost:** $26.86 in total (calibration $7.37 + supplement $0.03, targeted $6.51,
   dedup $12.96).
 - **Combined analysis:** paired bootstrap, McNemar and Holm adjustment are in
@@ -205,6 +213,9 @@ Dedup:
 - Uses `sentence-transformers/all-mpnet-base-v2` (revision `e8c3b32e`) on rule bodies, with a cosine
   threshold of 0.90.
 - Rerunning it with `--decisions dedup_review.json` reproduces the files byte for byte.
+- With no confirmed pairs, it writes `dedup_review.json` and `skipped_conditions.json` and creates no
+  new variant.
+- The `launch_eval.py dedup_s1` line above is the command used for the run under the first review.
 
 ### 4.1 Collect references on val250
 

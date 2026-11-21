@@ -147,10 +147,22 @@ def dedup(source_path, decisions_path, output):
         script_sha256=sha256(Path(__file__).read_bytes()),
         outcome='variant generated' if deleted else 'no confirmed duplicates; dedup evaluation skipped')
     root = Path(output)
+    earlier = (root / 'dedup_s1' / 'transformation.json').exists()
+    if not deleted and earlier:
+        record['outcome'] = ('no confirmed duplicates after review revision; dedup condition skipped. dedup_s1 was '
+                             'evaluated under the earlier review (1 rule deleted) and is kept as a single-rule '
+                             'deletion sensitivity result; its review is dedup_s1/dedup_review_at_evaluation.json')
     review_bytes = json_bytes(record)
     write_once(root / 'dedup_review.json', review_bytes)
     if not deleted:
-        print('No confirmed duplicates: record the skip in skipped_conditions.json; no dedup_s1 created.')
+        skip = dict(condition='dedup_s1' if not earlier else 'dedup (planned condition)',
+                    reason='no confirmed duplicate rules after manual review',
+                    exact_duplicate_groups=len(exact), embedding_candidates=len(candidates),
+                    confirmed_pairs=0, dedup_review='dedup_review.json', dedup_review_sha256=sha256(review_bytes))
+        if earlier:
+            skip['note'] = record['outcome']
+        write_once(root / 'skipped_conditions.json', json_bytes(dict(schema_version=SCHEMA_VERSION, skipped=[skip])))
+        print('No confirmed duplicates: skip recorded in skipped_conditions.json; no new dedup variant written.')
         return record
     data, meta = transform(source, 'drop_ids', deleted_ids=deleted)
     meta.update(condition='dedup_s1', method='manual-reviewed embedding deduplication', source=SOURCE_REL,

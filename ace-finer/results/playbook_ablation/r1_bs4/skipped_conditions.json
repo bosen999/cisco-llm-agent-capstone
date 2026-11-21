@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "skipped": [
+    {
+      "condition": "dedup (planned condition)",
+      "confirmed_pairs": 0,
+      "dedup_review": "dedup_review.json",
+      "dedup_review_sha256": "a69f59f07d96aaa8b29a88f9812700f0d94e29e648797762d9c5a719b3b6d697",
+      "embedding_candidates": 4,
+      "exact_duplicate_groups": 0,
+      "note": "no confirmed duplicates after review revision; dedup condition skipped. dedup_s1 was evaluated under the earlier review (1 rule deleted) and is kept as a single-rule deletion sensitivity result; its review is dedup_s1/dedup_review_at_evaluation.json",
+      "reason": "no confirmed duplicate rules after manual review"
+    }
+  ]
+}

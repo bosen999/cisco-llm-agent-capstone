@@ -18,13 +18,20 @@ Methods (fixed before this script was run on the results):
 - Paired bootstrap: resample the 441 sample indices with replacement (B = 10,000, seed 20261120);
   statistic = mean per-sample difference (condition - baseline) in per-label accuracy; 95% percentile
   interval; two-sided p = 2 x min(share of bootstrap means <= 0, share >= 0), capped at 1.
-- McNemar (exact, two-sided binomial on discordant samples) only for the binary all-four-correct
-  outcome. A 3-run group's outcome per sample is the majority (>= 2 of 3 runs all-four-correct).
-- Multiplicity: Holm adjustment across the 7 planned comparisons, separately for the bootstrap and
-  McNemar families. All results are exploratory; single-run conditions (tag_strip, targeted_drop,
-  dedup) are preliminary.
+- McNemar (exact, two-sided binomial on discordant samples) only for a binary all-four-correct
+  outcome. A 3-run group's outcome per sample is the majority (>= 2 of 3 runs all-four-correct). This
+  majority rate differs from the mean all-four-correct rate over runs reported in the tables; both are
+  written to comparisons.json. A McNemar result is about the majority outcome, not the mean rate or
+  per-label accuracy.
+- Multiplicity: Holm adjustment across the 6 planned comparisons, separately for the bootstrap and
+  McNemar families. All results are exploratory; single-run conditions (tag_strip, targeted_drop)
+  are preliminary.
+- dedup_s1 is not a planned comparison: after the review revision no duplicates are confirmed (see
+  dedup_review.json). It was evaluated under the earlier review (1 rule deleted) and is reported as a
+  single-rule deletion sensitivity result outside the Holm family.
 - Noise reference (not in the multiplicity family): pairwise comparisons among the three original runs.
-- Sensitivity (not in the multiplicity family): targeted drop vs each random_drop_60 seed separately.
+- Sensitivity (not in the multiplicity family): targeted drop vs each random_drop_60 seed separately;
+  dedup_s1 (single-rule deletion) vs Original.
 """
 import csv
 import io
@@ -42,8 +49,9 @@ from prepare_variants import sha256, json_bytes, SCHEMA_VERSION  # noqa: E402
 ORDER = ['original', 'tag_shuffle', 'tag_strip', 'random_drop_10', 'random_drop_60', 'targeted_drop', 'dedup']
 BOSEN = {'targeted_drop', 'dedup'}
 PLANNED = [('tag_shuffle', 'original'), ('tag_strip', 'original'), ('random_drop_10', 'original'),
-           ('random_drop_60', 'original'), ('targeted_drop', 'original'), ('dedup', 'original'),
+           ('random_drop_60', 'original'), ('targeted_drop', 'original'),
            ('targeted_drop', 'random_drop_60')]
+ROLE = {'dedup': 'sensitivity: single-rule deletion evaluated before the dedup review revision; outside Holm family'}
 B, SEED, N = 10_000, 20261120, 441
 
 
@@ -128,8 +136,11 @@ def compare(runs, groups, a, b, rng):
                 per_label_accuracy_condition=st.mean(acc_a), per_label_accuracy_baseline=st.mean(acc_b),
                 delta_per_label=st.mean(diff), bootstrap_ci95=[lo, hi], bootstrap_p=p,
                 samples_better=sum(d > 0 for d in diff), samples_worse=sum(d < 0 for d in diff),
+                all4_rate_condition_mean_of_runs=st.mean(runs[n]['summary']['all_labels_correct_rate'] for n in groups[a]),
+                all4_rate_baseline_mean_of_runs=st.mean(runs[n]['summary']['all_labels_correct_rate'] for n in groups[b]),
                 all4_rate_condition_majority=sum(all_a) / N, all4_rate_baseline_majority=sum(all_b) / N,
-                mcnemar=dict(only_condition_all4=only_a, only_baseline_all4=only_b, p_exact=pm))
+                mcnemar=dict(outcome='sample all-four-correct; 3-run groups by majority (>= 2 of 3 runs)',
+                             only_condition_all4=only_a, only_baseline_all4=only_b, p_exact=pm))
 
 
 def main(root):
@@ -149,6 +160,7 @@ def main(root):
             s, t = runs[name]['summary'], runs[name]['transformation']
             rows.append(dict(
                 condition=name, group=g, contributor='Bosen' if g in BOSEN else 'Ginger',
+                analysis_role=ROLE.get(g, 'baseline' if g == 'original' else 'planned'),
                 transformation=t.get('transformation'), seed=t.get('seed'), rules=s['bullets'],
                 deleted_rules=t['deleted_count'], actual_deletion_fraction=round(t['actual_deletion_fraction'], 6),
                 changed_count_rules=t.get('changed_count_bullets', 0),
@@ -189,6 +201,7 @@ def main(root):
     # Sensitivity (not in the multiplicity family): targeted vs each of its control runs separately.
     sensitivity = [compare(runs, {'targeted_drop_s1': ['targeted_drop_s1'], c: [c]}, 'targeted_drop_s1', c, rng)
                    for c in sorted(groups['random_drop_60'])]
+    sensitivity.append(compare(runs, groups, 'dedup', 'original', rng))
     out = root / 'analysis'
     out.mkdir(exist_ok=True)
     buf = io.StringIO()
@@ -207,11 +220,13 @@ def main(root):
                      bootstrap=dict(resampling_unit='sample_index', replicates=B, seed=SEED, interval='95% percentile',
                                     p_value='2 x min(P(mean <= 0), P(mean >= 0)), capped at 1'),
                      mcnemar='exact two-sided binomial test on discordant samples, all-four-correct outcome only',
-                     multiplicity='Holm across the 7 planned comparisons, separately per test family',
+                     all4_rates='tables report the mean all-four-correct rate over runs; McNemar uses the per-sample '
+                                'majority outcome (>= 2 of 3 runs); both rates are given per comparison',
+                     multiplicity='Holm across the 6 planned comparisons, separately per test family',
                      status='exploratory; single-run conditions are preliminary'),
         original_mean=dict(per_label=orig_acc, all4=orig_all), groups=group_stats,
         planned_comparisons=planned, noise_reference_original_pairs=noise,
-        sensitivity_targeted_vs_each_control=sensitivity,
+        sensitivity_comparisons=sensitivity,
         script_sha256=sha256(Path(__file__).read_bytes()))
     (out / 'comparisons.json').write_bytes(json_bytes(result))
     for c in planned:
