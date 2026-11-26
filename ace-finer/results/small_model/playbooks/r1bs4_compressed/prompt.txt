@@ -1,0 +1,24 @@
+You are editing a playbook of rules that a model uses for FiNER, a financial tagging task.
+In each question the model reads a sentence from a 10-K/10-Q filing and must choose, for each numeric
+entity in the sentence, the correct US GAAP XBRL tag from a given list of tag options.
+
+The playbook below was learned by a strong model. It is long, repetitive and full of detail. Rewrite it
+into about {n} rules for a much weaker model that has limited reasoning ability and a short attention span.
+
+Requirements:
+- Write {n} rules (between {lo} and {hi}). Order them from most to least broadly useful.
+- Each rule is one short imperative sentence or two, at most 40 words, starting with a verb.
+- Keep the concrete knowledge that matters most: specific wording -> tag mappings, units, and the most
+  common confusions between similar tags. Name XBRL tags exactly as they appear in the playbook.
+- Merge overlapping rules. Drop rule IDs (such as err-00011), helpful/harmful counts, examples, code and
+  long explanations.
+- The weaker model must give exactly one tag per numeric entity in its final answer. Leave out every
+  instruction about emitting several candidates or top-2 lists, review flags, rationales, audit notes or
+  extra output fields, even if the playbook contains them.
+- Write in plain words. Avoid parser jargon such as dependency paths, governors or confidence scores.
+- Use only what is in the playbook; do not add new knowledge.
+
+Return JSON only: {{"rules": ["rule 1", "rule 2", ...]}}
+
+PLAYBOOK:
+{playbook}
