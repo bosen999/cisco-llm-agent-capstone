@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lossless block parser and independent r1/bs4 transformations (stdlib only)."""
+"""Lossless block parser and independent playbook transformations (stdlib only)."""
 import argparse
 from collections import Counter
 from dataclasses import dataclass
@@ -136,30 +136,41 @@ def transform(source, kind='original', seed=None, drop_count=0, deleted_ids=None
                 count_mapping=[dict(id=b.id, before=list(b.counts), after=list(mapping[b.id])) for b in bullets] if mapping else [])
     return result, meta
 
-def prepare(source_path, output):
+def prepare(source_path, output, *, experiment, expected_sha256):
     source = Path(source_path).read_bytes()
     bullets = [b for b in parse_playbook(source) if b.id]
-    assert sha256(source) == R1_SHA256, 'Wrong frozen r1 original'
-    assert len(bullets) == 443
-    assert sum(b.counts == (0, 0) for b in bullets) == 309
+    if sha256(source) != expected_sha256:
+        raise ValueError('Source playbook hash does not match expected SHA256')
+    if not bullets:
+        raise ValueError('Source playbook contains no rules')
+    if not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9_-]*', experiment):
+        raise ValueError('Experiment name must contain only letters, digits, underscores or hyphens')
+    # Nearest integer, with halves rounded up (e.g. 85 rules -> 9 at 10%).
+    drop_counts = {percent: (len(bullets) * percent + 50) // 100 for percent in (10, 60)}
     root = Path(output)
     write_once(root/'original.txt', source)
     plan = []
-    for kind, repeats, drop in [('original',3,0),('tag_shuffle',3,0),('tag_strip',1,0),('random_drop_10',3,44),('random_drop_60',3,266)]:
+    for kind, repeats, drop in [('original',3,0),('tag_shuffle',3,0),('tag_strip',1,0),('random_drop_10',3,drop_counts[10]),('random_drop_60',3,drop_counts[60])]:
         for n in range(1,repeats+1):
             seed = 100+n if kind in ('tag_shuffle','random_drop_10','random_drop_60') else None
             condition = f'{kind}_s{n}'
-            data, meta = transform(source, 'random_drop' if drop else kind, seed, drop)
-            meta.update(condition=condition, source='results/reflection_rounds/r1_bs4_sub500_noshuf/best_playbook.txt', parser_sha256=sha256(Path(__file__).read_bytes()))
+            data, meta = transform(source, 'random_drop' if kind.startswith('random_drop_') else kind, seed, drop)
+            meta.update(condition=condition, source=str(source_path), parser_sha256=sha256(Path(__file__).read_bytes()))
             write_once(root/condition/'playbook.txt', data)
             write_once(root/condition/'transformation.json', json_bytes(meta))
-            plan.append(dict(condition=condition, run_name='pbabl_r1_bs4_'+condition, playbook=f'{condition}/playbook.txt', sha256=sha256(data), bullets=meta['output_bullets'], seed=seed))
-    write_once(root/'run_manifest.json', json_bytes(dict(schema_version=SCHEMA_VERSION, source_sha256=sha256(source), conditions=plan)))
+            plan.append(dict(condition=condition, run_name=f'pbabl_{experiment}_{condition}', playbook=f'{condition}/playbook.txt', sha256=sha256(data), bullets=meta['output_bullets'], seed=seed))
+    write_once(root/'run_manifest.json', json_bytes(dict(schema_version=SCHEMA_VERSION, source_sha256=sha256(source),
+                experiment=experiment, original_bullets=len(bullets),
+                random_drop_counts={'random_drop_10': drop_counts[10], 'random_drop_60': drop_counts[60]},
+                deletion_rounding='nearest integer, halves rounded up', conditions=plan)))
     return plan
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--source', required=True)
     ap.add_argument('--output', required=True)
+    ap.add_argument('--experiment', required=True, help='Run-name identifier, e.g. r0_bs4')
+    ap.add_argument('--expected-sha256', required=True, help='Independently recorded SHA256 of the source playbook')
     a = ap.parse_args()
-    print(json.dumps(prepare(a.source, a.output), indent=2))
+    print(json.dumps(prepare(a.source, a.output, experiment=a.experiment,
+                             expected_sha256=a.expected_sha256), indent=2))

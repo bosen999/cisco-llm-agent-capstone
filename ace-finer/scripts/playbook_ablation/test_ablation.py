@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from prepare_variants import parse_playbook, transform
+from prepare_variants import parse_playbook, transform, prepare, sha256
 from collect_eval import collect
 
 FIXTURE = b'## ONE\r\n\r\n[abc-00001] helpful=0 harmful=0 :: first\r\ncontinuation\r\n\r\n[abc-00002] helpful=7 harmful=1 :: second\r\n## TWO\r\n[xyz-00003] helpful=2 harmful=0 :: third\r\n'
@@ -28,6 +28,51 @@ class AblationTest(unittest.TestCase):
             parse_playbook(FIXTURE.replace(b'abc-00002',b'abc-00001'))
         with self.assertRaises(ValueError):
             transform(FIXTURE,'drop_ids',deleted_ids=['abc-99999'])
+
+    def test_prepare_multiple_playbooks(self):
+        # Includes a half-integer deletion count and a count rounding to zero.
+        for count, expected in [(3, (0, 2)), (85, (9, 51)), (292, (29, 175)), (443, (44, 266))]:
+            with self.subTest(count=count), tempfile.TemporaryDirectory() as td:
+                root = Path(td)
+                source = ('## RULES\n' + ''.join(
+                    f'[abc-{i:05d}] helpful={i % 3} harmful=0 :: rule {i}\ncontinuation\n'
+                    for i in range(count))).encode()
+                path = root/'source.txt'
+                path.write_bytes(source)
+                output = root/'variants'
+                plan = prepare(path, output, experiment='test_bs4', expected_sha256=sha256(source))
+                self.assertEqual(len(plan), 13)
+                manifest = json.loads((output/'run_manifest.json').read_text())
+                self.assertEqual(manifest['original_bullets'], count)
+                self.assertEqual(manifest['random_drop_counts'], dict(zip(
+                    ['random_drop_10', 'random_drop_60'], expected)))
+                for item in plan:
+                    self.assertEqual(item['run_name'], 'pbabl_test_bs4_' + item['condition'])
+                    metadata = json.loads((output/item['condition']/'transformation.json').read_text())
+                    self.assertEqual(metadata['source'], str(path))
+                    self.assertEqual(metadata['source_sha256'], sha256(source))
+                    for prefix, deleted in zip(['random_drop_10', 'random_drop_60'], expected):
+                        if item['condition'].startswith(prefix):
+                            self.assertEqual(metadata['deleted_count'], deleted)
+                            self.assertEqual(item['bullets'], count - deleted)
+                before = {p.relative_to(output): p.read_bytes() for p in output.rglob('*') if p.is_file()}
+                prepare(path, output, experiment='test_bs4', expected_sha256=sha256(source))
+                self.assertEqual(before, {p.relative_to(output): p.read_bytes()
+                                         for p in output.rglob('*') if p.is_file()})
+                # Existing write protection is unchanged.
+                with self.assertRaises(ValueError):
+                    prepare(path, output, experiment='different', expected_sha256=sha256(source))
+                self.assertEqual(before, {p.relative_to(output): p.read_bytes()
+                                         for p in output.rglob('*') if p.is_file()})
+
+    def test_prepare_rejects_wrong_source(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            path = root/'source.txt'
+            path.write_bytes(FIXTURE)
+            with self.assertRaises(ValueError):
+                prepare(path, root/'out', experiment='test', expected_sha256='0' * 64)
+            self.assertFalse((root/'out').exists())
 
     def fixture(self,root,n=4):
         run=root/'run'; logs=run/'detailed_llm_logs';logs.mkdir(parents=True)
