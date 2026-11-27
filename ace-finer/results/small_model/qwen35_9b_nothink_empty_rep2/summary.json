@@ -1,0 +1,23 @@
+{
+ "run": "qwen35_9b_nothink_empty_rep2",
+ "mode": "eval_only",
+ "api_provider": "together",
+ "generator_model": "Qwen/Qwen3.5-9B",
+ "thinking": "off (patch 03)",
+ "args": "--mode eval_only --api_provider together --generator_model Qwen/Qwen3.5-9B --json_mode --max_tokens 16384 --test_workers 20",
+ "initial_playbook": null,
+ "test": {
+  "accuracy": 0.6014739229024944,
+  "correct": 114,
+  "total": 441,
+  "no_answer": 20
+ },
+ "calls_hit_16384_output_limit": 17,
+ "accuracy_answered_only": 0.63,
+ "llm_calls": 441,
+ "prompt_tokens": 980454,
+ "completion_tokens": 540900,
+ "est_cost_usd_together_price": 0.3,
+ "runtime_minutes": 4.1,
+ "note": "Cost at Together list price ($0.17 in / $0.25 out per 1M). The cost_watch line in the log uses GPT-5 mini prices and overstates it."
+}

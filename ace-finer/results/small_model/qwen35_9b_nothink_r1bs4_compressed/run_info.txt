@@ -1,0 +1,6 @@
+run: qwen35_9b_nothink_r1bs4_compressed
+started: Wed Nov 25 23:53:44 EST 2026
+ace: 16374cf2da45e8faa5098503056e0b8a506291bb
+split: sub500
+limit: $40
+extra args: --mode eval_only --api_provider together --generator_model Qwen/Qwen3.5-9B --json_mode --max_tokens 16384 --test_workers 20 --initial_playbook_path /Users/tyw/Desktop/Uchicago/26 SP/capstone I/cisco-llm-agent-capstone/ace-finer/results/small_model/playbooks/r1bs4_compressed/playbook.txt
