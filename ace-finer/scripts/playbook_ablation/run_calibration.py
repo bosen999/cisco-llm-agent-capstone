@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""val250 reference calibration for the r1/bs4 playbook ablation (Generator only).
+"""val250 reference calibration for one playbook-ablation experiment (Generator only).
 
 Runs ACE's own eval-only path (eval.finance.run.main, unchanged shared settings) with the frozen
 original playbook, but with val250 as the evaluated samples. Nothing in ACE or sample_config.json is
@@ -15,15 +15,20 @@ Policy for broken reference lists (decided before any calibration data was seen)
   broken, targeted selection is BLOCKED. IDs absent from the playbook are reported and ignored.
   Val accuracy is always the first attempt's.
 
+The experiment directory (EXP below, e.g. results/playbook_ablation/r3_bs20) must first be prepared
+with prepare_variants.py; its run_manifest.json and original.txt define the experiment name, the frozen
+original hash and the random_drop_60 count (the targeted deletion count). Run name:
+pbabl_<experiment>_calibration; outputs go to EXP/calibration/.
+
 Steps (from the shared repo's ace-finer directory; ACE_DIR = your ACE checkout):
-  ACE_DIR=... python3 scripts/playbook_ablation/run_calibration.py check        # pre-flight, no API calls
-  ACE_DIR=... LIMIT=30 python3 scripts/playbook_ablation/run_calibration.py run # paid, starts in background
-  ACE_DIR=... python3 scripts/playbook_ablation/run_calibration.py status
-  ACE_DIR=... python3 scripts/playbook_ablation/run_calibration.py collect      # after "=== FINISHED"
-  ACE_DIR=... python3 scripts/playbook_ablation/run_calibration.py references   # writes reference_counts.json
+  ACE_DIR=... python3 scripts/playbook_ablation/run_calibration.py check --exp EXP        # pre-flight, no API calls
+  ACE_DIR=... LIMIT=30 python3 scripts/playbook_ablation/run_calibration.py run --exp EXP # paid, starts in background
+  ACE_DIR=... python3 scripts/playbook_ablation/run_calibration.py status --exp EXP
+  ACE_DIR=... python3 scripts/playbook_ablation/run_calibration.py collect --exp EXP      # after "=== FINISHED"
+  ACE_DIR=... python3 scripts/playbook_ablation/run_calibration.py references --exp EXP   # writes reference_counts.json
   only if references reports broken samples:
-  ACE_DIR=... LIMIT=30 python3 scripts/playbook_ablation/run_calibration.py supplement   # paid
-  ACE_DIR=... python3 scripts/playbook_ablation/run_calibration.py references
+  ACE_DIR=... LIMIT=30 python3 scripts/playbook_ablation/run_calibration.py supplement --exp EXP   # paid
+  ACE_DIR=... python3 scripts/playbook_ablation/run_calibration.py references --exp EXP
 """
 import argparse
 import ast
@@ -38,11 +43,10 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from prepare_variants import parse_playbook, transform, sha256, json_bytes, write_once, SCHEMA_VERSION, R1_SHA256  # noqa: E402
+from prepare_variants import parse_playbook, transform, sha256, json_bytes, write_once, SCHEMA_VERSION  # noqa: E402
+import ablation_config  # noqa: E402
 
 FINER = HERE.parents[1]
-RESULTS = FINER / 'results/playbook_ablation/r1_bs4'
-RUN_NAME = 'pbabl_r1_bs4_calibration'
 VAL_REL = 'eval/finance/data/finer_val_250_seed42.jsonl'
 VAL_SHA = 'be8225cee6b8275e4dc8e48d0a69cd03d04dc1769a0663a5d8a0b577d438624b'
 DATA_SHA = {'finer_test_subset_006_seed42.jsonl': 'f6a13de6f55edf2c0cd850dea0d65f1834fa0c49ffcd97de48b2a709bf0bab85',
@@ -56,7 +60,6 @@ SHARED_ARGS = ['--task_name', 'finer', '--mode', 'offline', '--api_provider', 'o
                '--json_mode', '--max_tokens', '16384',
                '--max_num_rounds', '3', '--batch_size', '1', '--eval_steps', '100', '--save_steps', '50',
                '--test_workers', '20']
-TARGETED_DROP = 266
 POLICY = ('broken = missing/failed call, empty response, invalid JSON, or bullet_ids not a list of strings; '
           'a valid [] is "cited nothing". Broken samples get one rerun with the identical prompt and settings in a '
           'separate supplement run; the first attempt stays on record. If any sample is still broken, targeted '
@@ -78,7 +81,7 @@ def ace_args(name, playbook):
 
 
 def paths(a):
-    cal = Path(a.results_dir) / 'calibration'
+    cal = a.exp.root / 'calibration'
     return cal, cal / 'playbook.txt'
 
 
@@ -103,9 +106,6 @@ def preflight(a, name, need_new=True):
     val = (data / 'finer_val_250_seed42.jsonl').read_bytes() if (data / 'finer_val_250_seed42.jsonl').exists() else b''
     if sum(1 for line in val.splitlines() if line.strip()) != 250:
         problems.append('val250 does not have 250 rows')
-    original = Path(a.results_dir) / 'original.txt'
-    if sha256(original.read_bytes()) != R1_SHA256:
-        problems.append('frozen original hash mismatch')
     if sha256((FINER / 'scripts/run_finer.sh').read_bytes()) != RUN_FINER_SHA:
         problems.append('scripts/run_finer.sh differs from the version used for the other evaluations')
     if need_new and (ace / f'results/finer/{name}').exists():
@@ -116,14 +116,16 @@ def preflight(a, name, need_new=True):
         die('pre-flight failed:\n  - ' + '\n  - '.join(problems))
     tree = git(ace, 'rev-parse', 'HEAD^{tree}').stdout.strip()
     print(f'pre-flight OK: {name}; ACE {git(ace, "rev-parse", "--short", "HEAD").stdout.strip()} (tree {tree[:8]}), '
-          f'val250 sha {VAL_SHA[:8]}..., original {R1_SHA256[:8]}..., run_finer.sh {RUN_FINER_SHA[:8]}...')
+          f'val250 sha {VAL_SHA[:8]}..., experiment {a.exp.experiment}: original {a.exp.source_sha256[:8]}... '
+          f'({a.exp.original_rules} rules, targeted/random_drop_60 count {a.exp.drop60}), '
+          f'run_finer.sh {RUN_FINER_SHA[:8]}...')
 
 
 def write_identity(a):
     cal, pb = paths(a)
-    source = (Path(a.results_dir) / 'original.txt').read_bytes()
+    source = (a.exp.root / 'original.txt').read_bytes()
     data, meta = transform(source, 'original')
-    meta.update(condition='calibration', split='val250', source='results/playbook_ablation/r1_bs4/original.txt',
+    meta.update(condition='calibration', split='val250', source=a.exp.source_rel, experiment=a.exp.experiment,
                 parser_sha256=sha256((HERE / 'prepare_variants.py').read_bytes()),
                 note='identity transformation; frozen original used for val250 reference calibration')
     write_once(pb, data)
@@ -137,13 +139,15 @@ def launch(a, name, indices=None):
     prov_name = 'launch_provenance.json' if indices is None else 'supplement_launch_provenance.json'
     scripts = {f'scripts/{p}': sha256((FINER / 'scripts' / p).read_bytes()) for p in
                ('run_finer.sh', 'cost_watch_finer.py', 'playbook_ablation/run_calibration.py',
-                'playbook_ablation/collect_eval.py', 'playbook_ablation/prepare_variants.py')}
-    prov = dict(schema_version=SCHEMA_VERSION, run_name=name, split='val250', expected_samples=250,
+                'playbook_ablation/collect_eval.py', 'playbook_ablation/prepare_variants.py',
+                'playbook_ablation/ablation_config.py')}
+    prov = dict(schema_version=SCHEMA_VERSION, experiment=a.exp.experiment, run_name=name, split='val250',
+                expected_samples=250,
                 supplement_indices=indices, ACE_DIR=str(ace), LIMIT=a.limit,
                 ace_head=git(ace, 'rev-parse', 'HEAD').stdout.strip(),
                 ace_tree=git(ace, 'rev-parse', 'HEAD^{tree}').stdout.strip(),
                 command=['python3', 'scripts/playbook_ablation/run_calibration.py',
-                         'run' if indices is None else 'supplement'],
+                         'run' if indices is None else 'supplement', '--exp', ablation_config.rel(a.exp.root)],
                 ace_args=args, entry='eval.finance.run.main() with val250 passed as the evaluated samples'
                 if indices is None else 'utils.evaluate_single_test_sample per index (same Generator call as eval)',
                 model='gpt-5-mini', api_provider='openai', mode='eval_only', json_mode=True, max_tokens=16384,
@@ -329,7 +333,7 @@ def references(a):
     if broken:
         if not (Path(a.ace_dir) / f'results/finer/{a.run_name}_supplement').exists():
             print(f'{len(broken)} broken reference lists at indices {broken}. Per policy, run the supplement once:\n'
-                  f'  python3 scripts/playbook_ablation/run_calibration.py supplement')
+                  f'  python3 scripts/playbook_ablation/run_calibration.py supplement --exp {ablation_config.rel(a.exp.root)}')
             sys.exit(3)
         supplement = read_supplement(a, broken, playbook, samples, valid_ids)
         for s in supplement['samples']:
@@ -344,12 +348,14 @@ def references(a):
     counts = {b.id: sum(b.id in set(refs[i]) for i in refs) for b in blocks}
     never = [b.id for b in blocks if counts[b.id] == 0] if not still else None
     u = len(never) if never is not None else None
+    k = a.exp.drop60
     branch = (None if u is None else 'skip: U = 0' if u == 0 else
-              f'delete 266 sampled (seed 101) from U; reuse random_drop_60 controls' if u >= TARGETED_DROP else
+              f'delete {k} sampled (seed 101) from U; reuse random_drop_60 controls' if u >= k else
               f'delete all U = {u}; evaluate random_drop_matched_{u}_s1/s2/s3 (seeds 101-103)')
     record = dict(
         schema_version=SCHEMA_VERSION, status='blocked' if still else 'complete', policy=POLICY,
-        source='results/playbook_ablation/r1_bs4/original.txt', source_sha256=sha256(pb.read_bytes()),
+        experiment=a.exp.experiment, targeted_drop_count=k,
+        source=a.exp.source_rel, source_sha256=sha256(pb.read_bytes()),
         data_file=VAL_REL, data_sha256=sha256(raw), expected_samples=250,
         first_attempt=dict(per_label_accuracy=summary['per_label_accuracy'],
                            all_labels_correct_rate=summary['all_labels_correct_rate'], complete=summary['complete'],
@@ -376,6 +382,7 @@ def status(a):
     for name in (a.run_name, a.run_name + '_supplement'):
         log = Path(a.ace_dir) / f'results/finer/{name}.log'
         if not log.exists():
+            print(f'{name}: not started (no log)')
             continue
         text = log.read_text(errors='replace')
         done = len(re.findall(r'\[GENERATOR\] Call test_eval_\d+ completed', text))
@@ -389,21 +396,26 @@ if __name__ == '__main__':
         sys.exit(0)
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('cmd', choices=['check', 'run', 'status', 'collect', 'supplement', 'references'])
+    ap.add_argument('--exp', required=True, help='prepared experiment directory, e.g. results/playbook_ablation/r3_bs20')
     ap.add_argument('--ace-dir', default=os.environ.get('ACE_DIR'))
     ap.add_argument('--limit', type=float, default=float(os.environ.get('LIMIT', 30)))
-    ap.add_argument('--results-dir', default=str(RESULTS), help=argparse.SUPPRESS)
-    ap.add_argument('--run-name', default=RUN_NAME, help=argparse.SUPPRESS)
+    ap.add_argument('--run-name', help=argparse.SUPPRESS)  # offline tests only
     a = ap.parse_args()
     if not a.ace_dir:
         die('set ACE_DIR to your ACE checkout')
     a.ace_dir = str(Path(a.ace_dir).expanduser().resolve())
-    official = a.run_name == RUN_NAME and Path(a.results_dir).resolve() == RESULTS.resolve()
-    if os.environ.get('ABL_FAKE_LLM') and official:
-        die('ABL_FAKE_LLM is for offline tests; use --run-name/--results-dir test locations')
+    a.exp = ablation_config.load(a.exp)
+    official = a.exp.run_name('calibration')
+    a.run_name = a.run_name or official
+    if os.environ.get('ABL_FAKE_LLM') and (a.run_name == official or a.exp.root.is_relative_to(FINER / 'results')):
+        die('ABL_FAKE_LLM is for offline tests; use a test --run-name and an experiment directory outside results/')
     if a.cmd == 'check':
         preflight(a, a.run_name)
+        # r1/bs4 measured: 0.2214 prompt tokens per playbook character per call, 2,122 completion tokens per call.
+        size = len((a.exp.root / 'original.txt').read_bytes())
+        est = 250 * (size * 0.2214 * 0.25 + 2122 * 2) / 1e6
         print(f'check only: no API calls made. run would launch {a.run_name} with LIMIT ${a.limit:g} '
-              f'(estimated ~$7 for 250 Generator calls).')
+              f'(estimated ~${est:.2f} for 250 Generator calls with a {size:,}-character playbook).')
     elif a.cmd == 'run':
         preflight(a, a.run_name)
         write_identity(a)

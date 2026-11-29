@@ -169,37 +169,51 @@ Bosen implemented four scripts under `scripts/playbook_ablation/`:
 - `summarize.py`
 
 All of them reuse the shared parser and collector. Run the commands below from the `ace-finer`
-directory. They are the exact commands used for r1/bs4.
+directory.
+
+Since the scripts were generalized (Nov 28), they read every playbook-specific value from the
+experiment directory (`--exp` / `--output`), instead of having r1 values built in. Those values are
+the original hash, rule count, random_drop_60 count and run-name prefix, read from `run_manifest.json`
+and `original.txt`. See `results/playbook_ablation/README.md` for running another playbook. These are
+the r1/bs4 steps in the current syntax:
 
 ```bash
+EXP=results/playbook_ablation/r1_bs4
 # 4.1 calibration (paid step: run, supplement)
-ACE_DIR="$ACE_DIR" python3 scripts/playbook_ablation/run_calibration.py check
-ACE_DIR="$ACE_DIR" LIMIT=30 python3 scripts/playbook_ablation/run_calibration.py run
-ACE_DIR="$ACE_DIR" python3 scripts/playbook_ablation/run_calibration.py status
-ACE_DIR="$ACE_DIR" python3 scripts/playbook_ablation/run_calibration.py collect
-ACE_DIR="$ACE_DIR" python3 scripts/playbook_ablation/run_calibration.py references
+ACE_DIR="$ACE_DIR" python3 scripts/playbook_ablation/run_calibration.py check --exp "$EXP"
+ACE_DIR="$ACE_DIR" LIMIT=30 python3 scripts/playbook_ablation/run_calibration.py run --exp "$EXP"
+ACE_DIR="$ACE_DIR" python3 scripts/playbook_ablation/run_calibration.py status --exp "$EXP"
+ACE_DIR="$ACE_DIR" python3 scripts/playbook_ablation/run_calibration.py collect --exp "$EXP"
+ACE_DIR="$ACE_DIR" python3 scripts/playbook_ablation/run_calibration.py references --exp "$EXP"
 #   only when references reports broken reference lists (exit 3):
-ACE_DIR="$ACE_DIR" LIMIT=30 python3 scripts/playbook_ablation/run_calibration.py supplement
-ACE_DIR="$ACE_DIR" python3 scripts/playbook_ablation/run_calibration.py references
+ACE_DIR="$ACE_DIR" LIMIT=30 python3 scripts/playbook_ablation/run_calibration.py supplement --exp "$EXP"
+ACE_DIR="$ACE_DIR" python3 scripts/playbook_ablation/run_calibration.py references --exp "$EXP"
 
 # 4.2 targeted drop + pruned file (stdlib)
-python3 scripts/playbook_ablation/prepare_targeted_dedup.py targeted \
-  --source "$RESULTS_DIR/original.txt" \
-  --references "$RESULTS_DIR/calibration/reference_counts.json" --output "$RESULTS_DIR"
+python3 scripts/playbook_ablation/prepare_targeted_dedup.py targeted --output "$EXP"
 
 # 4.3 dedup (needs sentence-transformers: use the ACE venv). Without --decisions it only screens.
-"$ACE_DIR/.venv/bin/python" -I scripts/playbook_ablation/prepare_targeted_dedup.py dedup \
-  --source "$RESULTS_DIR/original.txt"
-"$ACE_DIR/.venv/bin/python" -I scripts/playbook_ablation/prepare_targeted_dedup.py dedup \
-  --source "$RESULTS_DIR/original.txt" --decisions "$RESULTS_DIR/dedup_review.json" --output "$RESULTS_DIR"
+"$ACE_DIR/.venv/bin/python" -I scripts/playbook_ablation/prepare_targeted_dedup.py dedup --output "$EXP"
+"$ACE_DIR/.venv/bin/python" -I scripts/playbook_ablation/prepare_targeted_dedup.py dedup --output "$EXP" \
+  --decisions "$EXP/dedup_review.json"
 
 # 5 formal evaluations (one at a time), then collect as in section 5
-ACE_DIR="$ACE_DIR" python3 scripts/playbook_ablation/launch_eval.py targeted_drop_s1
-ACE_DIR="$ACE_DIR" python3 scripts/playbook_ablation/launch_eval.py dedup_s1
+ACE_DIR="$ACE_DIR" python3 scripts/playbook_ablation/launch_eval.py --exp "$EXP" targeted_drop_s1 --approved-budget 26
+ACE_DIR="$ACE_DIR" python3 scripts/playbook_ablation/launch_eval.py --exp "$EXP" dedup_s1 --approved-budget 26
 
 # 4.4 combined analysis (stdlib, no API calls)
-python3 scripts/playbook_ablation/summarize.py "$RESULTS_DIR"
+python3 scripts/playbook_ablation/summarize.py "$EXP" --part-a Ginger --part-b Bosen
 ```
+
+The r1/bs4 files were produced by the pre-generalization versions (commit `b4a582d`), which took the
+same steps without `--exp` and with r1 values built in. Their recorded `script_sha256` values refer
+to those versions. The current versions were checked against r1 on a copy of this folder:
+- every generated playbook is byte-identical (targeted, pruned);
+- `analysis/summary.csv` is byte-identical;
+- the JSON outputs differ only in script/parser hashes, the copy's absolute path, and the new
+  `experiment` / `targeted_drop_count` / `source_sha256` / `skipped_conditions` fields.
+
+No r1 file was regenerated.
 
 `run_calibration.py`:
 - Calls ACE's own `eval.finance.run.main()` with the shared `run_finer.sh` settings and `--mode eval_only`,

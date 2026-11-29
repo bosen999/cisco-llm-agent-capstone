@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
-"""Combine collected r1/bs4 playbook-ablation evaluations (both contributors) into analysis/.
+"""Combine the collected evaluations of one playbook-ablation experiment (Parts A and B) into analysis/.
 
 Usage (from the shared repo's ace-finer directory; stdlib only, no API calls):
-  python3 scripts/playbook_ablation/summarize.py results/playbook_ablation/r1_bs4
+  python3 scripts/playbook_ablation/summarize.py EXP --part-a NAME --part-b NAME
+  e.g. python3 scripts/playbook_ablation/summarize.py results/playbook_ablation/r1_bs4 --part-a Ginger --part-b Bosen
+
+EXP is the experiment directory prepared by prepare_variants.py; its run_manifest.json and original.txt
+are checked, and every evaluation must derive from that original.txt. --part-a / --part-b fill the
+contributor column (Part A: Ginger's conditions; Part B: targeted, matched controls, dedup).
 
 Reads every <condition>/summary.json + predictions.jsonl with split test441 (calibration is excluded),
 validates them, and writes:
@@ -23,15 +28,22 @@ Methods (fixed before this script was run on the results):
   majority rate differs from the mean all-four-correct rate over runs reported in the tables; both are
   written to comparisons.json. A McNemar result is about the majority outcome, not the mean rate or
   per-label accuracy.
-- Multiplicity: Holm adjustment across the 6 planned comparisons, separately for the bootstrap and
-  McNemar families. All results are exploratory; single-run conditions (tag_strip, targeted_drop)
-  are preliminary.
-- dedup_s1 is not a planned comparison: after the review revision no duplicates are confirmed (see
-  dedup_review.json). It was evaluated under the earlier review (1 rule deleted) and is reported as a
-  single-rule deletion sensitivity result outside the Holm family.
+- Planned comparisons, in this order (the team plan's family; conditions that were legitimately skipped
+  drop out):
+    tag_shuffle, tag_strip, random_drop_10, random_drop_60 vs original;
+    targeted_drop vs original                (unless skipped: U = 0);
+    dedup vs original                        (only if dedup_review.json confirmed duplicates and
+                                              dedup_s1 was generated from that review);
+    targeted_drop vs its controls            (random_drop_60, or random_drop_matched_<U> when U < K).
+- Multiplicity: Holm adjustment across all planned comparisons of the experiment (6 for r1/bs4),
+  separately for the bootstrap and McNemar families. All results are exploratory; single-run
+  conditions (tag_strip, targeted_drop, dedup) are preliminary.
+- A skipped condition must be listed in skipped_conditions.json; anything else missing stops the script.
+- dedup_s1 evaluated under an earlier review that a later revision replaced with "no confirmed
+  duplicates" (r1/bs4) is not planned; it is reported as a deletion sensitivity result outside Holm.
 - Noise reference (not in the multiplicity family): pairwise comparisons among the three original runs.
-- Sensitivity (not in the multiplicity family): targeted drop vs each random_drop_60 seed separately;
-  dedup_s1 (single-rule deletion) vs Original.
+- Sensitivity (not in the multiplicity family): targeted drop vs each control seed separately; a
+  superseded dedup_s1 vs Original.
 """
 import csv
 import io
@@ -45,13 +57,11 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from prepare_variants import sha256, json_bytes, SCHEMA_VERSION  # noqa: E402
+import ablation_config  # noqa: E402
 
-ORDER = ['original', 'tag_shuffle', 'tag_strip', 'random_drop_10', 'random_drop_60', 'targeted_drop', 'dedup']
-BOSEN = {'targeted_drop', 'dedup'}
-PLANNED = [('tag_shuffle', 'original'), ('tag_strip', 'original'), ('random_drop_10', 'original'),
-           ('random_drop_60', 'original'), ('targeted_drop', 'original'),
-           ('targeted_drop', 'random_drop_60')]
-ROLE = {'dedup': 'sensitivity: single-rule deletion evaluated before the dedup review revision; outside Holm family'}
+PART_A = ['original', 'tag_shuffle', 'tag_strip', 'random_drop_10', 'random_drop_60']
+ORDER = PART_A[:-1] + ['random_drop_60', 'random_drop_matched', 'targeted_drop', 'dedup']
+PART_B = {'targeted_drop', 'random_drop_matched', 'dedup'}
 B, SEED, N = 10_000, 20261120, 441
 
 
@@ -60,7 +70,7 @@ def group_of(condition):
     return 'random_drop_matched' if base.startswith('random_drop_matched_') else base
 
 
-def load(root):
+def load(root, source_sha256):
     runs = {}
     for d in sorted(p for p in root.iterdir() if (p / 'summary.json').exists()):
         s = json.loads((d / 'summary.json').read_text())
@@ -72,7 +82,8 @@ def load(root):
                                     ('rows', len(preds) == N), ('metric match', s['ace_metric_matches']),
                                     ('no missing', not s['missing_indices']), ('no duplicates', not s['duplicate_indices']),
                                     ('index order', [p['sample_index'] for p in preds] == list(range(N))),
-                                    ('playbook hash', t['output_sha256'] == sha256((d / 'playbook.txt').read_bytes())))
+                                    ('playbook hash', t['output_sha256'] == sha256((d / 'playbook.txt').read_bytes())),
+                                    ('derived from original.txt', t['source_sha256'] == source_sha256))
                     if not ok]
         if problems:
             sys.exit(f'STOP: {d.name} fails checks: {problems}')
@@ -143,24 +154,77 @@ def compare(runs, groups, a, b, rng):
                              only_condition_all4=only_a, only_baseline_all4=only_b, p_exact=pm))
 
 
-def main(root):
-    root = Path(root)
-    runs = load(root)
+def design(root, runs, groups):
+    """Planned comparisons, sensitivity runs and roles for the conditions this experiment actually has."""
+    skip_path = root / 'skipped_conditions.json'
+    skipped = json.loads(skip_path.read_text())['skipped'] if skip_path.exists() else []
+    skipped_names = {x['condition'] for x in skipped}
+    missing = [g for g in PART_A if g not in groups]
+    role, control, dedup_planned = {}, None, False
+    if 'targeted_drop' in groups:
+        controls = runs['targeted_drop_s1']['transformation']['controls']
+        control = group_of(controls[0])
+        if sorted(groups.get(control, [])) != sorted(controls):
+            missing.append(f'targeted_drop controls {controls}')
+        if control != 'random_drop_60':
+            role[control] = 'control for targeted_drop (deletion count matched to U)'
+    elif 'targeted_drop_s1' not in skipped_names:
+        missing.append('targeted_drop (no evaluation and no skip record)')
+    if not (root / 'dedup_review.json').exists():
+        missing.append('dedup_review.json (dedup screen not recorded)')
+    else:
+        review_bytes = (root / 'dedup_review.json').read_bytes()
+        review = json.loads(review_bytes)
+        if review['outcome'] == 'variant generated':
+            if 'dedup' not in groups:
+                missing.append('dedup_s1 (duplicates confirmed but not evaluated)')
+            elif runs['dedup_s1']['transformation']['dedup_review_sha256'] != sha256(review_bytes):
+                sys.exit('STOP: dedup_s1 was not generated from the current dedup_review.json')
+            else:
+                dedup_planned = True
+        elif 'dedup' in groups:
+            k = runs['dedup_s1']['transformation']['deleted_count']
+            role['dedup'] = (f'sensitivity: {"single-rule" if k == 1 else f"{k}-rule"} deletion evaluated before the '
+                             'dedup review revision; outside Holm family')
+        elif not skipped_names & {'dedup_s1', 'dedup (planned condition)'}:
+            missing.append('dedup skip record in skipped_conditions.json')
+    unexpected = sorted(set(groups) - set(ORDER))
+    if unexpected:
+        sys.exit(f'STOP: unexpected condition groups {unexpected}')
+    if control is None and 'random_drop_matched' in groups:
+        sys.exit('STOP: random_drop_matched runs present without a targeted_drop evaluation')
+    if missing:
+        sys.exit(f'STOP: missing conditions {missing}')
+    planned = [(g, 'original') for g in PART_A[1:]]
+    if control:
+        planned.append(('targeted_drop', 'original'))
+    if dedup_planned:
+        planned.append(('dedup', 'original'))
+    if control:
+        planned.append(('targeted_drop', control))
+    sensitivity = [('targeted_drop_s1', c) for c in sorted(groups[control])] if control else []
+    if 'dedup' in role:
+        sensitivity.append(('dedup', 'original'))
+    return planned, sensitivity, role, skipped
+
+
+def main(root, part_a, part_b):
+    exp = ablation_config.load(root)
+    root = exp.root
+    runs = load(root, exp.source_sha256)
     groups = {}
     for name in runs:
         groups.setdefault(runs[name]['group'], []).append(name)
-    missing = [g for g in ORDER if g not in groups]
-    if missing:
-        sys.exit(f'STOP: missing conditions {missing}')
+    planned_pairs, sensitivity_pairs, role, skipped = design(root, runs, groups)
     orig_acc = st.mean(runs[n]['summary']['per_label_accuracy'] for n in groups['original'])
     orig_all = st.mean(runs[n]['summary']['all_labels_correct_rate'] for n in groups['original'])
     rows = []
-    for g in ORDER + sorted(set(groups) - set(ORDER)):
+    for g in [g for g in ORDER if g in groups]:
         for name in sorted(groups[g]):
             s, t = runs[name]['summary'], runs[name]['transformation']
             rows.append(dict(
-                condition=name, group=g, contributor='Bosen' if g in BOSEN else 'Ginger',
-                analysis_role=ROLE.get(g, 'baseline' if g == 'original' else 'planned'),
+                condition=name, group=g, contributor=part_b if g in PART_B else part_a,
+                analysis_role=role.get(g, 'baseline' if g == 'original' else 'planned'),
                 transformation=t.get('transformation'), seed=t.get('seed'), rules=s['bullets'],
                 deleted_rules=t['deleted_count'], actual_deletion_fraction=round(t['actual_deletion_fraction'], 6),
                 changed_count_rules=t.get('changed_count_bullets', 0),
@@ -188,7 +252,7 @@ def main(root):
                               variation_source=('repeated evaluation of one playbook' if g in ('original',) else
                                                 'three transformation seeds' if len(acc) > 1 else 'single run'))
     rng = random.Random(SEED)
-    planned = [compare(runs, groups, a, b, rng) for a, b in PLANNED]
+    planned = [compare(runs, groups, a, b, rng) for a, b in planned_pairs]
     for c, pb, pm in zip(planned, holm([c['bootstrap_p'] for c in planned]),
                          holm([c['mcnemar']['p_exact'] for c in planned])):
         c['bootstrap_p_holm'], c['mcnemar']['p_holm'] = pb, pm
@@ -199,9 +263,8 @@ def main(root):
             sub = {o[i]: [o[i]], o[j]: [o[j]]}
             noise.append(compare(runs, sub, o[j], o[i], rng))
     # Sensitivity (not in the multiplicity family): targeted vs each of its control runs separately.
-    sensitivity = [compare(runs, {'targeted_drop_s1': ['targeted_drop_s1'], c: [c]}, 'targeted_drop_s1', c, rng)
-                   for c in sorted(groups['random_drop_60'])]
-    sensitivity.append(compare(runs, groups, 'dedup', 'original', rng))
+    sensitivity = [compare(runs, groups if a in groups else {a: [a], b: [b]}, a, b, rng)
+                   for a, b in sensitivity_pairs]
     out = root / 'analysis'
     out.mkdir(exist_ok=True)
     buf = io.StringIO()
@@ -210,7 +273,8 @@ def main(root):
     w.writerows(rows)
     (out / 'summary.csv').write_text(buf.getvalue())
     result = dict(
-        schema_version=SCHEMA_VERSION, split='test441', samples=N,
+        schema_version=SCHEMA_VERSION, experiment=exp.experiment, source_sha256=exp.source_sha256,
+        split='test441', samples=N,
         inputs={n: dict(summary_sha256=r['summary_sha256'], predictions_sha256=r['predictions_sha256'])
                 for n, r in sorted(runs.items())},
         methods=dict(primary_metric='per-label accuracy = correct labels / (4 x 441)',
@@ -222,11 +286,11 @@ def main(root):
                      mcnemar='exact two-sided binomial test on discordant samples, all-four-correct outcome only',
                      all4_rates='tables report the mean all-four-correct rate over runs; McNemar uses the per-sample '
                                 'majority outcome (>= 2 of 3 runs); both rates are given per comparison',
-                     multiplicity='Holm across the 6 planned comparisons, separately per test family',
+                     multiplicity=f'Holm across the {len(planned)} planned comparisons, separately per test family',
                      status='exploratory; single-run conditions are preliminary'),
         original_mean=dict(per_label=orig_acc, all4=orig_all), groups=group_stats,
         planned_comparisons=planned, noise_reference_original_pairs=noise,
-        sensitivity_comparisons=sensitivity,
+        sensitivity_comparisons=sensitivity, skipped_conditions=skipped,
         script_sha256=sha256(Path(__file__).read_bytes()))
     (out / 'comparisons.json').write_bytes(json_bytes(result))
     for c in planned:
@@ -240,6 +304,10 @@ def main(root):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 2:
-        sys.exit(__doc__)
-    main(sys.argv[1])
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('exp', help='experiment directory, e.g. results/playbook_ablation/r3_bs20')
+    ap.add_argument('--part-a', required=True, help='contributor name for Part A conditions')
+    ap.add_argument('--part-b', required=True, help='contributor name for Part B conditions')
+    a = ap.parse_args()
+    main(a.exp, a.part_a, a.part_b)
