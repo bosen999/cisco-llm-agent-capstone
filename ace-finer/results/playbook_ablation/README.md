@@ -87,15 +87,43 @@ Holm runs over however many planned comparisons there are. A condition may be ab
 - Real dedup screen: **no exact duplicates and no candidates at cosine ≥ 0.90 in r0/bs4 or
   r3/bs20**, so for both the planned dedup condition will be recorded as skipped.
 
-## Not yet generalized
+## Optional sequential Part A queue
 
-- `run_a_queue.py` (Ginger's Part A queue) still has r1/bs4 built in:
-  - the results folder;
-  - `R1_SHA256`;
-  - the `pbabl_r1_bs4_api_smoke` run name;
-  - `cost_estimate.json`, which exists only for r1.
+`run_a_queue.py` runs the 13 manifest conditions sequentially and collects each result
+before starting the next. It reads the same `--exp` as the other tools; it does not
+run calibration, targeted deletion or deduplication. No r1 cost-estimate file is needed.
 
-  Until it is updated, Part A conditions can be launched one at a time with `launch_eval.py`, which
-  checks them against `run_manifest.json`.
-- `collect_eval.py` needs no change: its only fixed values are the val250/test441 data hashes, which
-  are the same for every experiment.
+From `ace-finer/`, set `ACE_DIR`, `EXP` and `PART_A_BUDGET` to your local ACE checkout,
+prepared experiment directory and explicitly approved budget for this Part A queue.
+
+```bash
+python3 scripts/playbook_ablation/run_a_queue.py --ace-dir "$ACE_DIR" --exp "$EXP" \
+  --approved-budget-usd "$PART_A_BUDGET" --check
+
+# Paid: remove --check only when ready to run the queue.
+python3 -u scripts/playbook_ablation/run_a_queue.py --ace-dir "$ACE_DIR" --exp "$EXP" \
+  --approved-budget-usd "$PART_A_BUDGET"
+```
+
+Keep this terminal open while the queue is running. The default per-run threshold is
+$30 (`--limit`), with a $3 reserve (`--reserve-usd`). Before each new launch the queue
+requires enough remaining budget for that threshold plus the reserve; this is a
+conservative launch rule, not a cost estimate or guaranteed billing cap. Costs are
+summed from this experiment's Part A raw logs, including any existing queue smoke run.
+Calibration and other Part B costs are separate. Cached-token discounts are not applied.
+
+`--smoke` explicitly enables three additional paid training-split samples using the
+frozen original. Without it, no smoke evaluation is launched. `--check` checks the
+prepared files and lists run status without changing files or making API calls; it
+is not a live API connectivity test. The real launch retains ACE and data checks.
+
+On resume, completed local runs are collected without relaunching. Incomplete/failed
+runs, orphaned logs/provenance or collected outputs without raw runs require inspection;
+the queue does not silently rerun them. `queue_status.json` records progress and the
+reason for stopping. Resume with the same command after resolving the recorded issue.
+Existing provenance is never overwritten. Do not run a second launcher for the same
+conditions while the queue is active.
+
+`collect_eval.py` needs no change: its fixed val250/test441 data hashes are shared by
+all experiments. Historical r1 provenance retains the hash of the queue version used
+at the time; Git history preserves that version.
