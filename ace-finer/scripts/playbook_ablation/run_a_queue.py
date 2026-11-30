@@ -2,7 +2,8 @@
 """Sequential Part A queue for a prepared experiment. Requires an explicit total USD budget.
 
 Use --exp EXP --ace-dir ACE --approved-budget-usd USD; --check launches nothing.
-Only manifest conditions are queued. Calibration/targeted/dedup are separate.
+By default, manifest conditions are queued. --conditions and --batch select an
+explicit batch of prepared test441 variants. Calibration is always separate.
 Optional --smoke runs three paid training-split samples before the queue.
 
 The shared run_train.sh remains the formal entry point. This supervisor monitors
@@ -86,6 +87,34 @@ def main(a):
         if not math.isfinite(value) or value<=0:
             raise ValueError('Budget, per-run limit and reserve must be positive finite numbers')
     manifest=exp.manifest
+    selected=getattr(a,'conditions',None)
+    batch=getattr(a,'batch',None)
+    suffix=''
+    if bool(selected)!=bool(batch):
+        raise ValueError('--conditions and --batch must be used together')
+    if selected:
+        if a.smoke:
+            raise ValueError('Selected batches do not run a smoke evaluation')
+        if not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9_-]*',batch):
+            raise ValueError('Invalid batch name')
+        if len(selected)!=len(set(selected)):
+            raise ValueError('Duplicate selected conditions')
+        listed={item['condition']:item for item in manifest['conditions']}
+        items=[]
+        for condition in selected:
+            if not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9_-]*',condition):
+                raise ValueError('Invalid condition name')
+            meta=json.loads((root/condition/'transformation.json').read_text())
+            if meta.get('condition')!=condition:
+                raise ValueError(f'Condition metadata mismatch: {condition}')
+            item=listed.get(condition,dict(condition=condition,run_name=exp.run_name(condition),
+                         playbook=f'{condition}/playbook.txt',sha256=meta['output_sha256']))
+            items.append(item)
+        manifest=dict(exp.manifest,conditions=items)
+        suffix='_'+batch
+        prior=root/f'queue{suffix}_status.json'
+        if prior.exists() and json.loads(prior.read_text()).get('selected_conditions')!=selected:
+            raise ValueError('Batch name already used for a different condition list')
     for item in manifest['conditions']:
         if item['run_name']!=exp.run_name(item['condition']):
             raise ValueError('Run name does not match experiment')
@@ -103,11 +132,10 @@ def main(a):
         return
     with (root/'queue.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        run_queue(a,ace,shared,exp)
+        run_queue(a,ace,shared,exp,manifest,suffix)
 
-def run_queue(a,ace,shared,exp):
+def run_queue(a,ace,shared,exp,manifest,suffix):
     root=exp.root
-    manifest=exp.manifest
     smoke_name=exp.run_name('api_smoke')
     smoke=ace/'results/finer'/smoke_name
     actual_diff=subprocess.check_output(['git','-C',str(ace),'diff','82709de','--','*.py'])
@@ -117,13 +145,13 @@ def run_queue(a,ace,shared,exp):
     subprocess.run(['bash','scripts/use_split.sh'],cwd=shared,env=env,check=True)
     # Durable approval record; a resume may keep the same or explicitly revised budget.
     approval=dict(approved_total_budget_usd=a.approved_budget_usd,approval_source='Explicit --approved-budget-usd argument',recorded_at_utc=stamp(),per_run_limit_usd=a.limit,total_stop_reserve_usd=a.reserve_usd,smoke_limit_usd=.25)
-    save(root/'budget_approval.json',approval)
-    state=dict(status='running',started_at_utc=stamp(),approved_total_budget_usd=a.approved_budget_usd,conditions=[],current=None)
-    all_names=[smoke_name]+[r['run_name'] for r in manifest['conditions']]
+    save(root/f'budget_approval{suffix}.json',approval)
+    state=dict(status='running',started_at_utc=stamp(),approved_total_budget_usd=a.approved_budget_usd,conditions=[],current=None,selected_conditions=[r['condition'] for r in manifest['conditions']])
+    all_names=([smoke_name] if not suffix else [])+[r['run_name'] for r in manifest['conditions']]
     def update():
         spending={n:snapshot(ace/'results/finer'/n) for n in all_names}
         state['spending']=spending;state['total_cost_usd']=sum(s['cost_usd'] for s in spending.values());state['updated_at_utc']=stamp()
-        save(root/'queue_status.json',state)
+        save(root/f'queue{suffix}_status.json',state)
         return spending
     def require_budget(next_limit):
         update()
@@ -211,6 +239,8 @@ if __name__=='__main__':
     ap.add_argument('--ace-dir',required=True)
     ap.add_argument('--shared-dir',default=str(Path(__file__).resolve().parents[2]))
     ap.add_argument('--exp',required=True,help='Prepared experiment directory')
+    ap.add_argument('--conditions',nargs='+',help='Prepared test441 conditions to run, in order')
+    ap.add_argument('--batch',help='Separate progress/budget record name for --conditions')
     ap.add_argument('--check',action='store_true',help='Validate manifest and print queue; no writes or API calls')
     ap.add_argument('--smoke',action='store_true',help='Run/collect an optional three-sample paid smoke test')
     ap.add_argument('--limit',type=float,default=30,help='Per-evaluation cost threshold, also reserved before each launch')

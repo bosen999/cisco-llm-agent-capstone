@@ -1,0 +1,38 @@
+{
+  "candidates": [],
+  "confirmed_groups": [],
+  "deleted_count": 0,
+  "deleted_ids": [],
+  "deletion_fraction": 0.0,
+  "distinct_rules_in_confirmed_groups": 0,
+  "exact_duplicate_groups": [],
+  "exact_duplicate_policy": "identical stripped bodies are auto-confirmed",
+  "group_coverage": 0.0,
+  "manual_review": {
+    "decisions": [],
+    "note": "no exact duplicates and no embedding candidates at the threshold; nothing to review",
+    "reviewer": null
+  },
+  "method": {
+    "device": "cpu",
+    "embedding_model": "sentence-transformers/all-mpnet-base-v2",
+    "model_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+    "numpy": "2.4.2",
+    "sentence_transformers": "5.2.3",
+    "similarity": "cosine similarity of L2-normalised embeddings, all rule pairs",
+    "text_field": "rule body after \" :: \" (continuation lines included), surrounding whitespace stripped; IDs, sections and helpful/harmful counts are not embedded",
+    "threshold": 0.9,
+    "threshold_fixed_before_test_results": true,
+    "threshold_rule": "candidate if cosine >= threshold",
+    "threshold_source": "team plan initial value; also ACE BulletpointAnalyzer default",
+    "torch": "2.10.0"
+  },
+  "original_bullets": 292,
+  "outcome": "no confirmed duplicates; dedup evaluation skipped",
+  "retention_rule": "keep the earliest rule of each confirmed group in original order; delete the other complete rules; no merging, rewriting or count changes",
+  "review_criteria": "Confirm only if both rules have the same applicability conditions, the same financial meaning and the same output labels; otherwise reject.",
+  "schema_version": "1.0",
+  "script_sha256": "891d3d330b1fe90f674f9a6ca0f028db0d6fb8eb409eff9a293f62a572165802",
+  "source": "results/playbook_ablation/r0_bs4/original.txt",
+  "source_sha256": "9f9017f00bbfa0bcef1f8034b4c400ef1aa999cde3566bc32c5255b23394147d"
+}

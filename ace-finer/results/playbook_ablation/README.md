@@ -127,3 +127,29 @@ conditions while the queue is active.
 `collect_eval.py` needs no change: its fixed val250/test441 data hashes are shared by
 all experiments. Historical r1 provenance retains the hash of the queue version used
 at the time; Git history preserves that version.
+
+### Queue only selected prepared conditions
+
+Use `--conditions` with `--batch` to run an additional test441 batch, such as targeted
+and its count-matched random controls. Supply an independently approved budget for
+this batch. The conditions must already have matching playbook and transformation
+files. The original Part A manifest and results are not changed.
+
+For example, after setting `ACE_DIR`, `EXP` and `BATCH_BUDGET`:
+
+```bash
+python3 -u -B scripts/playbook_ablation/run_a_queue.py \
+  --ace-dir "$ACE_DIR" --exp "$EXP" --approved-budget-usd "$BATCH_BUDGET" \
+  --limit 10 --batch targeted_matched_150 \
+  --conditions targeted_drop_s1 random_drop_matched_150_s1 \
+    random_drop_matched_150_s2 random_drop_matched_150_s3 --check
+```
+
+Remove `--check` to launch. Progress is saved in
+`queue_targeted_matched_150_status.json`; budget settings in
+`budget_approval_targeted_matched_150.json`. Costs include only the selected conditions,
+including their prior calls on resume, not earlier Part A or calibration costs.
+Resume with the same batch name and condition list. The shared experiment lock
+prevents two queues from running concurrently. Selected batches do not run smoke tests.
+The $10 per-run threshold in this example is a cost-monitor setting, not a model
+parameter or hard billing cap; the same $3 reserve and stop-on-error rules apply.

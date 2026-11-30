@@ -154,6 +154,46 @@ class QueueTest(unittest.TestCase):
         self.assertEqual(self.collected[0], 'pbabl_r0_bs4_api_smoke')
         self.assertEqual(len(self.launched), 13)
 
+    def test_selected_batch_excludes_previous_costs_and_preserves_status(self):
+        names = ['targeted_drop_s1'] + [f'random_drop_matched_150_s{i}' for i in (1,2,3)]
+        for name in names:
+            d=self.exp/name; d.mkdir()
+            pb=(self.exp/'original.txt').read_bytes()
+            (d/'playbook.txt').write_bytes(pb)
+            (d/'transformation.json').write_text(json.dumps(dict(
+                condition=name,source_sha256=sha256(pb),output_sha256=sha256(pb))))
+        # Old Part A costs must not consume this batch's separately approved budget.
+        logs=self.ace/'results/finer'/self.plan[0]['run_name']/'timestamp/detailed_llm_logs'
+        logs.mkdir(parents=True)
+        (logs/'old.json').write_text(json.dumps(dict(prompt_num_tokens=400_000_000,response_num_tokens=0)))
+        (self.exp/'queue_status.json').write_text('original status')
+        (self.exp/'budget_approval.json').write_text('original budget')
+        self.args.conditions=names;self.args.batch='targeted_controls'
+        self.args.approved_budget_usd=30;self.args.limit=10
+        self.run_queue()
+        self.assertEqual(self.launched,['pbabl_r0_bs4_'+n for n in names])
+        state=json.loads((self.exp/'queue_targeted_controls_status.json').read_text())
+        self.assertEqual(state['status'],'complete')
+        self.assertLess(state['total_cost_usd'],1)
+        self.assertEqual((self.exp/'queue_status.json').read_text(),'original status')
+        self.assertEqual((self.exp/'budget_approval.json').read_text(),'original budget')
+        self.launched.clear()
+        self.run_queue()
+        self.assertEqual(self.launched,[])
+        self.args.conditions=list(reversed(names))
+        with self.assertRaisesRegex(ValueError,'different condition list'):
+            self.run_queue()
+
+    def test_selected_batch_rejects_duplicates_or_missing_name(self):
+        self.args.conditions=['original_s1']
+        with self.assertRaisesRegex(ValueError,'used together'):
+            self.run_queue()
+        self.args.batch='controls'
+        self.args.conditions=['original_s1','original_s1']
+        with self.assertRaisesRegex(ValueError,'Duplicate'):
+            self.run_queue()
+        self.assertFalse(self.launched)
+
     def test_tampered_playbook_rejected(self):
         (self.exp/'tag_strip_s1/playbook.txt').write_text('changed')
         with self.assertRaisesRegex(ValueError, 'hash mismatch'):
