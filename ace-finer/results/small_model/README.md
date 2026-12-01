@@ -34,7 +34,7 @@ Per-label Δ uses the in-order label match of `analyze_small_model.py`, which re
 
 - **The full playbook transfers.** It raises Qwen3.5-9B from 0.601 to 0.654 on average (+5.2 pp official), about 30% of the gap to GPT-5 mini with the same playbook (0.781).
 - **Curation does not make it transfer better.** Pruning to the 131 rules GPT-5 mini cited on val250 keeps about 70% of the gain with a third of the prompt (~33k vs ~104k tokens per call); it is slightly below the full playbook, but the difference is within noise. Compression to 20 rules removes the gain entirely: it matches no playbook and is clearly below the full playbook.
-- In Nesreen's terms this is the "nothing beyond step 2" reading: neither step 3 nor step 4 closes more of the gap than the full playbook. The small model seems to need the concrete rules themselves; rewriting them into general guidance loses what helped.
+- Neither step 3 nor step 4 closes more of the gap than the full playbook. The small model seems to need the concrete rules themselves; rewriting them into general guidance loses what helped.
 - **Shorter prompts give fewer no-answers** (empty 20–27, compressed 24, full 11–12, pruned 7–9 at the output limit or without a final answer).
 - **Run-to-run noise is large even at temperature 0.** The two empty-playbook runs have identical accuracy but only 254 of 441 identical predictions; the two full-playbook runs differ by 1.8 pp. A single run of the pruned step first looked clearly below the full playbook; with repeats the gap is within noise. Treat single-run differences under ~2 pp as noise.
 - The r1/bs4 and bs4 / 3-round playbooks transfer about equally (single runs: 0.663 vs 0.643, paired +0.7 pp, n.s.).
