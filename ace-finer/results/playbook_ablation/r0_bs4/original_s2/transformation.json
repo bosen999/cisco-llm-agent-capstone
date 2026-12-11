@@ -1,0 +1,17 @@
+{
+  "actual_deletion_fraction": 0.0,
+  "changed_count_bullets": 0,
+  "condition": "original_s2",
+  "count_mapping": [],
+  "deleted_count": 0,
+  "deleted_ids": [],
+  "original_bullets": 292,
+  "output_bullets": 292,
+  "output_sha256": "9f9017f00bbfa0bcef1f8034b4c400ef1aa999cde3566bc32c5255b23394147d",
+  "parser_sha256": "ea589e996b292f8b4d4b8a1299755614cbfa8945c0fb8cb5f71dd7aa99210b93",
+  "schema_version": "1.0",
+  "seed": null,
+  "source": "results/reflection_rounds/r0_bs4_sub500_noshuf/best_playbook.txt",
+  "source_sha256": "9f9017f00bbfa0bcef1f8034b4c400ef1aa999cde3566bc32c5255b23394147d",
+  "transformation": "original"
+}

@@ -1,0 +1,6 @@
+run: qwen35_9b_nothink_pb_bs4
+started: Mon Nov 16 17:41:26 CST 2026
+ace: 50d4455779951c40e93afe8f49760f1985fc4e8f
+split: sub500
+limit: $40
+extra args: --mode eval_only --api_provider together --generator_model Qwen/Qwen3.5-9B --json_mode --max_tokens 16384 --test_workers 20 --initial_playbook_path /Users/adajiang/Desktop/capstone_finer/cisco-llm-agent-capstone-ace-finer-capstone/ace-finer/results/batch_size/bs4_sub500_noshuf/best_playbook.txt

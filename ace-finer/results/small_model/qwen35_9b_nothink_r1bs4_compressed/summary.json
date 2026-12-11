@@ -1,0 +1,27 @@
+{
+ "run": "qwen35_9b_nothink_r1bs4_compressed",
+ "mode": "eval_only",
+ "api_provider": "together",
+ "generator_model": "Qwen/Qwen3.5-9B",
+ "thinking": "off (patch 03)",
+ "args": "--mode eval_only --api_provider together --generator_model Qwen/Qwen3.5-9B --json_mode --max_tokens 16384 --test_workers 20 --initial_playbook_path /Users/tyw/Desktop/Uchicago/26 SP/capstone I/cisco-llm-agent-capstone/ace-finer/results/small_model/playbooks/r1bs4_compressed/playbook.txt",
+ "initial_playbook": {
+  "path": "results/small_model/playbooks/r1bs4_compressed/playbook.txt",
+  "sha256": "9e57e7cf544427fd7280aec64adebd9b87d88ffb80cb010b41a3fd8071b658b3",
+  "rules": 20
+ },
+ "test": {
+  "accuracy": 0.6037414965986394,
+  "correct": 116,
+  "total": 441,
+  "no_answer": 24
+ },
+ "calls_hit_16384_output_limit": 21,
+ "accuracy_answered_only": 0.638,
+ "llm_calls": 441,
+ "prompt_tokens": 1579332,
+ "completion_tokens": 634076,
+ "est_cost_usd_together_price": 0.43,
+ "runtime_minutes": 7.4,
+ "note": "Cost at Together list price ($0.17 in / $0.25 out per 1M). The cost_watch line in the log uses GPT-5 mini prices and overstates it."
+}

@@ -1,0 +1,953 @@
+{
+  "actual_deletion_fraction": 0.0,
+  "changed_count_bullets": 56,
+  "condition": "tag_shuffle_s2",
+  "count_mapping": [
+    {
+      "after": [
+        6,
+        0
+      ],
+      "before": [
+        6,
+        0
+      ],
+      "id": "sai-00005"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        6,
+        0
+      ],
+      "id": "sai-00009"
+    },
+    {
+      "after": [
+        1,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "sai-00011"
+    },
+    {
+      "after": [
+        1,
+        1
+      ],
+      "before": [
+        6,
+        1
+      ],
+      "id": "sai-00020"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "sai-00024"
+    },
+    {
+      "after": [
+        6,
+        0
+      ],
+      "before": [
+        0,
+        1
+      ],
+      "id": "sai-00030"
+    },
+    {
+      "after": [
+        6,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "sai-00042"
+    },
+    {
+      "after": [
+        1,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "sai-00049"
+    },
+    {
+      "after": [
+        4,
+        0
+      ],
+      "before": [
+        1,
+        0
+      ],
+      "id": "sai-00055"
+    },
+    {
+      "after": [
+        5,
+        0
+      ],
+      "before": [
+        1,
+        0
+      ],
+      "id": "sai-00061"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "sai-00065"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "sai-00071"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "sai-00077"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "sai-00081"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "sai-00083"
+    },
+    {
+      "after": [
+        2,
+        0
+      ],
+      "before": [
+        9,
+        0
+      ],
+      "id": "calc-00003"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        1,
+        0
+      ],
+      "id": "calc-00017"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "calc-00022"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "calc-00025"
+    },
+    {
+      "after": [
+        3,
+        1
+      ],
+      "before": [
+        1,
+        1
+      ],
+      "id": "calc-00033"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        1,
+        0
+      ],
+      "id": "calc-00037"
+    },
+    {
+      "after": [
+        2,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "calc-00040"
+    },
+    {
+      "after": [
+        1,
+        0
+      ],
+      "before": [
+        4,
+        0
+      ],
+      "id": "calc-00041"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "calc-00043"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        1,
+        0
+      ],
+      "id": "calc-00044"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        2,
+        1
+      ],
+      "id": "calc-00054"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        2,
+        0
+      ],
+      "id": "calc-00056"
+    },
+    {
+      "after": [
+        1,
+        3
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "calc-00057"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "calc-00062"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "calc-00063"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "calc-00070"
+    },
+    {
+      "after": [
+        1,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "calc-00072"
+    },
+    {
+      "after": [
+        2,
+        1
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "calc-00073"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "calc-00074"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "calc-00075"
+    },
+    {
+      "after": [
+        2,
+        1
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "calc-00076"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "calc-00084"
+    },
+    {
+      "after": [
+        1,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "calc-00085"
+    },
+    {
+      "after": [
+        6,
+        0
+      ],
+      "before": [
+        9,
+        0
+      ],
+      "id": "code-00007"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "code-00023"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        9,
+        0
+      ],
+      "id": "err-00004"
+    },
+    {
+      "after": [
+        9,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "err-00014"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        3,
+        0
+      ],
+      "id": "err-00015"
+    },
+    {
+      "after": [
+        3,
+        0
+      ],
+      "before": [
+        3,
+        1
+      ],
+      "id": "err-00021"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        4,
+        0
+      ],
+      "id": "err-00034"
+    },
+    {
+      "after": [
+        9,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "err-00053"
+    },
+    {
+      "after": [
+        2,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "err-00059"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "err-00080"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        9,
+        0
+      ],
+      "id": "ph-00001"
+    },
+    {
+      "after": [
+        1,
+        0
+      ],
+      "before": [
+        9,
+        0
+      ],
+      "id": "ph-00006"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "ph-00010"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "ph-00031"
+    },
+    {
+      "after": [
+        2,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "ph-00038"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "ph-00082"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        7,
+        2
+      ],
+      "id": "ctx-00002"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        2,
+        1
+      ],
+      "id": "ctx-00012"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "ctx-00013"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        5,
+        0
+      ],
+      "id": "ctx-00027"
+    },
+    {
+      "after": [
+        9,
+        0
+      ],
+      "before": [
+        6,
+        0
+      ],
+      "id": "ctx-00028"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        1,
+        3
+      ],
+      "id": "ctx-00032"
+    },
+    {
+      "after": [
+        4,
+        0
+      ],
+      "before": [
+        1,
+        0
+      ],
+      "id": "ctx-00035"
+    },
+    {
+      "after": [
+        6,
+        1
+      ],
+      "before": [
+        1,
+        0
+      ],
+      "id": "ctx-00036"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "ctx-00039"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        2,
+        0
+      ],
+      "id": "ctx-00045"
+    },
+    {
+      "after": [
+        1,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "ctx-00046"
+    },
+    {
+      "after": [
+        0,
+        1
+      ],
+      "before": [
+        0,
+        1
+      ],
+      "id": "ctx-00047"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        0,
+        3
+      ],
+      "id": "ctx-00048"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "ctx-00050"
+    },
+    {
+      "after": [
+        9,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "ctx-00051"
+    },
+    {
+      "after": [
+        2,
+        0
+      ],
+      "before": [
+        1,
+        0
+      ],
+      "id": "ctx-00052"
+    },
+    {
+      "after": [
+        0,
+        3
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "ctx-00060"
+    },
+    {
+      "after": [
+        1,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "ctx-00064"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        0,
+        1
+      ],
+      "id": "ctx-00067"
+    },
+    {
+      "after": [
+        0,
+        1
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "ctx-00068"
+    },
+    {
+      "after": [
+        0,
+        1
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "ctx-00069"
+    },
+    {
+      "after": [
+        7,
+        2
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "ctx-00078"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "ctx-00079"
+    },
+    {
+      "after": [
+        9,
+        0
+      ],
+      "before": [
+        9,
+        0
+      ],
+      "id": "misc-00008"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        3,
+        0
+      ],
+      "id": "misc-00016"
+    },
+    {
+      "after": [
+        9,
+        0
+      ],
+      "before": [
+        2,
+        0
+      ],
+      "id": "misc-00018"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "misc-00019"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        6,
+        0
+      ],
+      "id": "misc-00026"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        2,
+        0
+      ],
+      "id": "misc-00029"
+    },
+    {
+      "after": [
+        3,
+        0
+      ],
+      "before": [
+        2,
+        0
+      ],
+      "id": "misc-00058"
+    },
+    {
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "id": "misc-00066"
+    }
+  ],
+  "deleted_count": 0,
+  "deleted_ids": [],
+  "original_bullets": 85,
+  "output_bullets": 85,
+  "output_sha256": "95c26517ec85e0d153bfdb9a601ca439ba4c4b21d1f0f8a1fd3a5a77c73d830e",
+  "parser_sha256": "ea589e996b292f8b4d4b8a1299755614cbfa8945c0fb8cb5f71dd7aa99210b93",
+  "schema_version": "1.0",
+  "seed": 102,
+  "source": "results/batch_size/bs20_sub500_noshuf/best_playbook.txt",
+  "source_sha256": "d0d6db3e58ace82b02d38b5baa7109517183011de8f281f88779ea118b81280c",
+  "transformation": "tag_shuffle"
+}

@@ -1,0 +1,34 @@
+{
+  "local_run_path": "/Users/bosen/ace-finer-team/results/finer/pbabl_r1_bs4_calibration_supplement/ace_run_20261120_001136_finer_eval_only",
+  "policy": "broken = missing/failed call, empty response, invalid JSON, or bullet_ids not a list of strings; a valid [] is \"cited nothing\". Broken samples get one rerun with the identical prompt and settings in a separate supplement run; the first attempt stays on record. If any sample is still broken, targeted selection is blocked. IDs not in the playbook are reported and excluded. Val accuracy is from the first attempt. Policy fixed before any calibration data was seen.",
+  "run_name": "pbabl_r1_bs4_calibration_supplement",
+  "samples": [
+    {
+      "bullet_ids": [
+        "calc-00072",
+        "calc-00031",
+        "calc-00045",
+        "sai-00067",
+        "calc-00422",
+        "sai-00068",
+        "calc-00008"
+      ],
+      "bullet_ids_status": "ok",
+      "call_count": 1,
+      "call_files": [
+        "generator_test_eval_55_20261120_001157_658.json"
+      ],
+      "completion_tokens": 2076,
+      "cost_usd_list_price": 0.02933225,
+      "file_sha256": "3f3bbc378c1f9798347b8287d94839a3069935e2045325a563f447a249409c6f",
+      "parse_status": "ok",
+      "prompt_tokens": 100721,
+      "sample_index": 55,
+      "seconds": 20.8182373046875,
+      "unknown_bullet_ids": [
+        "calc-00422"
+      ]
+    }
+  ],
+  "schema_version": "1.0"
+}

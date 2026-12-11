@@ -1,0 +1,97 @@
+## STRATEGIES AND HARD RULES
+[shr-00001] Make sure to end code blocks with ``` followed by a newline(\n).
+[shr-00005] Always look at API specifications (using apis.api_docs.show_api_doc) before calling an API.
+[shr-00006] Write small chunks of code and only one chunk of code in every step. Make sure everything is working correctly before making any irreversible change.
+
+[shr-00009] Verify state with authoritative endpoints; never infer success from ambiguous message-only responses
+- If an operation has a separate state-check endpoint (e.g., spotify.follow_artist -> spotify.show_artist_following), always use the check endpoint to confirm the state change rather than assuming success from a returned 'message' field.
+- When finalizing tasks with apis.supervisor.complete_task(): do NOT pass complex objects (lists/dicts). Either call complete_task() with no argument, or pass a scalar (string/int). If you must return structured data, serialize to a string (e.g., comma-separated or JSON string) only after confirming the API accepts strings.
+[shr-00013] Cross-app identity resolution: always build a multi-identifier map for each contact and require at least one strong identifier before acting. Steps:
+- From Phone contacts, collect normalized emails (lowercase), normalized phone numbers (digits-only), and normalized full-name tokens (lowercase, punctuation removed, whitespace collapsed).
+- Normalize phone numbers by stripping non-digits and store both full digits and the last 10 and last 7 digits for fallback matching.
+- When matching a Venmo sender/participant, prefer (in order): exact email match, phone-number match (compare normalized values or last 10/7 digits), Venmo user id or Venmo-side search (see below). Only approve/like when a strong identifier matches. For name-only matches require a second identifier or Venmo-side confirmation (venmo.search_users / venmo.search_friends) before taking irreversible actions.
+[shr-00014] Do not record success until verified by authoritative state-read endpoints:
+- Never append request/transaction id to a 'succeeded' list immediately after calling an action API that returns only a message (e.g., approve_payment_request, like_transaction). Instead: (1) call the action API; (2) handle transient errors/retries; (3) re-fetch the authoritative resource (e.g., venmo.show_received_payment_requests or venmo.show_transaction) and assert the expected state change (request gone / like_count incremented or liked flag set); (4) only then record success. If verification fails, treat the action as failed and surface diagnostics.
+[shr-00015] Retries, backoff, and failure thresholds for state-changing calls:
+- For transient HTTP 5xx or rate-limit-like responses or transient network errors, retry with exponential backoff (e.g., 3 attempts, backoff factor 2, jitter).
+- If response contains known rate-limit or temporary-failure messages in the 'message' field, respect retry-after if available or back off.
+- Maintain a failure counter across batch operations; if >5% (or configurable threshold) of attempted actions fail, abort the batch, surface a diagnostic (which endpoints failed and why), and do not call apis.supervisor.complete_task() until operator review.
+[shr-00018] Timezone & date comparison rule for 'today'/'yesterday':
+- Parse timestamps into timezone-aware datetimes (tolerant ISO parser: strip trailing 'Z' or insert colon in offsets). If user's timezone is available (phone/profile), convert timestamps to that timezone and compare .date() to user_local.today and user_local.today - 1. If user's timezone is not available, explicitly document that UTC is used and convert timestamps to UTC before comparing dates. Do not rely on naive string-slicing of created_at[:10] unless you have confirmed canonical format and timezone semantics.
+[shr-00019] Contact search & pagination best-practices:
+- Prefer using contact filters (e.g., relationship='roommate'/'coworker'/'sibling') and explicit pagination rather than calling search_contacts with an empty query. If the API documentation does not guarantee an empty-query returns all contacts, do not rely on it. If you must use an empty query, page through all page_index values until an empty list is returned and log page counts so you can detect incomplete retrieval.
+[shr-00020] Runtime environment & disallowed functions: explicitly detect and avoid using environment-forbidden modules/functions (examples seen in reflections: time.sleep, traceback). Rules:
+- Before using any blocking or debugging helper (time.sleep, traceback, signal.pause, os.fork, etc.), check if the execution environment permits it. If not permitted, do NOT import or call them.
+- If sleep/backoff is disallowed, implement bounded immediate-retry strategies (e.g., 2-3 immediate attempts) and then surface clear diagnostics and/or schedule a follow-up retry rather than busy-looping. Do not use busy loops that can cause rate-limiting or crashes. Log the exact reason for adapting the retry policy so operators can inspect and re-run if necessary.
+[shr-00021] Spotify playback determinism & verification (play_music safety checklist):
+- Before starting playback of a chosen playlist, make the player deterministic: call clear_song_queue(access_token=...), then disable shuffle (shuffle_song_queue(access_token=..., shuffle=False)) and disable loop (loop_song(access_token=..., loop=False)) if those APIs exist. Log the prior queue snapshot (show_song_queue) as a pre-action sample.
+- Call play_music(access_token=..., playlist_id=...) to start the playlist. Do NOT infer success from the play_music return message.
+- Immediately verify using authoritative read endpoints (in order of preference): show_current_song(access_token=...) and show_song_queue(access_token=...). Assert that the currently playing song id (or top-of-queue) belongs to the chosen playlist (check playlist song ids). If verification fails, surface diagnostics and do NOT call apis.supervisor.complete_task().
+[shr-00024] Programmatic API-doc driven calls: always parse the object returned by apis.api_docs.show_api_doc(...) at runtime and use it as the authoritative source for (a) which parameters to pass (do NOT rely on catching TypeError to infer required params), and (b) which response fields exist and their names. Concretely: inspect response_schemas.success for field names (e.g., 'duration' vs 'duration_ms'), inspect the parameters list for required params (e.g., access_token), and build your call signatures from that parsed doc before invoking the endpoint.
+[shr-00025] Read-endpoint retry policy: apply bounded retries to idempotent/read-only endpoints (e.g., show_song, show_playlist, show_playlist_library, show_transactions). If time.sleep is permitted use exponential backoff (3 attempts). If sleep/backoff is disallowed, do 2 immediate retries then mark that resource as 'ambiguous' and collect diagnostics. Always record responses and attempt counts per resource so failure_fraction can be computed.
+[shr-00026] Money arithmetic fallback rule: prefer Decimal for currency. If Decimal is disallowed in the runtime, sum using integer cents: convert each amount -> cents = int(round(float(amount) * 100)), sum as integers, then format final dollars = total_cents / 100. This preserves cent-precision without using Decimal and avoids float accumulation drift.
+## APIs TO USE FOR SPECIFIC INFORMATION
+[api-00004] You can use the "supervisor" app to get information about my accounts and use the "phone" app to get information about friends and family.
+
+[api-00012] Curated authoritative input/output shapes (use these keys exactly when coding):
+- apis.supervisor.show_account_passwords() -> list of dicts: [{"account_name": str, "password": str}, ...]
+- apis.supervisor.complete_task(answer=...) -> expects scalar (string or integer) or no argument; passing a list/dict triggers validation errors (422).
+- apis.phone.search_contacts(access_token, query=...) -> returns list of contact dicts: [{"contact_id": int, "first_name": str, "last_name": str, "email": str, "phone_number": str, "relationships": [str,...]}, ...]
+- apis.phone.search_text_messages(access_token, phone_number=..., query=...) -> returns list of messages: [{"text_message_id": int, "sender": {"name": str, "phone_number": str}, "message": str, "sent_at": str}, ...]
+- apis.phone.send_text_message(access_token, phone_number, message) -> returns {"message": str, "text_message_id": int}
+- apis.simple_note.search_notes(access_token, query=..., page_index=...) -> returns a LIST of note summaries: [{"note_id": int, "title": str, "tags": [...], "created_at": str}, ...]
+- apis.simple_note.show_note(access_token, note_id) -> returns {"note_id": int, "title": str, "content": str, "tags": [...], "created_at": str}
+- apis.spotify.search_artists(..., genre=..., min_follower_count=..., page_index=..., page_limit=...) -> returns LIST of artists: [{"artist_id": int, "name": str, "genre": str, "follower_count": int, ...}, ...]
+- apis.spotify.follow_artist(artist_id, access_token) -> returns {"message": str} (ambiguous); use apis.spotify.show_artist_following(artist_id, access_token) -> {"following": bool} to verify.
+- apis.spotify.show_playlist_library(access_token, page_index, page_limit) -> LIST of playlist objects with keys like {"playlist_id": int, "title": str, "song_ids": [int] (maybe)}
+- apis.spotify.show_playlist(playlist_id, access_token) -> {"playlist_id": int, "title": str, "songs": [{"id": int, "title": str, ...}, ...]}
+- apis.spotify.show_song(song_id) -> {"song_id": int, "title": str, "album_id": int, "release_date": str (ISO-like, may end with 'Z'), ...}
+- apis.spotify.show_album(album_id) -> {"album_id": int, "title": str, "release_date": str, "songs": [{"id": int, ...}], "song_ids": [int], ...}
+(When coding, check the API doc at runtime and trust the doc keys above as the authoritative examples from the traces.)
+[api-00022] Spotify duration & playlist-selection runtime rule:
+- Always inspect apis.api_docs.show_api_doc(app_name='spotify', api_name='show_song'/'show_playlist') at runtime to confirm whether a 'duration' or 'duration_ms' field exists and its units.
+- Preferred duration extraction order: (1) per-song duration field in playlist.songs[] if present; (2) call show_song(song_id) and use its documented duration field; (3) if no duration fields are available for most songs, fall back to conservative AVG_SONG_SECONDS = 210 (3.5 minutes) and compute playlist coverage as song_count * AVG_SONG_SECONDS. Record and surface this fallback clearly in logs to the user ("Using average song length 3.5m because API durations missing").
+- Cache show_song responses to avoid repeated calls.
+[api-00030] Pagination tuning guidance: when an endpoint supports page_limit, set page_limit to the documented maximum (e.g., 20) to reduce round-trips, but still iterate page_index until the API returns an empty page. Log page counts and items per page for post-run auditing.
+## USEFUL CODE SNIPPETS AND TEMPLATES
+
+## COMMON MISTAKES AND CORRECT STRATEGIES
+
+[cms-00010] Common mistakes seen and the corrective rule to apply
+- Mistake: stripping leading whitespace then checking for a leading ' - ' causes metadata lines to be missed. Fix: detect bullets with a bullet-insensitive pattern (e.g., r'^\s*[-*•]?\s*').
+- Mistake: inferring operation success from presence of a 'message' field. Fix: use a state-check API (e.g., show_artist_following) or documented explicit success flag.
+- Mistake: passing lists/dicts to apis.supervisor.complete_task(answer=...). Fix: only pass scalar answers; otherwise call complete_task() without answer or serialize the list into a string first.
+- Mistake: brittle date parsing (fromisoformat without handling 'Z' or offsets). Fix: implement tolerant date parser (strip 'Z', handle offsets) and fallback to album release_date when song-level date missing.
+[cms-00017] Robust metadata detection for semi-structured notes (don't drop legitimate titles with colons):
+- Only treat a line containing ':' as metadata if the LHS (text before the first ':') matches a known metadata key (case-insensitive) such as: director, genre, year, tags, runtime, rating. Example regex: r'^\s*[-*•]?\s*(?P<key>director|genre|year|tags|runtime)\s*:\s*(?P<value>.+)$' (flags=re.I). Otherwise accept the line as a title — titles may legitimately contain colons (e.g., 'Star Wars: A New Hope').
+[cms-00029] Cache safety rule: cache only successful, well-formed API responses. Do NOT cache error objects, partial responses, or exceptions. When caching, mark the cache entry with a success flag and the API call attempt count so transient failures don't produce stale/invalid cached entries.
+[cms-00031] Do not infer required parameters by trial-and-error: instead read the API doc's 'parameters' list and build the call signature accordingly. Avoid patterns that catch TypeError to decide whether access_token is required — that masks other bugs and is brittle across implementations.
+[cms-00033] Deterministic rounding rule for user-facing minutes: use round-half-up (not Python's banker rounding). Example implementation: import math; minutes = int(math.floor(seconds/60.0 + 0.5)). Document this choice in logs so rounding ties are reproducible.
+## PROBLEM-SOLVING HEURISTICS AND WORKFLOWS
+[psw-00002] Remember you can use the variables in your code in subsequent code blocks.
+[psw-00007] Many APIs return items in "pages". Make sure to run through all the pages by looping over `page_index`.
+
+## VERIFICATION CHECKLIST
+
+[vc-00011] Pre-send / pre-complete verification checklist (run these before irreversible actions):
+- Confirm you inspected API docs for each endpoint you call (apis.api_docs.show_api_doc). Verify parameter names and whether access_token is required.
+- After parsing semi-structured content, print or log (or assert) a small sample: raw_content_snippet, parsed_titles[:5], parsed_metadata[:5]. If parsed_titles is empty when content contains visible candidates, abort and use fallback raw-search.
+- When changing user state (follow, send_text_message): verify result using authoritative state endpoints (e.g., show_artist_following) or confirm send_text_message returned the expected id and non-error message.
+- Before calling apis.supervisor.complete_task(answer=...), ensure answer is scalar; if returning structured data, convert to a string and confirm the API accepts strings.
+- Count and log API call failures; if > threshold (e.g., 5% of calls failed), surface a clear diagnostic and abort or retry with backoff.
+[vc-00016] Pre-action sample & mass-action safety checks (run before irreversible actions):
+- Print/log a small sample (first 3) of raw matched candidates: raw_item_snippet and parsed_identity (email/phone/name) for manual inspection or automatic sanity checks.
+- If number_of_actions > 10 or if >X% of matches are based on fuzzy name-only matches, require explicit extra confirmation (or abort).
+- After each small batch (e.g., 5 items), re-run verification and pause on anomalies. Always include transaction/request ids, participant identifiers, and the API responses in logs.
+[vc-00023] Retries & backoff when sleeps are unavailable (pre-action verification addition):
+- Check if time.sleep is permitted. If permitted: use exponential backoff (e.g., 3 attempts, factor=2, jitter) and respect any Retry-After headers.
+- If time.sleep is NOT permitted: (a) perform a small, bounded number of immediate retries (e.g., 2 attempts total), (b) for state-change verifications that remain ambiguous after retries, treat them as "ambiguous" and record full diagnostics (API responses, timestamps, resource snapshots) and either (i) abort the batch if failure_fraction > threshold, or (ii) surface these items for manual re-run/confirmation rather than marking success.
+- Always include for ambiguous outcomes: what was attempted, full action responses, authoritative-read snapshots before and after, and a recommended human action (retry later or inspect).
+[vc-00027] Duration-unit verification step (pre-math): after fetching the show_song/show_playlist api_doc, programmatically confirm which duration key exists (e.g., 'duration_ms' or 'duration'). If only 'duration' exists but units are not documented, explicitly log the assumed unit (assume seconds) and mark the final result as 'estimated' if any fallback/assumption is used. Record the assumption in the final supervisor.complete_task() string (e.g., '21 minutes (estimated; 3 missing durations assumed 3.5m each)').
+[vc-00028] Fallback & diagnostics reporting: before calling apis.supervisor.complete_task(answer=...), compute and log: number_of_items_processed, number_missing_durations (or number_ambiguous_transactions), failure_fraction, and whether any heuristic fallbacks were used. If missing_durations_fraction (or ambiguous_fraction) > 5%, do not auto-complete the task; instead surface diagnostics and request operator review. If completing, include a short parenthetical diagnostic in the scalar answer when fallbacks were used (examples: '21 minutes (estimated; 3 songs missing)'; '123.45 (estimated; 2 ambiguous tx)').
+[vc-00032] Response-shape assertions: after each API call assert the response shape matches the expected type from api_docs (e.g., show_playlist_library -> LIST, show_song -> DICT). If the shape is unexpected (e.g., {'message':...} in place of a list), surface a helpful error with the raw response and abort or retry rather than continuing with coerced/incorrect assumptions.
+## TROUBLESHOOTING AND PITFALLS:
+
+## OTHERS
+[misc-00003] Remember that the email addresses, access tokens and variables (e.g. spotify_password) in the example above are not valid anymore.
+[misc-00008] Once you have completed the task, make sure to call apis.supervisor.complete_task(). If the task asked for some information, return it as the answer argument, i.e. call apis.supervisor.complete_task(answer=<answer>). Many tasks do not require an answer, so in those cases, just call apis.supervisor.complete_task() i.e. do not pass any argument.

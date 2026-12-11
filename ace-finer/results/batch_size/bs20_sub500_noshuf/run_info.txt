@@ -1,0 +1,6 @@
+run: bs20_sub500_noshuf
+started: Wed Nov 11 22:58:57 CST 2026
+ace: b662a1ca7fb095fce892cc5502f629a9718a48d2
+split: sub500
+limit: $200
+extra args: --batch_size 20 --no-augmented_shuffling

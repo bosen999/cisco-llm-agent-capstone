@@ -213,3 +213,6 @@ mini_ACE_baseline_model/results/
 mini_ACE_baseline_model/.env.DS_Store
 **/.DS_Store
 *.bak
+
+# Local environment variants (ACE-AppWorld delivery)
+.env.*

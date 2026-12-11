@@ -1,0 +1,39 @@
+{
+  "ACE_DIR": "/Users/gingerzhou/ace-finer-rounds-bs4-20261111",
+  "LIMIT": 30,
+  "SPLIT": "sub500",
+  "ace_head": "ae3279e10c74aed8d87b460d0188b9763ed098d7",
+  "api_provider": "openai",
+  "approved_total_budget_usd": 180.0,
+  "command": [
+    "bash",
+    "scripts/run_train.sh",
+    "pbabl_r1_bs4_original_s2",
+    "--mode",
+    "eval_only",
+    "--initial_playbook_path",
+    "/Users/gingerzhou/cisco-llm-agent-capstone-finer/ace-finer/results/playbook_ablation/r1_bs4/original_s2/playbook.txt"
+  ],
+  "cwd": "/Users/gingerzhou/cisco-llm-agent-capstone-finer/ace-finer",
+  "data_sha256": {
+    "finer_test_subset_006_seed42.jsonl": "f6a13de6f55edf2c0cd850dea0d65f1834fa0c49ffcd97de48b2a709bf0bab85",
+    "finer_train_500_seed42.jsonl": "d7fcd940eb623acd4eda833080b2917279132e5a699890dfdf9e76cd24a609ae",
+    "finer_val_250_seed42.jsonl": "be8225cee6b8275e4dc8e48d0a69cd03d04dc1769a0663a5d8a0b577d438624b",
+    "sample_config.json": "82ba82835e3673f0139437a81a6335a62a8facfd3c695a61a9b813d4a8869059"
+  },
+  "json_mode": true,
+  "launched_at_utc": "2026-11-16T23:32:10.724791+00:00",
+  "max_tokens": 16384,
+  "mode": "eval_only",
+  "model": "gpt-5-mini",
+  "scripts_sha256": {
+    "scripts/cost_watch_finer.py": "fd81c977162124e0b5afc24ce76af70b54e467bf98791183659d2e80d778ff4b",
+    "scripts/playbook_ablation/collect_eval.py": "3c716ef16e5b56f6603c5103325507c97f89aad9f7b8094802a9fcf48c62843b",
+    "scripts/playbook_ablation/prepare_variants.py": "ecdd2df381b7b293b3daf7b0b1072d5c68fde9ae8d543619103820dd7654648f",
+    "scripts/playbook_ablation/run_a_queue.py": "938a7e73396d87b1b0ee6f1af78810f3b4ec0fb088d0accc960842f490514b2e",
+    "scripts/playbook_ablation/test_ablation.py": "5a5e29fc95fd6959812e28681a2afad6ab0033bbd52b653fbd70b840df4cc9b9",
+    "scripts/run_finer.sh": "cbedf68a7625115c20750409054e7c6f277e5fbcf84d61deb8b944396d9ce0c1",
+    "scripts/run_train.sh": "1844df6f17e34337de5e024a550f85a956bd5c5cfb0933953d71e04ab973dea2"
+  },
+  "test_workers": 20
+}

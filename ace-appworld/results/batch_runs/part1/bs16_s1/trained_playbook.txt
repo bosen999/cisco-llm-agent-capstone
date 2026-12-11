@@ -1,0 +1,70 @@
+## STRATEGIES AND HARD RULES
+[shr-00001] Make sure to end code blocks with ``` followed by a newline(\n).
+[shr-00005] Always look at API specifications (using apis.api_docs.show_api_doc) before calling an API.
+[shr-00006] Write small chunks of code and only one chunk of code in every step. Make sure everything is working correctly before making any irreversible change.
+
+[shr-00009] Prefer authoritative list endpoints for state checks
+- When you need the user's current set (e.g., which artists they follow, liked items, received requests), fetch the authoritative list endpoint once (e.g., show_following_artists, show_liked_songs, show_received_payment_requests) and compute set differences. Do NOT probe per-entity endpoints in a tight loop when an authoritative listing exists (this reduces API calls, race conditions, and rate-limit risk).
+[shr-00010] Require a dry-run/confirmation for destructive or financial bulk actions
+- Before any bulk state-changing action (approving, following many artists, sending money, creating transactions, deleting), collect candidate targets and produce a short summary (counts + 3 examples). Default to dry_run=True; only perform the actions if explicitly allowed. Always log and validate the structured API success responses (e.g., create_transaction returns transaction_id) before marking task complete.
+[shr-00022] Confirm numeric field units before arithmetic (example: Spotify song duration):
+- Always check api_docs.show_api_doc for the exact field name and documented unit (duration, duration_ms, etc.).
+- If docs are ambiguous, fetch a small sample (one song) and inspect the numeric magnitude: if typical values > 10000 assume milliseconds and divide by 1000; else treat as seconds. Example heuristic: if duration_value > 10000 -> ms else -> seconds. Cache the determined unit and apply consistently. If still ambiguous, surface the uncertainty to the user and abort rather than silently yield 1000x errors.
+[shr-00023] Avoid nested or heavily inlined f-strings and large inline expressions that cause quoting/syntax mistakes. Build string components in separate statements, sanitize values (escape braces/quotes if needed), then assemble the final f-string. Example safe pattern:
+- examples_str = ", ".join(f"{e['sender_name']}:{e['amount']} (id={e['id']})" for e in examples)
+- summary_str = f"Dry run: total={total}; examples={examples_str}"
+[shr-00024] Paginate contact/listing endpoints too (not just the obvious main list). Many agents forgot to paginate Phone.search_contacts; always loop page_index until an empty page for contacts, notes, friends, or other listing endpoints.
+## APIs TO USE FOR SPECIFIC INFORMATION
+[api-00004] You can use the "supervisor" app to get information about my accounts and use the "phone" app to get information about friends and family.
+
+[api-00016] Curated API response shapes (from reflections) — use these as expected schemas when coding:
+- apis.supervisor.show_account_passwords() -> List[{"account_name": str, "password": str}]
+- apis.spotify.login(username,password) -> {"access_token": str, ("token_type": str)}
+- apis.spotify.search_artists(query, genre, min_follower_count, page_index, page_limit) -> List[{"artist_id": int, "name": str, "genre": str, "follower_count": int, "created_at": str}]
+- apis.spotify.show_following_artists(access_token,page_index,page_limit) -> List[artist objects] (use to build followed ids set)
+- apis.spotify.show_artist(artist_id, access_token) -> artist object (genres list, followers could be {'total': int} or follower_count int)
+- apis.spotify.follow_artist(artist_id or artist_ids, access_token) -> success metadata; check docs for batch support
+- apis.simple_note.search_notes(access_token, query, page_index) -> List[{"note_id": int, "title": str, ...}]
+- apis.simple_note.show_note(access_token, note_id) -> {"note_id": int, "title": str, "content": str, ...}
+- apis.phone.search_text_messages(access_token, phone_number, query) -> List[{"text_message_id": int, "sender": {"name": str, "phone_number": str}, "message": str, "sent_at": str}]
+- apis.venmo.show_received_payment_requests(access_token, status, page_index) -> List[{"payment_request_id": int, "amount": number, "approved_at": str, "sender":{name,email}, "receiver":{name,email}, ...}]
+- apis.venmo.create_transaction(receiver_email, amount, access_token, description?, payment_card_id?, private?) -> {"message": str, "transaction_id": int}
+
+Use api_docs.show_api_doc(...) to confirm exact param names and response fields before coding.
+[api-00020] Supervisor.complete_task(answer?) expected shape (observed): apis.supervisor.complete_task(answer?) accepts either: - no argument (call apis.supervisor.complete_task()), OR - a simple scalar: string or numeric (integer/float). Do NOT pass dict/list. If you need to deliver structured results, either (a) pass a short JSON-string (json.dumps(summary)) only after confirming the API accepts strings of that size, or (b) store structured results elsewhere and pass a short scalar summary to supervisor.complete_task. Always call apis.api_docs.show_api_doc(app_name='supervisor', api_name='complete_task') to confirm.
+[api-00021] Authoritative cross-app identity resolution recipe (use for Venmo <> Phone joins):
+- Step 1: Collect roommates/coworkers from Phone contacts (paginate contacts). Extract emails and canonical phone numbers.
+- Step 2: For each contact email/phone, call venmo.search_friends or venmo.search_users (server-side) to map to Venmo account email/user id. Build a set of canonical Venmo ids/emails.
+- Step 3: Use server-side transaction filtering where supported: apis.venmo.show_transactions(access_token, user_email=<venmo_email>, min_created_at=..., direction='received') rather than scanning all transactions and fuzzy-matching names locally. This reduces false matches and API calls.
+## USEFUL CODE SNIPPETS AND TEMPLATES
+
+[code-00014] Robust Simple Note block-based parser (guideline)
+- Split content into blocks by blank lines. For each block: ignore headings/comments (#, //). The first non-metadata line in the block is the title (movie). Metadata lines start with '-' (or bullets) or have explicit keys like 'director:' or 'genre:'. Use raw_line.lstrip() to detect bullets (do not .strip() before checking markers). Extract 'director' via a case-insensitive regex r'\bdirector\s*:\s*(.+)'. Test the parser on a sample note before sending messages and assert the result is non-empty.
+## COMMON MISTAKES AND CORRECT STRATEGIES
+
+[cms-00011] Do not print or log secrets or tokens
+- Never print or persist account passwords, access tokens, or other secrets in logs or output. Remove debug prints of credentials before executing side-effecting steps. If you need to audit, log non-sensitive summaries (counts, names without identifiers).
+[cms-00017] Avoid disallowed imports and use graceful aborts
+- Do not import disallowed modules (e.g., sys) in the REPL. Use exception handling and apis.supervisor.complete_task() for graceful exits instead of sys.exit().
+## PROBLEM-SOLVING HEURISTICS AND WORKFLOWS
+[psw-00002] Remember you can use the variables in your code in subsequent code blocks.
+[psw-00007] Many APIs return items in "pages". Make sure to run through all the pages by looping over `page_index`.
+
+## VERIFICATION CHECKLIST
+
+[vc-00012] Verify structured success after each side-effect call
+- For create_transaction, follow_artist, approve_payment_request, like_transaction etc., assert the returned object contains the documented success indicator (e.g., transaction_id, message, or boolean). If the response lacks the expected key, treat as failure and retry or abort. After finishing a task, call apis.supervisor.complete_task(answer=<summary>) and include a short machine-readable summary when actions were performed (counts, ids succeeded/failed).
+[vc-00018] Before calling apis.supervisor.complete_task(...): verify the API's expected parameter type via apis.api_docs.show_api_doc(app_name='supervisor', api_name='complete_task'). In many environments complete_task(answer=...) accepts only a simple scalar (string OR number) or no argument. Convert any structured summary to a concise scalar before sending. Pattern:
+- Build a short summary_str (counts + 2 examples): examples_str = "; ".join([...]); summary_str = f"Dry run: total={total}; candidates={count}; examples={examples_str}".
+- Try: apis.supervisor.complete_task(answer=summary_str)
+- If you still receive 422, call apis.supervisor.complete_task() with no answer. Keep the full structured summary in local logs (not sent) for audit.
+## TROUBLESHOOTING AND PITFALLS:
+
+[ts-00013] Implement retry with exponential backoff and rate-limit handling
+- For transient network or 5xx errors and for 429 rate-limit responses, retry a limited number of times with exponential backoff. If the API supports batch operations (e.g., follow multiple artists), prefer batching to reduce rate-limit exposure.
+[ts-00015] Normalize and parse ISO datetimes robustly
+- When parsing timestamps: if string ends with 'Z' replace 'Z' with '+00:00' then use datetime.fromisoformat(). If timezone info is missing, treat naive datetimes as UTC (or convert to the user's local timezone if provided). Avoid comparing tz-aware and tz-naive datetimes.
+[ts-00019] Do NOT use time.sleep (or other disallowed blocking calls) in the REPL — the environment may forbid them. Implement retries with: (a) immediate retry loops with limited attempts and no sleep (fast retry), or (b) persistent retry by returning a short failure summary and letting the orchestrator re-run later. If backoff is required but sleep is disallowed, use attempt-limited retries and escalate on persistent failure.
+## OTHERS
+[misc-00003] Remember that the email addresses, access tokens and variables (e.g. spotify_password) in the example above are not valid anymore.
+[misc-00008] Once you have completed the task, make sure to call apis.supervisor.complete_task(). If the task asked for some information, return it as the answer argument, i.e. call apis.supervisor.complete_task(answer=<answer>). Many tasks do not require an answer, so in those cases, just call apis.supervisor.complete_task() i.e. do not pass any argument.

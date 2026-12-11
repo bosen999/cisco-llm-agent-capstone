@@ -1,0 +1,24 @@
+{
+  "config": {
+    "api_provider": "openai",
+    "batch_size": 1,
+    "initial_playbook_path": "/Users/bosen/Desktop/cisco-llm-agent-capstone/.worktrees/ace-finer-capstone/ace-finer/results/playbook_ablation/r3_bs20/original_s3/playbook.txt",
+    "json_mode": true,
+    "max_num_rounds": 3,
+    "mode": "eval_only",
+    "playbook_token_budget": 80000,
+    "task_name": "finer",
+    "test_workers": 20,
+    "use_bulletpoint_analyzer": false
+  },
+  "curator_model": "gpt-5-mini",
+  "expected_samples": 441,
+  "generator_model": "gpt-5-mini",
+  "max_tokens": null,
+  "max_tokens_note": "ACE omits this from run_config; see launch provenance when null",
+  "mode": "eval_only",
+  "reflector_model": "gpt-5-mini",
+  "schema_version": "1.0",
+  "split": "test441",
+  "task_name": "finer"
+}

@@ -1,0 +1,19 @@
+{
+ "experiment": "baseline_noplaybook_r1",
+ "started_utc": "2026-11-08T08:14:04.182451+00:00",
+ "ace_commit": "eb38a36827addd400b14ca81ff06f6087555e59b",
+ "ace_base": "82709de050e1db6e6ef2f07bcb0393560b94992a",
+ "capstone_commit": "346a76c9185e42a89f975538fe14bb2ccdeb2457",
+ "patches_sha256": {
+  "01-gpt5-temperature.patch": "afcc2f06c8978ec13f606bef03fcbe7f83b71f6863b2cbf75c58a041217c0f85",
+  "02-bullet-id-regex.patch": "d597b60461a9b099a36b9f557046112dca603a5b317788ff6b5b0541f9a42778"
+ },
+ "python": "Python 3.12.6",
+ "platform": "Darwin 23.3.0 arm64",
+ "openai": "2.21.0",
+ "uv_lock_sha256": "120dd2b908a6f62fe5be96e8a710229c46cb848bd515e4cd3626ea6917dbff1e",
+ "test_data": "eval/finance/data/finer_test_subset_006_seed42.jsonl",
+ "test_data_sha256": "f6a13de6f55edf2c0cd850dea0d65f1834fa0c49ffcd97de48b2a709bf0bab85",
+ "command": "run_finer.sh baseline_noplaybook_r1 --mode eval_only",
+ "note": "no seed is sent to the API; GPT-5 default temperature (patch 01); repeats measure run-to-run variation"
+}

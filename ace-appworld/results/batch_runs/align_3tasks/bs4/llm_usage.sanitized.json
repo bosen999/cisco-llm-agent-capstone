@@ -1,0 +1,130 @@
+[
+ {
+  "source": "phase2_batch_curation",
+  "role": "reflector",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 12881,
+  "completion_tokens": 4308,
+  "cost": 0.00895625
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "reflector",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 12881,
+  "completion_tokens": 6150,
+  "cost": 0.01350425
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "reflector",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 13028,
+  "completion_tokens": 7286,
+  "cost": 0.015813
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "reflector",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 12297,
+  "completion_tokens": 5591,
+  "cost": 0.01224025
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "curator",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 29241,
+  "completion_tokens": 2365,
+  "cost": 0.01204025
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "reflector",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 12297,
+  "completion_tokens": 5962,
+  "cost": 0.01226225
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "reflector",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 13028,
+  "completion_tokens": 5591,
+  "cost": 0.0115302
+ },
+ {
+  "source": "phase2_batch_curation",
+  "role": "curator",
+  "model": "gpt-5-mini",
+  "prompt_tokens": 56305,
+  "completion_tokens": 2909,
+  "cost": 0.01989425
+ },
+ {
+  "source": "82e2fac_1",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 7382,
+  "completion_tokens": 1203,
+  "cost": 0.0026099
+ },
+ {
+  "source": "82e2fac_1",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 9726,
+  "completion_tokens": 1762,
+  "cost": 0.0043139
+ },
+ {
+  "source": "82e2fac_2",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 7387,
+  "completion_tokens": 236,
+  "cost": 0.00076355
+ },
+ {
+  "source": "82e2fac_2",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 9724,
+  "completion_tokens": 1266,
+  "cost": 0.0033214
+ },
+ {
+  "source": "82e2fac_2",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 10127,
+  "completion_tokens": 432,
+  "cost": 0.00123575
+ },
+ {
+  "source": "82e2fac_2",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 10439,
+  "completion_tokens": 1565,
+  "cost": 0.00349335
+ },
+ {
+  "source": "82e2fac_3",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 7382,
+  "completion_tokens": 2251,
+  "cost": 0.0047923
+ },
+ {
+  "source": "82e2fac_3",
+  "role": null,
+  "model": "gpt-5-mini",
+  "prompt_tokens": 9719,
+  "completion_tokens": 2756,
+  "cost": 0.00630015
+ }
+]

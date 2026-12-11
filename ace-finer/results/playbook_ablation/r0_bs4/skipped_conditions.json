@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "skipped": [
+    {
+      "condition": "dedup_s1",
+      "confirmed_pairs": 0,
+      "dedup_review": "dedup_review.json",
+      "dedup_review_sha256": "2e2411d1ddce239b388826837b651282eeef2314af5bd87dd934b7132214d0da",
+      "embedding_candidates": 0,
+      "exact_duplicate_groups": 0,
+      "reason": "no confirmed duplicate rules after manual review"
+    }
+  ]
+}

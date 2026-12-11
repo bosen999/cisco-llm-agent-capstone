@@ -1,0 +1,183 @@
+{
+  "candidates": [
+    {
+      "cosine": 0.9174,
+      "counts": [
+        [
+          0,
+          0
+        ],
+        [
+          27,
+          8
+        ]
+      ],
+      "decision": "reject",
+      "ids": [
+        "sai-00336",
+        "calc-00139"
+      ],
+      "pair": "sai-00336|calc-00139",
+      "positions": [
+        127,
+        216
+      ],
+      "sections": [
+        "## STRATEGIES & INSIGHTS",
+        "## FORMULAS & CALCULATIONS"
+      ]
+    },
+    {
+      "cosine": 0.9096,
+      "counts": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "decision": "reject",
+      "ids": [
+        "sai-00357",
+        "calc-00369"
+      ],
+      "pair": "sai-00357|calc-00369",
+      "positions": [
+        135,
+        328
+      ],
+      "sections": [
+        "## STRATEGIES & INSIGHTS",
+        "## FORMULAS & CALCULATIONS"
+      ]
+    },
+    {
+      "cosine": 0.9014,
+      "counts": [
+        [
+          25,
+          2
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "decision": "reject",
+      "ids": [
+        "calc-00188",
+        "calc-00434"
+      ],
+      "pair": "calc-00188|calc-00434",
+      "positions": [
+        238,
+        356
+      ],
+      "sections": [
+        "## FORMULAS & CALCULATIONS",
+        "## FORMULAS & CALCULATIONS"
+      ]
+    },
+    {
+      "cosine": 0.9001,
+      "counts": [
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          0
+        ]
+      ],
+      "decision": "reject",
+      "ids": [
+        "sai-00124",
+        "calc-00347"
+      ],
+      "pair": "sai-00124|calc-00347",
+      "positions": [
+        49,
+        318
+      ],
+      "sections": [
+        "## STRATEGIES & INSIGHTS",
+        "## FORMULAS & CALCULATIONS"
+      ]
+    }
+  ],
+  "confirmed_groups": [],
+  "deleted_count": 0,
+  "deleted_ids": [],
+  "deletion_fraction": 0.0,
+  "distinct_rules_in_confirmed_groups": 0,
+  "exact_duplicate_groups": [],
+  "exact_duplicate_policy": "identical stripped bodies are auto-confirmed",
+  "group_coverage": 0.0,
+  "manual_review": {
+    "decisions": [
+      {
+        "decision": "reject",
+        "pair": "sai-00336|calc-00139",
+        "reason": "Opposite precedence for the same debt cue. sai-00336 prefers RepaymentsOfDebt when a repayment verb governs the numeric even if principal/face-amount tokens are present; calc-00139 maps to RepaymentsOfDebt only when no measurement token is in the NP and otherwise prefers DebtInstrumentFaceAmount (its own example 'redeemed ... in aggregate principal amount' -> DebtInstrumentFaceAmount). Different output labels for the same sentence."
+      },
+      {
+        "decision": "reject",
+        "pair": "sai-00357|calc-00369",
+        "reason": "Opposite defaults for 'acquired ... for $X'. sai-00357 defaults to BusinessCombinationConsiderationTransferred1 and needs explicit payment evidence for PaymentsToAcquireBusinessesGross; calc-00369 applies the payment gate first and allows the consideration tag only with canonical 'consideration transferred' or aggregate tokens. Fallback candidate order is reversed."
+      },
+      {
+        "decision": "reject",
+        "pair": "calc-00188|calc-00434",
+        "reason": "Revised on peer review: the output labels can differ. calc-00188 assigns the treatment-specific tag (EquityMethodInvestmentOwnershipPercentage) when a treatment cue is syntactically linked OR an exact lexical match appears in the +/-2 sentence window; calc-00434 requires a syntactic link. A sentence with 'equity method' nearby but not linked to the percent gets EquityMethodInvestmentOwnershipPercentage from calc-00188 and neutral OwnershipPercentage from calc-00434, which fails the 'same output labels' criterion."
+      },
+      {
+        "decision": "reject",
+        "pair": "sai-00124|calc-00347",
+        "reason": "Different applicability conditions. sai-00124 selects the federal-statutory reconciliation tag on any nearby cue from a broad list ('statutory', 'federal', 'Tax Reform', ...); calc-00347 requires a syntactically linked reconciliation token, a reconciliation table/header, or an explicit tie to the federal statutory rate, and adds a rate-change rule and an ambiguity fallback. E.g. a 'Tax Reform'-only cue gives different labels."
+      }
+    ],
+    "review_date": "2026-11-19",
+    "reviewed_before_any_dedup_or_targeted_test_evaluation": true,
+    "reviewer": "Bosen",
+    "revision_history": [
+      {
+        "date": "2026-11-20",
+        "new_decision": "reject",
+        "note": "The earlier decision was evaluated as dedup_s1 (0.7851, within Original run-to-run variation); the revision follows the pre-set criterion, not that score.",
+        "pair": "calc-00188|calc-00434",
+        "previous_decision": "confirm",
+        "previous_reason": "Same trigger (unit '%' attached to an ownership governor), same +/-2 sentence treatment-cue scan, same labels (EquityMethodInvestmentOwnershipPercentage only with a linked treatment cue, otherwise neutral OwnershipPercentage) and same threshold-inference cap (confidence <= 0.75, human review). Minor difference noted: calc-00188 also accepts an exact lexical treatment match in the window, calc-00434 requires a syntactic link (slightly stricter) and lists more audit fields. Treated as a later restatement of the same rule; keep earliest calc-00188.",
+        "prompted_by": "Ginger peer review",
+        "review_comment": "One rule allows a syntactic link or an exact lexical match, the other requires a syntactic link; they can give different labels, so check against the agreed dedup criterion.",
+        "revised_by": "Bosen",
+        "test_results_used": false
+      }
+    ]
+  },
+  "method": {
+    "device": "cpu",
+    "embedding_model": "sentence-transformers/all-mpnet-base-v2",
+    "model_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+    "numpy": "2.4.2",
+    "sentence_transformers": "5.2.3",
+    "similarity": "cosine similarity of L2-normalised embeddings, all rule pairs",
+    "text_field": "rule body after \" :: \" (continuation lines included), surrounding whitespace stripped; IDs, sections and helpful/harmful counts are not embedded",
+    "threshold": 0.9,
+    "threshold_fixed_before_test_results": true,
+    "threshold_rule": "candidate if cosine >= threshold",
+    "threshold_source": "team plan initial value; also ACE BulletpointAnalyzer default",
+    "torch": "2.10.0"
+  },
+  "original_bullets": 443,
+  "outcome": "no confirmed duplicates after review revision; dedup condition skipped. dedup_s1 was evaluated under the earlier review (1 rule deleted) and is kept as a single-rule deletion sensitivity result; its review is dedup_s1/dedup_review_at_evaluation.json",
+  "retention_rule": "keep the earliest rule of each confirmed group in original order; delete the other complete rules; no merging, rewriting or count changes",
+  "review_criteria": "Confirm only if both rules have the same applicability conditions, the same financial meaning and the same output labels; otherwise reject.",
+  "schema_version": "1.0",
+  "script_sha256": "ba064eb7636c6c2403799c31e0b0b7149cef8c7ce46227b82c1fa5ca5961daa9",
+  "source": "results/playbook_ablation/r1_bs4/original.txt",
+  "source_sha256": "131b048f63bd57a99c09b84eb49478ec9bf7a3d847ed1800f06f1ddf43f34286"
+}

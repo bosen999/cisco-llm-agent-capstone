@@ -1,0 +1,48 @@
+{
+  "ACE_DIR": "/Users/gingerzhou/ace-finer-rounds-bs4-20261111",
+  "LIMIT": 10.0,
+  "SPLIT": "sub500",
+  "ace_head": "ae3279e10c74aed8d87b460d0188b9763ed098d7",
+  "api_provider": "openai",
+  "approved_total_budget_usd": 30.0,
+  "command": [
+    "bash",
+    "scripts/run_train.sh",
+    "pbabl_r0_bs4_targeted_drop_s1",
+    "--mode",
+    "eval_only",
+    "--initial_playbook_path",
+    "/Users/gingerzhou/cisco-llm-agent-capstone-finer/ace-finer/results/playbook_ablation/r0_bs4/targeted_drop_s1/playbook.txt"
+  ],
+  "cwd": "/Users/gingerzhou/cisco-llm-agent-capstone-finer/ace-finer",
+  "data_sha256": {
+    "finer_test_subset_006_seed42.jsonl": "f6a13de6f55edf2c0cd850dea0d65f1834fa0c49ffcd97de48b2a709bf0bab85",
+    "finer_train_500_seed42.jsonl": "d7fcd940eb623acd4eda833080b2917279132e5a699890dfdf9e76cd24a609ae",
+    "finer_val_250_seed42.jsonl": "be8225cee6b8275e4dc8e48d0a69cd03d04dc1769a0663a5d8a0b577d438624b",
+    "sample_config.json": "82ba82835e3673f0139437a81a6335a62a8facfd3c695a61a9b813d4a8869059"
+  },
+  "experiment": "r0_bs4",
+  "json_mode": true,
+  "launched_at_utc": "2026-11-30T07:24:03.978627+00:00",
+  "max_tokens": 16384,
+  "mode": "eval_only",
+  "model": "gpt-5-mini",
+  "playbook_sha256": "f60431b5cb729520a80418262ec03128edb2534cc93cf514f5d110679447698e",
+  "scripts_sha256": {
+    "scripts/cost_watch_finer.py": "fd81c977162124e0b5afc24ce76af70b54e467bf98791183659d2e80d778ff4b",
+    "scripts/playbook_ablation/ablation_config.py": "ce1dc8fd01610719ac4c41e559f5b7e3425b08e7b34c882b1921261fb14f07b8",
+    "scripts/playbook_ablation/collect_eval.py": "a23047e546952b51d07844ad6a1bae96f9468504a0f25439d3e971fcfc74fe32",
+    "scripts/playbook_ablation/launch_eval.py": "10a498440a7422762f9daa0980ffbd7a8c4c1d209d0d15c0d4a4277142e07d72",
+    "scripts/playbook_ablation/prepare_targeted_dedup.py": "891d3d330b1fe90f674f9a6ca0f028db0d6fb8eb409eff9a293f62a572165802",
+    "scripts/playbook_ablation/prepare_variants.py": "ea589e996b292f8b4d4b8a1299755614cbfa8945c0fb8cb5f71dd7aa99210b93",
+    "scripts/playbook_ablation/run_a_queue.py": "8c4734526cbbf61089fc174fb1dd5f12d527a3f9f99633b8e17b5ee170bd0c03",
+    "scripts/playbook_ablation/run_calibration.py": "e0ca00bc8cb76872bd92b95ee8691ac79f6522ba77bff9a58e006d7d292fb5b6",
+    "scripts/playbook_ablation/summarize.py": "7330786924de8047196a8115913994c719f938e732628963a83102b3046f16ed",
+    "scripts/playbook_ablation/test_ablation.py": "6805d67d9777c8c096c664505c8a61517e8a9ca16179ba165a70b3e90fa03a5c",
+    "scripts/playbook_ablation/test_part_b.py": "3f40e0d4e2b4b8707cc925c2235b13a244b0661db78bb82e40e87626766ee4f2",
+    "scripts/playbook_ablation/test_queue.py": "07b1ff0c725386bc0b102c5b6f66710435465b64d9c0da22f602e6f6b8bcec8d",
+    "scripts/run_finer.sh": "cbedf68a7625115c20750409054e7c6f277e5fbcf84d61deb8b944396d9ce0c1",
+    "scripts/run_train.sh": "1844df6f17e34337de5e024a550f85a956bd5c5cfb0933953d71e04ab973dea2"
+  },
+  "test_workers": 20
+}

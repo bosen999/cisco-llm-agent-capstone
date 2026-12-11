@@ -1,0 +1,29 @@
+[
+  {
+    "task_id": "82e2fac_1",
+    "passed": 2,
+    "failed": 0,
+    "total": 2,
+    "lm_call_records": 3,
+    "cumulative_generator_cost_file": 0.01,
+    "logged_lm_cost_sum": 0.02442375
+  },
+  {
+    "task_id": "82e2fac_2",
+    "passed": 2,
+    "failed": 0,
+    "total": 2,
+    "lm_call_records": 7,
+    "cumulative_generator_cost_file": 0.03,
+    "logged_lm_cost_sum": 0.0432835
+  },
+  {
+    "task_id": "82e2fac_3",
+    "passed": 2,
+    "failed": 0,
+    "total": 2,
+    "lm_call_records": 3,
+    "cumulative_generator_cost_file": 0.04,
+    "logged_lm_cost_sum": 0.031695
+  }
+]

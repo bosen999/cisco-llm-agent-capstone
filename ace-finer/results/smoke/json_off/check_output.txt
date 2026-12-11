@@ -1,0 +1,21 @@
+run: results/smoke_gpt5mini_fix/ace_run_20261107_162646_finer_offline
+1) samples where generator's bullet IDs were captured: 31/32  (old code: always 0)
+2) playbook bullets: 79, with helpful/harmful > 0: 28
+3) LLM calls: 128, empty responses: 0, max output tokens: 4116
+{
+  "initial_test_results": {
+    "accuracy": 0.775,
+    "correct": 4,
+    "total": 10,
+    "no_answer": 0
+  },
+  "training_results": {
+    "best_validation_accuracy": 0.825
+  },
+  "final_test_results": {
+    "accuracy": 0.9,
+    "correct": 7,
+    "total": 10,
+    "no_answer": 0
+  }
+}

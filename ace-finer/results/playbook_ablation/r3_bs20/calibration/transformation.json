@@ -1,0 +1,20 @@
+{
+  "actual_deletion_fraction": 0.0,
+  "changed_count_bullets": 0,
+  "condition": "calibration",
+  "count_mapping": [],
+  "deleted_count": 0,
+  "deleted_ids": [],
+  "experiment": "r3_bs20",
+  "note": "identity transformation; frozen original used for val250 reference calibration",
+  "original_bullets": 85,
+  "output_bullets": 85,
+  "output_sha256": "d0d6db3e58ace82b02d38b5baa7109517183011de8f281f88779ea118b81280c",
+  "parser_sha256": "ea589e996b292f8b4d4b8a1299755614cbfa8945c0fb8cb5f71dd7aa99210b93",
+  "schema_version": "1.0",
+  "seed": null,
+  "source": "results/playbook_ablation/r3_bs20/original.txt",
+  "source_sha256": "d0d6db3e58ace82b02d38b5baa7109517183011de8f281f88779ea118b81280c",
+  "split": "val250",
+  "transformation": "original"
+}

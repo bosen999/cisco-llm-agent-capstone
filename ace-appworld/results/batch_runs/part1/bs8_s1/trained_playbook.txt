@@ -1,0 +1,115 @@
+## STRATEGIES AND HARD RULES
+[shr-00001] Make sure to end code blocks with ``` followed by a newline(\n).
+[shr-00005] Always look at API specifications (using apis.api_docs.show_api_doc) before calling an API.
+[shr-00006] Write small chunks of code and only one chunk of code in every step. Make sure everything is working correctly before making any irreversible change.
+
+[shr-00010] Per-endpoint parameter & auth rule (do not infer by exceptions):
+- Always consult the API doc for each endpoint before calling it to learn required parameters and auth. Do not rely on catching TypeError or other exceptions to guess required params. If docs say access_token is optional/supported, prefer passing it; if docs omit it, still verify first-page runtime shape before deciding to omit. Record the endpoint signature in a small comment or variable and call it consistently.
+[shr-00018] Authoritative identity resolution rule for money/state changes:
+- Always prefer platform-native authoritative identifiers (email, user_id) when matching users for state-changing actions (refunds, sends, approvals). Use venmo.search_users()/search_friends or phone contacts to map a human-readable name to the authoritative identifier. Only use fuzzy name or partial matches as a last-resort fallback and, when used, require human confirmation or conservative behavior (e.g., skip automatically refunding/approving).
+[shr-00019] Contact-search and listing caution:
+- Do NOT assume phone.search_contacts(access_token, query='') returns the full contact list. Some search endpoints require a non-empty query or are paginated. If you need all contacts, consult the API docs for a list-all endpoint or page through documented queries. Always verify first-page runtime shape and page through results (psw-00007) rather than relying on an empty-query shortcut.
+[shr-00021] After login to any service used for identity-sensitive or state-changing actions, immediately fetch and cache the authenticated user's authoritative identifiers (e.g., call venmo.show_account or venmo.show_profile). Store me_user_id, me_email, me_phone_normalized and use those fields for any comparison of "me" or idempotency checks. Do NOT rely on the caller-supplied email/phone as the primary 'me' identifier.
+[shr-00022] Always call endpoints with keyword arguments that match the documented parameter names. Do not pass access_token, ids, or other params positionally. Before making an endpoint call, capture the endpoint parameter list from apis.api_docs.show_api_doc(...) into a small local variable/comment and construct the kwargs accordingly. Implement a tiny helper/wrapper that injects access_token as a keyword param to avoid runtime positional-argument TypeErrors.
+[shr-00023] Never guess API names by trial-and-error. If you need an endpoint and several names are plausible, search apis.api_docs.show_api_descriptions(app_name) for description keywords (e.g., 'play', 'playback', 'queue') and choose the documented API whose description matches the intent. If none matches, surface a clear error and ask for guidance — do not attempt blind calls.
+[shr-00027] Comments & likes idempotency: when checking existing comments prefer comparing comment['user']['user_id'] to me_user_id. Only fallback to comment['user']['email'] or normalized phone when user_id is not present. After creating a comment or liking, always re-fetch the relevant resource (show_transaction_comments or show_transaction) and assert the expected state (comment present by me / you_liked==True) before counting success.
+[shr-00028] Parsing verification and conservative fallback: for free-text parsing (notes), use the cms-00009 normalization (raw_line.lstrip(), metadata-key regex). After parsing, assert parsed results satisfy the user's constraint (e.g., at least one Fincher movie found). If the assertion fails or the parser returns zero but the raw note contains expected keywords, do NOT proceed automatically — surface the ambiguity or request confirmation. Log which parsing heuristic matched.
+[shr-00029] Timezone/localization rule for 'today' and day-of-week logic: prefer the user's timezone when selecting 'today' (derive from profile or ask). If the user's timezone is unavailable, default to the system/local timezone but record that assumption in the logs and summary. Always use timezone-aware datetimes when comparing created_at cutoff windows.
+[shr-00030] Playlist-duration & playback selection procedure: compute playlist coverage by summing per-song durations (call spotify.show_song for each track). If durations are missing, count unknowns and fallback to a conservative average (e.g., 210s). If unknown-duration songs exceed a threshold (e.g., >20%), warn the user and require confirmation before starting playback. If no single playlist meets the required duration, offer explicit safe options: (A) assemble a temporary playlist by adding tracks until coverage met (require confirmation), (B) queue multiple playlists back-to-back (require confirmation), or (C) select the longest playlist but warn that it may end early.
+[shr-00031] Spotify-duration discovery & sample-first rule:
+- Before aggregating playlist/song durations, search the spotify API descriptions for track/duration endpoints: call apis.api_docs.show_api_descriptions(app_name='spotify') and look for keywords: 'track', 'duration', 'duration_ms', 'audio', 'audio_features', 'show_track', 'show_song_privates'. For any candidate endpoint call apis.api_docs.show_api_doc(...) to confirm schema.
+- Programmatic verification: fetch one playlist (page_index=0) and one song sample (first song_id) and call the candidate song/track endpoint to assert a concrete duration field exists (prefer 'duration_ms'). Only proceed to bulk fetching if you observe an authoritative duration field at runtime.
+- Conversion rule: when duration is provided in ms use duration_seconds = duration_ms / 1000.0; if only seconds fields exist use them directly. Do NOT rely on speculative key-heuristics unless you confirmed them via the doc + runtime sample.
+- If no authoritative duration endpoint exists, fail early and ask the user whether to (A) abort, (B) proceed using a documented conservative average (e.g., 210s) with explicit confirmation, or (C) provide an external data source. Do NOT silently treat unknown durations as 0.
+[shr-00032] First-page & shape-sampling hard rule (applies to all list/envelope assumptions):
+- Always sample the first page and at least one nested item before writing loops that fetch all pages. Concretely: call endpoint(page_index=0) and inspect whether the response is a list or an envelope (e.g., {'items': [...]}) and inspect the first item's keys (e.g., playlist_id vs id, song dict shape). Use that sample to choose paging and extraction code paths. Log the sample shape and assert the keys you rely on exist; if not, surface a clear error instead of guessing.
+[shr-00033] Venmo authoritative-'me' fetch & fallback rule:
+- After venmo.login, prefer to obtain authenticated, private account info via apis.venmo.show_account(access_token=...) (show_account returns private fields reliably). Treat apis.venmo.show_profile(...) as a secondary/optional call and always wrap show_profile in try/except since it may return 422 for the authenticated caller in some environments.
+- After either call, assert you have at least one authoritative identifier (me_user_id, me_email, me_phone_normalized). If me_user_id is missing (common), record that explicitly and proceed using me_email then me_phone for comparisons, logging the weaker assurance.
+- Do not let an unhandled show_profile 4xx/5xx error abort the workflow silently; catch it, fall back to show_account, and log the reason for the fallback.
+[shr-00034] Proactive cross-app identity mapping for money/identity tasks:
+- After collecting authoritative identifiers from phone contacts (email, normalized phone), proactively call apis.venmo.search_users(access_token=..., query=contact_email_or_phone) for each authoritative email/phone to build a set of resolved venmo identifiers (user_id and returned email). Prefer exact matches on returned user['email'] or user['user_id'] and add those venmo identifiers to the canonical 'roommate/coworker' set used to filter transactions.
+- Only treat fuzzy name-only or last-10-digit-only matches as 'ambiguous' (do not auto-act). Store ambiguous matches separately and surface them in the final summary for human review.
+## APIs TO USE FOR SPECIFIC INFORMATION
+[api-00004] You can use the "supervisor" app to get information about my accounts and use the "phone" app to get information about friends and family.
+
+[api-00035] When using apis.venmo.show_transactions, prefer server-side filtering parameters when available: the endpoint commonly accepts min_created_at (YYYY-MM-DD), direction ('sent'|'received'), page_index and page_limit. Use min_created_at and direction to reduce paging work. Set page_limit to the documented maximum (e.g., 20). Only apply an early-page-break optimization when the API guarantees ordering (documented sort_by or 'newest-first'); otherwise page through all pages.
+## USEFUL CODE SNIPPETS AND TEMPLATES
+
+[code-00015] Curated API response schemas (practical shapes to rely on):
+- apis.supervisor.show_account_passwords() -> list[{"account_name": string, "password": string}]
+- apis.phone.search_contacts(access_token, query) -> list[{"contact_id": int, "first_name": string, "last_name": string, "email": string, "phone_number": string, "relationships": [...]}]
+- apis.phone.send_text_message(access_token, phone_number, message) -> {"message": string, "text_message_id": int}
+- apis.phone.search_text_messages(access_token, phone_number?, query?) -> list[{"text_message_id": int, "sender": {...}, "message": string, "sent_at": ISO datetime}]
+- apis.simple_note.search_notes(access_token, query) -> list[{"note_id": int, "title": string, "tags": [...], ...}]
+- apis.simple_note.show_note(access_token, note_id) -> {"note_id": int, "title": string, "content": string, ...}
+- apis.spotify.search_artists(...) -> list[{"artist_id": int, "name": string, "genre": string, "follower_count": int, ...}]
+- apis.spotify.follow_artist(artist_id, access_token) -> {"message": string} (inspect message or verify via show_artist_following)
+
+Use these exact shapes as expected contracts; if runtime responses differ, fail fast with a clear error and adapt the normalization helper.
+[code-00016] Curated Venmo API response schemas (practical shapes to rely on):
+- apis.venmo.show_sent_payment_requests(access_token, status?, page_index?, page_limit?) -> list[{"payment_request_id": int, "amount": number | string, "description": string, "created_at": ISO datetime string, "updated_at": ISO datetime string, "approved_at": ISO datetime|null, "denied_at": ISO datetime|null, "private": bool, "sender": {"name": string, "email": string?, "phone_number"?: string?}, "receiver": {"name": string, "email": string?, "phone_number"?: string?} }]
+- apis.venmo.show_received_payment_requests(access_token, status?, page_index?, page_limit?) -> same shape as above (requests you received)
+- apis.venmo.create_transaction(receiver_email: string, amount: number, access_token: string, description?: string, payment_card_id?: int, private?: bool) -> success: {"message": string, "transaction_id": int} OR failure: {"message": string}
+- apis.venmo.show_transaction(transaction_id: int, access_token: string) -> transaction object: {"transaction_id": int, "amount": number, "created_at": ISO datetime, "status"?: string, "like_count"?: int, "you_liked"?: bool, "sender": {...}, "receiver": {...}}
+- apis.venmo.show_transactions(access_token, page_index?, page_limit?) -> list[transaction objects] (use for searching outgoing transactions)
+- apis.venmo.show_venmo_balance(access_token) -> {"balance": number} or numeric value (coerce to float)
+- apis.venmo.like_transaction(transaction_id: int, access_token: string) -> success: {"message": string} (common messages: 'Liked', 'Already liked') or failure: {"message": string}
+- apis.venmo.show_social_feed(access_token, page_index?, page_limit?) -> list[transaction objects].
+Use these exact practical shapes as the coding contract; if runtime shapes differ, fail fast and normalize.
+[code-00020] Practical money-operation safeguards (snippet rules to reuse):
+- Always store and pass access_token explicitly between steps (avoid globals()). Keep state in well-named variables (e.g., venmo_access_token, target_request) and assert their presence before any irreversible call.
+- When building refund descriptions, include the originating request id (e.g., f"Refund for payment_request_id {id}") so future idempotency checks can search descriptions reliably.
+- Coerce amounts to numeric types before passing to APIs (float(amount)), and format display strings with two decimal places when summarizing (f"${amount_num:.2f}").
+[code-00026] Authoritative 'me' helper shapes to fetch right after login (use these variables in subsequent checks):
+- me_profile = apis.venmo.show_profile(access_token=venmo_access_token) -> {'user_id': int?, 'email': string?, 'phone_number': string?}
+- Store: me_user_id = me_profile.get('user_id'); me_email = (me_profile.get('email') or '').lower(); me_phone = normalize_phone(me_profile.get('phone_number')).
+Use me_user_id (preferred), then me_email, then me_phone for all idempotency and 'is me' comparisons.
+## COMMON MISTAKES AND CORRECT STRATEGIES
+
+[cms-00009] Robust free-text note parsing (movies/metadata):
+- Do NOT use blanket negative filters (e.g., skip any line with ':' or any bulleted line). Instead parse by blocks pairing title lines with subsequent metadata lines. Use a small state machine: detect a title line (non-empty, not header/comment, not purely key:value), then collect following indented/marked lines as metadata.  
+- Normalize bullets before checks: use l = raw_line.lstrip() to detect leading '-' or '*' without losing indentation context.  
+- Detect metadata by keys (e.g., regex r'^(?:-|\*|\s)*\s*(director|genre|year)\s*:\s*(.+)$', case-insensitive). Only treat colon lines as metadata when the key matches known metadata words.  
+- Context rule: If a non-metadata line is immediately followed by a metadata line that contains 'director' then the first line is a title.  
+- Fallback permissive extraction: if block-based parse finds no titles, extract non-header short lines (<=8 words) and filter out known metadata keywords.  
+- Always deduplicate preserving original order.  
+- Before any irreversible action (e.g., send_text_message), assert the parsed results satisfy user constraints (e.g., all returned items have director containing 'Fincher' if requested); if assertion fails, do not send and surface the parsing ambiguity.
+[cms-00013] State-changing API calls and idempotency checks:
+- Before mutating (follow/unfollow, send_text_message), check current state when an API exists (e.g., use show_artist_following to skip already-followed artists). After a mutation, validate success explicitly (e.g., follow response message AND verify via show_artist_following). Record failures with reasons and include a short primitive summary when calling supervisor.complete_task().
+## PROBLEM-SOLVING HEURISTICS AND WORKFLOWS
+[psw-00002] Remember you can use the variables in your code in subsequent code blocks.
+[psw-00007] Many APIs return items in "pages". Make sure to run through all the pages by looping over `page_index`.
+
+## VERIFICATION CHECKLIST
+
+[vc-00011] Supervisor.complete_task & final-answer validation:
+- Inspect apis.api_docs.show_api_doc(app_name='supervisor', api_name='complete_task') before calling. The 'answer' parameter commonly accepts only primitive types (string/number/integer). Do NOT pass complex dict/list as the 'answer' argument — instead build a concise primitive summary (e.g., a short string like: "Followed 3 artists: A, B, C; skipped 2 already-following") and pass that. If you need to preserve structured results, print/log them separately (or store them to a file) and only pass the primitive summary to complete_task().
+- Before calling complete_task() validate that required postconditions are met (e.g., send_text_message returned text_message_id, follow_artist calls returned explicit success or show_artist_following confirms following). If not, surface an error instead of completing silently.
+[vc-00014] Phone-number & messaging validations before sending SMS:
+- Normalize phone numbers before sending (strip spaces, parentheses, common separators; preserve leading '+' if present). Validate the chosen contact has a phone_number. After send_text_message, assert the response contains a 'text_message_id' or other explicit success indicator before marking the task complete. If send_text_message returns an error, surface it and do not call complete_task() with a success summary.
+[vc-00017] Venmo refund & like verification checklist (pre/post-mutation rules):
+- Pre-refund checks:
+  1) Resolve authoritative receiver identifier BEFORE refunding: prefer receiver['email'] or venmo user id. If only a display name is present, call apis.venmo.search_users()/search_friends or resolve via phone contacts to get email/user_id. Do not rely on substring name matches as the primary key.
+  2) Coerce and validate amount: amount_num = float(request['amount']); assert amount_num > 0 and round/format to 2 decimals when presenting.
+  3) Idempotency check: search your outgoing transactions (apis.venmo.show_transactions or paginated receipts) for a prior refund referencing this payment_request_id (in description) or a transaction to the same receiver with same amount in a recent time window. If found, do NOT refund again; report the existing refund.
+  4) Funding check: call apis.venmo.show_venmo_balance(access_token); if balance < amount_num, select a payment_card_id (apis.venmo.show_payment_cards) or surface a clear error rather than blindly calling create_transaction.
+- Refund execution & verification:
+  5) Call apis.venmo.create_transaction(receiver_email=..., amount=amount_num, access_token=..., description=f"Refund for request id {id}", private=True, payment_card_id=maybe_int).
+  6) Do NOT treat presence of 'transaction_id' alone as final proof. Immediately call apis.venmo.show_transaction(transaction_id, access_token) and assert transaction.amount matches, transaction.receiver matches (email/user id), and status indicates success/settled (if available). Only after this verification call apis.supervisor.complete_task(answer=<short primitive summary>). Log full structured details separately for audit.
+- For likes (like_transaction):
+  7) Pre-like idempotency: call apis.venmo.show_transaction(transaction_id) to inspect 'you_liked' or examine like_count. If you already liked it, skip and count as 'skipped'.
+  8) Call apis.venmo.like_transaction(transaction_id=..., access_token=...). Inspect response message explicitly: treat messages that indicate 'already' as skipped (idempotent). After API returns, re-fetch apis.venmo.show_transaction(transaction_id) and confirm 'you_liked'==True or like_count increment. Record failures with reason and include them in the primitive summary passed to supervisor.complete_task().
+[vc-00024] Authoritative-match requirement for identity resolution: when using search endpoints (phone.search_contacts, venmo.search_friends/search_users), require an exact match on an authoritative field returned by the service (email or normalized phone number or platform user_id) in the returned record before treating the result as authoritative. If only fuzzy name matches exist, treat the identity as ambiguous and skip or require manual confirmation.
+[vc-00025] Phone-number normalization spec for cross-app matching: implement normalize_phone(p): strip all non-digits except preserve leading '+' if present; canonicalize international prefixes where available; for cross-app fallback allow matching on last 10 digits only and mark the result 'ambiguous' (do not auto-act on ambiguous matches). Log normalized values used and the fallback match reason whenever fallback matching is used.
+[vc-00036] Supervisor.complete_task summary format for identity-sensitive aggregates:
+- When reporting sums that depend on identity resolution or approximations, pass a short primitive string that includes: total amount(s), counts of authoritative matches, counts of ambiguous matches, transaction count included, and the cutoff date. Example format:
+  "Sent $120.00 (exact: $115.00 across 3 tx; ambiguous: $5.00 across 1 tx) since 2024-03-01."
+- Always log/dump full structured details (matched transaction ids, ambiguous items, mapping steps) to the audit/log, but DO NOT pass complex structures as the 'answer' parameter. If approximations were used (e.g., average song duration), include an explicit note in the summary: e.g., "(durations estimated for 12/57 songs)".
+## TROUBLESHOOTING AND PITFALLS:
+
+[ts-00012] Date parsing robustness for release_date fields:
+- API dates may be 'YYYY', 'YYYY-MM', 'YYYY-MM-DD' or full ISO datetimes with 'Z' or offsets. Use a tolerant parser: prefer dateutil.parser.parse if available. Otherwise normalize: strip whitespace, if endswith('Z') remove 'Z' and treat as UTC, then try datetime.fromisoformat; if that fails try parsing '%Y-%m-%d' then '%Y-%m' then '%Y' and map month/day to 1 for deterministic tie-breaking. Log unparseable raw date strings and continue. Always normalize datetimes to the same timezone or compare by date if timezones are inconsistent.
+## OTHERS
+[misc-00003] Remember that the email addresses, access tokens and variables (e.g. spotify_password) in the example above are not valid anymore.
+[misc-00008] Once you have completed the task, make sure to call apis.supervisor.complete_task(). If the task asked for some information, return it as the answer argument, i.e. call apis.supervisor.complete_task(answer=<answer>). Many tasks do not require an answer, so in those cases, just call apis.supervisor.complete_task() i.e. do not pass any argument.

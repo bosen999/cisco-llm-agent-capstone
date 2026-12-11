@@ -1,0 +1,13 @@
+diff --git a/ace/core/generator.py b/ace/core/generator.py
+index 3ceebec..f98b3c2 100644
+--- a/ace/core/generator.py
++++ b/ace/core/generator.py
+@@ -112,6 +112,6 @@ class Generator:
+             List of bullet IDs
+         """
+         # Pattern matches: [xxx-00001], [abc-00042], etc.
+-        pattern = r'\[([a-z]{3,}-\d{5})\]'
++        pattern = r'([a-z]{3,}-\d{5})'  # capstone fix: IDs come as ["xxx-00001"], old pattern required [xxx-00001]
+         matches = re.findall(pattern, text)
+         return matches
+\ No newline at end of file

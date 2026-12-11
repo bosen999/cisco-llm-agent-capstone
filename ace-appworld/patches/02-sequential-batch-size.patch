@@ -1,0 +1,28 @@
+diff --git a/experiments/code/ace/run.py b/experiments/code/ace/run.py
+index c23b1c7..494db47 100644
+--- a/experiments/code/ace/run.py
++++ b/experiments/code/ace/run.py
+@@ -106,10 +106,14 @@ def run_experiment(
+     else:
+         raise ValueError(f"Unknown run_type: {run_type}")
+
+-    agent.solve_tasks(
+-        task_ids=task_ids,
+-        experiment_name=experiment_name,
+-        num_processes=num_processes,
+-        process_index=process_index,
+-        batch_size=batch_size,
+-    )
+\ No newline at end of file
++    solve_kwargs = {
++    "task_ids": task_ids,
++    "experiment_name": experiment_name,
++    "num_processes": num_processes,
++    "process_index": process_index,
++    }
++
++    if run_type == "ace-adaptation" and batch_size > 1:
++        solve_kwargs["batch_size"] = batch_size
++
++    agent.solve_tasks(**solve_kwargs)
+\ No newline at end of file

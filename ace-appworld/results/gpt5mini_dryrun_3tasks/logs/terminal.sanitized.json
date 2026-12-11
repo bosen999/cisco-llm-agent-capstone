@@ -1,0 +1,19 @@
+{
+  "source_bytes": 216499,
+  "source_line_count": 2454,
+  "policy": "Only exact task-completion counters retained; all free-text payloads omitted.",
+  "events": [
+    {
+      "source_line": 581,
+      "event": "1 of 3 tasks completed."
+    },
+    {
+      "source_line": 1698,
+      "event": "2 of 3 tasks completed."
+    },
+    {
+      "source_line": 2450,
+      "event": "3 of 3 tasks completed."
+    }
+  ]
+}

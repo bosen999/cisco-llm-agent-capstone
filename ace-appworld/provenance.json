@@ -1,0 +1,14 @@
+{
+  "upstream": "https://github.com/ace-agent/ace-appworld.git",
+  "base_commit": "928e86877d34cd10eaba159606386f93a1765090",
+  "fix_commits": [
+    "bfdb3089cc1b37ed67505a2b2476a296d5126b3e",
+    "5c2fa2305b104ec3d4c86479ece68d1421287860"
+  ],
+  "source_branch": "fix/appworld-evaluation-return",
+  "scope": "3-task train adaptation dry-run; not held-out evaluation",
+  "experiment_name": "ACE_dryrun_gpt5mini_3tasks_venv1",
+  "environment": "Python 3.11.15, isolated .venv1 on macOS",
+  "source_commit": "5c2fa2305b104ec3d4c86479ece68d1421287860",
+  "export_note": "Dry-run config flattened to import the shared base directly; resolved Jsonnet verified identical to the executed config."
+}

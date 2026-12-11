@@ -1,0 +1,116 @@
+## STRATEGIES AND HARD RULES
+[shr-00001] Make sure to end code blocks with ``` followed by a newline(\n).
+[shr-00005] Always look at API specifications (using apis.api_docs.show_api_doc) before calling an API.
+[shr-00006] Write small chunks of code and only one chunk of code in every step. Make sure everything is working correctly before making any irreversible change.
+
+[shr-00011] Retries, backoff, and fail-fast behavior for API calls
+- Wrap API calls with a small retry loop (e.g., 3 attempts) and exponential backoff for transient failures (timeouts/503s). If retries fail or the response shape is invalid, fail fast with a descriptive error or return a deterministic incomplete-state result instead of continuing with partial data.
+[shr-00012] Performance: prefer batching or controlled concurrency for many-item fetches
+- Where possible use batch endpoints to fetch multiple items in one call. If no batch API exists, parallelize requests with a small concurrency limit and respect rate limits. Avoid naive serial loops over many IDs when performance or rate-limits matter.
+[shr-00014] Supervisor.complete_task() semantics: do not pass answer=None
+- Only call apis.supervisor.complete_task(answer=VALUE) when VALUE is a concrete answer requested by the task (string/number). If there is no answer to return, call apis.supervisor.complete_task() with no arguments. Do NOT call apis.supervisor.complete_task(answer=None) because that can be interpreted as an explicit (but invalid) answer.
+[shr-00018] Detect and respect runtime/environment constraints before using blocking primitives
+- Before implementing retries with sleeps/backoff, assume restricted execution environments may disallow blocking calls (e.g., time.sleep). Do not call blocking wait functions unless you have previously validated they are permitted. Implementation guidance:
+  - Preferred: use a non-blocking, environment-provided backoff facility if available.
+  - Fallback: implement immediate retries (retry loop with no sleep) and fail fast with clear diagnostics if retries exhaust.
+  - Log when backoff was intentionally omitted due to environment restrictions (e.g., "[debug] timed backoff skipped: blocking sleep not allowed").
+[shr-00026] Include access_token defensively when API authentication is ambiguous
+- If an endpoint's doc is ambiguous across environments (sometimes requires a token, sometimes not), pass the authenticated access_token when available (and allowed) rather than omitting it. After the call, validate the response shape and success field; if the call fails due to authentication, retry following the usual retry/backoff rules. Always mask tokens in logs and never print them verbatim.
+## APIs TO USE FOR SPECIFIC INFORMATION
+[api-00004] You can use the "supervisor" app to get information about my accounts and use the "phone" app to get information about friends and family.
+
+[api-00015] Curated API response schemas (use these exact shapes in code)
+- apis.supervisor.show_account_passwords() -> list[{ "account_name": string, "password": string }, ...]
+- apis.spotify.login(username, password) -> { "access_token": string, ... }
+- apis.spotify.show_playlist_library(access_token, page_index=0) -> either a list of playlist objects (e.g. [ {"playlist_id": int, "title": string, ...}, ... ]) OR a dict containing a list in common keys (e.g. {"items": [...]}). Treat both shapes explicitly.
+- apis.spotify.show_playlist(playlist_id, access_token) -> { "songs": [ { "id": int, "title": string }, ... ] } (validate presence of 'songs')
+- apis.spotify.show_song(song_id) -> { "song_id": int, "title": string, "like_count": int }
+- apis.phone.login(username, password) -> { "access_token": string }
+- apis.phone.search_contacts(access_token, query) -> list[{ "contact_id": int, "first_name": string, "last_name": string, "phone_number": string, ... }, ...]
+- apis.phone.search_text_messages(access_token, phone_number?, query?) -> list[{ "text_message_id": int, "sender": { "name": string, "phone_number": string}, "message": string, ... }, ...]
+- apis.simple_note.search_notes(access_token, query) -> list[{ "note_id": int, "title": string, ... }, ...]
+- apis.simple_note.show_note(access_token, note_id) -> { "note_id": int, "title": string, "content": string, ... }
+Note: treat page-returning endpoints as possibly returning either a list or a dict with an items/list key; code must branch accordingly.
+[api-00021] Curated and authoritative show_song schema used in code (validate against this shape)
+- apis.spotify.show_song(song_id) -> {
+    "song_id": int,
+    "title": string,
+    "album_id": int,
+    "album_title": string,
+    "duration": int,
+    "artists": [{ "id": int, "name": string }, ...],
+    "release_date": string,  // ISO datetime
+    "genre": string,
+    "play_count": float,     // IMPORTANT: may be present and should be used for least-played calculations
+    "rating": float,
+    "like_count": int,
+    "review_count": int,
+    "shareable_link": string
+  }
+- Implementation note: code must validate that the response is a dict and handle missing keys gracefully. Do NOT assume only like_count exists; prefer play_count when the task asks about plays. Log which numeric field was used.
+[api-00024] Authoritative schema: spotify.show_album_library()
+- Expectation (use this exact shape in validation code): returns either a list of album objects or a dict container holding such a list. Album object shape (validate these keys if present): {
+    "album_id": int,
+    "title": string,
+    "genre": string,
+    "artists": [{ "id": int, "name": string }, ...],
+    "rating": float,
+    "like_count": int,
+    "review_count": int,
+    "release_date": string,  // ISO datetime
+    "song_ids": [int, ...],
+    "added_at": string
+  }
+- Implementation notes: branch explicitly on list vs dict; if dict, check for 'items'/'albums' etc; if dict looks like a single album (has album_id or song_ids) treat it as [album]. Mask tokens and log full response on any unexpected shape.
+## USEFUL CODE SNIPPETS AND TEMPLATES
+
+## COMMON MISTAKES AND CORRECT STRATEGIES
+
+[cms-00019] Robust parsing rules for simple-note-style bulleted lists
+- Do not strip leading whitespace before checking for bullet/metadata prefixes. Instead normalize using lstrip/rstrip or examine both lstrip and original line. Recommended minimal parser pattern:
+  1) Iterate raw lines from content.splitlines(). Let raw = line, l = raw.lstrip(), r = raw.rstrip().
+  2) Skip empty lines and headers (l.startswith('#')).
+  3) If l.startswith('-') treat as metadata line; check keywords case-insensitively (e.g., if 'director:' in l.lower()).
+  4) Otherwise treat r (or l if titles are indented) as an entry title and start a new record.
+  5) Use simple regex or split once on ':' to extract key/value pairs robustly (e.g., director = re.split(r'\bdirector\b\s*:\s*', l, flags=re.I)[-1]).
+- After parsing, run a small sanity check (unit-test style): if the expected director keyword appears in raw content but no movies matched, log a diagnostic showing a few sample lines to help debugging.
+## PROBLEM-SOLVING HEURISTICS AND WORKFLOWS
+[psw-00002] Remember you can use the variables in your code in subsequent code blocks.
+[psw-00007] Many APIs return items in "pages". Make sure to run through all the pages by looping over `page_index`.
+
+## VERIFICATION CHECKLIST
+
+[vc-00009] Validate response shapes immediately after each API call
+- After every API call assert the response type and required keys before using the data. Examples: for show_playlist(…) ensure response is a dict and contains a 'songs' list; for show_song(…) ensure keys like 'song_id', 'title', and 'like_count' exist. If the shape is unexpected, log the entire response and raise/return a descriptive error instead of silently continuing.
+[vc-00016] Pagination and data-completeness checks before proceeding
+- After finishing pagination, assert expected counts (e.g., len(playlists) > 0 for playlist tasks). If zero results are plausible, handle explicitly (complete_task() with no answer and log reason). Record and verify the total number of pages and items fetched for reproducibility.
+[vc-00020] Policy for missing numeric metrics (e.g., play_count)
+- Decide explicit fallback semantics in code and document it near the calculation: either (A) treat missing play_count as 0.0 (counts as never-played) or (B) treat missing as 'unknown' and skip/flag those items. Whichever is chosen, implement and log the choice for each item (e.g., "[debug] song {id} missing play_count; treating as 0.0").
+- Verification step: after aggregating results, report the number of items that used fallbacks and the number skipped as unknown so reviewers can trust/interpret the output.
+[vc-00022] Parser-sanity assertion for note-content extraction
+- After parsing structured notes, run an assertion that checks for obvious keywords present in raw content (e.g., if 'director:' or the target director's name appears in the raw note but the parsed result is empty, raise/log a parsing diagnostic showing the first 20 non-empty lines). This prevents silent parser failures and forces a quick fix before sending empty/incorrect results.
+[vc-00023] Robust page-extraction and diagnostics for paged endpoints
+- When handling paged endpoints, implement a deterministic _extract_page_items(page) with this order:
+  1) If page is None: return [].
+  2) If page is a list: return page.
+  3) If page is a dict: check for common container keys ('items','albums','results','data','page') and if present and a list, return that list.
+  4) If none of those keys exist, inspect the dict for signifiers of a single domain object (e.g., for albums check for keys like 'album_id', 'song_ids', 'title'); if present, return [page].
+  5) Otherwise do NOT silently return []: log a masked diagnostic with the entire response shape and raise a descriptive error (fail-fast). Include which keys were present and a short JSON-snippet (mask any suspected tokens). This prevents silent data loss when the API returns an unexpected wrapper or single-object shape.
+[vc-00025] Deterministic tie-breaking for numeric rankings (e.g., most-played)
+- Decide and implement an explicit tie-breaker sequence whenever two or more items share the same primary metric (e.g., play_count). Recommended order (documented in logs): 1) higher like_count, 2) earlier release_date (older first), 3) lower item id (stable fallback). If a tie is resolved, log the tied IDs and the applied tie-break metric(s) so reviewers can reproduce the choice.
+[vc-00027] Final diagnostic counters and reporting
+- After aggregations/rankings, include a minimal non-sensitive diagnostic object that reports at least: number of pages fetched, items fetched, number of items that used numeric fallbacks (e.g., missing play_count), number of items skipped due to invalid/unexpected response shapes, and number of tie-break events. Emit this as the single final debug object (masked) so reviewers can trust and reproduce results without exposing secrets.
+## TROUBLESHOOTING AND PITFALLS:
+
+[ts-00013] Never print or log sensitive tokens/credentials in production flows
+- Avoid printing raw access tokens/passwords or API docs that include them. Use masked logging for sensitive values and remove verbose debug prints from production code. If debugging is necessary, ensure logs are ephemeral and access-controlled.
+[ts-00017] Log when fallback key-names are used
+- If code accepts multiple possible key names (e.g., 'id' vs 'song_id'), emit a debug log noting which fallback keys were used. This helps detect API changes early without silently masking them.
+## OTHERS
+[misc-00003] Remember that the email addresses, access tokens and variables (e.g. spotify_password) in the example above are not valid anymore.
+[misc-00008] Once you have completed the task, make sure to call apis.supervisor.complete_task(). If the task asked for some information, return it as the answer argument, i.e. call apis.supervisor.complete_task(answer=<answer>). Many tasks do not require an answer, so in those cases, just call apis.supervisor.complete_task() i.e. do not pass any argument.
+[misc-00010] Explicit pagination termination pattern
+- Do NOT rely on generic truthiness (e.g., `if not page: break`) to stop paging. Instead implement explicit checks:
+  - If page is a list: stop when len(page) == 0.
+  - If page is a dict: look for common list keys ('items', 'playlists') and stop when that list is empty.
+  - If the API provides pagination flags ('has_next') or totals/offsets, use those fields. Always increment page_index and break only on the explicit end condition.

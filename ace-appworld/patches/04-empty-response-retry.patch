@@ -1,0 +1,17 @@
+--- a/experiments/code/ace/lite_llm_generator.py
++++ b/experiments/code/ace/lite_llm_generator.py
+@@ -340,6 +340,14 @@
+                 print(f"Will try again in {self.retry_after_n_seconds} seconds.")
+                 time.sleep(self.retry_after_n_seconds)
+                 pass
++            except ValueError as exception:
++                # Capstone fix (OpenRouter): a dropped response can arrive as an empty /
++                # whitespace-only body, which raises json.JSONDecodeError (a ValueError)
++                # instead of an OpenAI error. Retry it like any other transient LM error.
++                success = False
++                print(f"Encountered empty/invalid LM response: {str(exception)[:200]}...")
++                print(f"Will try again in {self.retry_after_n_seconds or 10} seconds.")
++                time.sleep(self.retry_after_n_seconds or 10)
+ 
+         if not success:
+             raise Exception("Could not complete LM call")

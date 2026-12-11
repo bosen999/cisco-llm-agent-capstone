@@ -1,0 +1,69 @@
+## STRATEGIES AND HARD RULES
+[shr-00001] Make sure to end code blocks with ``` followed by a newline(\n).
+[shr-00005] Always look at API specifications (using apis.api_docs.show_api_doc) before calling an API.
+[shr-00006] Write small chunks of code and only one chunk of code in every step. Make sure everything is working correctly before making any irreversible change.
+
+[shr-00009] Handle missing numeric fields explicitly - do NOT default to 0 silently
+- If an API numeric field (e.g., play_count, like_count) is missing or null, treat it as UNKNOWN, not 0, unless the API docs explicitly state missing==0. Options to apply (choose & document one):
+  * Skip unknown values for min/max calculations (treat as absent), or
+  * Treat unknown as +infinity for minima (so unknowns cannot win the "least-played" answer), or
+  * Treat unknown as -infinity for maxima only if docs say missing==0. Always surface how many items were skipped due to unknowns.
+- Record and report if the final result depends on skipped/unknown values.
+[shr-00010] Specify deterministic tie-handling for min/max selections
+- When multiple items tie for min/max, decide and document behavior up front: return all tied titles (preferred) or a deterministic single winner (e.g., smallest song_id, earliest added_at, then lexicographic title). Implement and state the tie-breaker in the code.
+[shr-00014] Validate API response types/shapes explicitly before using the result
+- Never rely on truthiness (e.g., `if not page:`) to decide success or pagination termination when an API can return multiple shapes. Use isinstance() and key checks: if isinstance(resp, dict) and 'message' in resp -> treat as failure; if isinstance(resp, list) -> treat as success page; if isinstance(resp, dict) and it contains an items list (e.g., 'items' or 'playlists') extract that list. On fatal failures, call apis.supervisor.complete_task(answer=<friendly error message>) and stop instead of letting exceptions bubble.
+## APIs TO USE FOR SPECIFIC INFORMATION
+[api-00004] You can use the "supervisor" app to get information about my accounts and use the "phone" app to get information about friends and family.
+
+## USEFUL CODE SNIPPETS AND TEMPLATES
+
+[code-00011] Robust numeric parser for counts (parse_count)
+- Purpose: convert API play_count/like_count values (int, float, numeric strings with commas/whitespace) into an integer or return None when unparsable.
+- Behavior (implementation guideline):
+  def parse_count(v):
+      if v is None: return None
+      if isinstance(v, int): return v
+      if isinstance(v, float): return int(round(v))
+      if isinstance(v, str):
+          s = v.strip().replace(',', '')
+          try:
+              f = float(s)
+              return int(round(f))
+          except Exception:
+              return None
+      return None
+- Use returned None to mean UNKNOWN (see missing-field policy). Do not use str(...).isdigit().
+## COMMON MISTAKES AND CORRECT STRATEGIES
+
+## PROBLEM-SOLVING HEURISTICS AND WORKFLOWS
+[psw-00002] Remember you can use the variables in your code in subsequent code blocks.
+[psw-00007] Many APIs return items in "pages". Make sure to run through all the pages by looping over `page_index`.
+
+## VERIFICATION CHECKLIST
+
+[vc-00012] Curated, authoritative API response shapes to check at runtime (inspect these before extraction)
+- apis.supervisor.show_account_passwords() -> list[ {"account_name": string, "password": string}, ... ]
+- apis.spotify.login(username, password) -> {"access_token": string, (optional) "token_type": string}
+- apis.spotify.show_song_library(access_token, page_index=0, page_limit=...) -> typically a list of song objects OR a dict wrapper; canonical song object: {"song_id": int, "title": string, "album_id": int, "album_title": string, "duration": int, "artists": [...], "added_at": timestamp}; failure responses: {"message": string}
+- apis.spotify.show_song(song_id) -> dict: {"song_id": int, "title": string, ..., "play_count": number (optional), "like_count": int (optional)}; failure: {"message": string}
+- apis.spotify.show_song_privates(song_id, access_token) -> dict may contain user-private keys such as 'play_count' or 'last_played'; check docs whether access_token is required.
+- When any API returns a dict with a 'message' key, treat as failure/error and handle explicitly.
+[vc-00015] Curated API response shapes and checks for Spotify & supervisor (use as authoritative runtime checks)
+- apis.supervisor.show_account_passwords() -> success: list of dicts: [{"account_name": str, "password": str}, ...]. If not list -> treat as error. - apis.spotify.show_song_library(access_token, page_index, page_limit) -> success: list of song objects [{"song_id": int, "title": str, "album_id": int, "album_title": str, "duration": int, "artists": [{"id":int,"name":str}], "added_at": str}, ...]; failure: dict {"message": str}. Implement: if isinstance(resp, dict) and 'message' in resp -> abort/log. - apis.spotify.show_song(song_id[, access_token?]) -> success: dict {"song_id": int, "title": str, "play_count": number, "like_count": int, ...}; failure: dict {"message": str}. Validate dict shape before reading numeric fields. - apis.spotify.show_playlist(playlist_id, access_token) -> success: dict {"songs": [{"id": int, "title": str}, ...]}. If a key differs, sample response to find the correct key and adapt extraction. - Final step: always call apis.supervisor.complete_task(answer=<result>) for successful answers, or apis.supervisor.complete_task(answer=<explanatory error string>) if you cannot proceed.
+## TROUBLESHOOTING AND PITFALLS:
+
+[ts-00013] Defensive API error handling and logging (do not swallow errors)
+- Never use broad try/except that hides the API name, parameters, and error. Instead:
+  try:
+      resp = apis.app.call(...)
+  except Exception as e:
+      log(f"API call <app>.<api> failed for params {params}: {e}")
+      optionally retry with backoff (for network/transient errors) or fail-fast with a clear message to the user.
+- When you fallback (private -> public), log which endpoint provided the metric and when counts are missing.
+- Keep counts of how many items were skipped due to missing/invalid schema and include that in debug/log output or user-facing messages when relevant.
+[ts-00016] Rate-limiting, retries, batching, and performance guidance for large libraries
+- If you must call a detail endpoint per item (e.g., show_song for many songs), check for a batch endpoint first. If not available, implement modest throttling (e.g., sleep between requests), and add simple retry/backoff for transient failures (catch exceptions or 429-like failure dicts and retry up to N times). Log/skips items after retries fail and continue; if too many failures occur, abort with a clear apis.supervisor.complete_task(answer=...) message.
+## OTHERS
+[misc-00003] Remember that the email addresses, access tokens and variables (e.g. spotify_password) in the example above are not valid anymore.
+[misc-00008] Once you have completed the task, make sure to call apis.supervisor.complete_task(). If the task asked for some information, return it as the answer argument, i.e. call apis.supervisor.complete_task(answer=<answer>). Many tasks do not require an answer, so in those cases, just call apis.supervisor.complete_task() i.e. do not pass any argument.
